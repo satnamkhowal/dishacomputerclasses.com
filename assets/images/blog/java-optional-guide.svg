@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Java Optional value handling flow</title>
+<desc id="desc">A diagram begins with Optional containing a value or empty. A present value can be transformed with map or flatMap; the result is handled with orElse, lazy orElseGet, orElseThrow, or an explicit action.</desc>
+<rect width="1200" height="675" rx="26" fill="#f4f7fb"/>
+<text x="60" y="76" fill="#17324d" font-family="Arial,sans-serif" font-size="34" font-weight="700">Java Optional: make absence explicit</text>
+<text x="60" y="114" fill="#4b657e" font-family="Arial,sans-serif" font-size="19">Optional carries a value or represents no result; choose a clear next action.</text>
+<rect x="70" y="205" width="250" height="100" rx="16" fill="#e1efff" stroke="#3978bd" stroke-width="3"/>
+<text x="195" y="247" text-anchor="middle" fill="#214d7c" font-family="Arial,sans-serif" font-size="22" font-weight="700">Optional&lt;Student&gt;</text>
+<text x="195" y="280" text-anchor="middle" fill="#345d84" font-family="Arial,sans-serif" font-size="18">present or empty</text>
+<path d="M320 255h75" stroke="#55718a" stroke-width="4"/><path d="m395 245 18 10-18 10" fill="none" stroke="#55718a" stroke-width="4"/>
+<rect x="415" y="205" width="270" height="100" rx="16" fill="#e2f3e8" stroke="#3d9461" stroke-width="3"/>
+<text x="550" y="247" text-anchor="middle" fill="#23633f" font-family="Arial,sans-serif" font-size="22" font-weight="700">map / flatMap</text>
+<text x="550" y="280" text-anchor="middle" fill="#3b7050" font-family="Arial,sans-serif" font-size="18">transform if present</text>
+<path d="M685 255h75" stroke="#55718a" stroke-width="4"/><path d="m760 245 18 10-18 10" fill="none" stroke="#55718a" stroke-width="4"/>
+<rect x="780" y="205" width="340" height="100" rx="16" fill="#fff0cf" stroke="#d19328" stroke-width="3"/>
+<text x="950" y="247" text-anchor="middle" fill="#76500d" font-family="Arial,sans-serif" font-size="22" font-weight="700">Optional&lt;String&gt;</text>
+<text x="950" y="280" text-anchor="middle" fill="#82621c" font-family="Arial,sans-serif" font-size="18">possibly empty result</text>
+<path d="M550 305v66H325v20M550 371h225v20" fill="none" stroke="#55718a" stroke-width="3"/>
+<rect x="75" y="400" width="500" height="125" rx="16" fill="#ffffff" stroke="#94a6b6" stroke-width="2"/>
+<text x="325" y="442" text-anchor="middle" fill="#28445d" font-family="Arial,sans-serif" font-size="22" font-weight="700">Value present</text>
+<text x="325" y="480" text-anchor="middle" fill="#4b657e" font-family="Arial,sans-serif" font-size="18">Use mapped value or ifPresent action</text>
+<text x="325" y="507" text-anchor="middle" fill="#4b657e" font-family="Arial,sans-serif" font-size="17">Fallback expression is not needed</text>
+<rect x="625" y="400" width="500" height="125" rx="16" fill="#ffffff" stroke="#94a6b6" stroke-width="2"/>
+<text x="875" y="442" text-anchor="middle" fill="#28445d" font-family="Arial,sans-serif" font-size="22" font-weight="700">Empty</text>
+<text x="875" y="480" text-anchor="middle" fill="#4b657e" font-family="Arial,sans-serif" font-size="18">orElse / lazy orElseGet / orElseThrow</text>
+<text x="875" y="507" text-anchor="middle" fill="#4b657e" font-family="Arial,sans-serif" font-size="17">Choose the appropriate absence behavior</text>
+<rect x="150" y="565" width="900" height="54" rx="14" fill="#eee8ff" stroke="#8065b4" stroke-width="2"/>
+<text x="600" y="600" text-anchor="middle" fill="#4d3c7c" font-family="Arial,sans-serif" font-size="18">Best fit: method returns where “no result” is a meaningful outcome.</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">How IndexedDB organizes browser data</title>
+<desc id="desc">A browser app opens a versioned IndexedDB database, starts a short read or write transaction, then makes asynchronous requests to an object store and its index. Transaction completion returns the result to the app.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101c3b"/><stop offset="1" stop-color="#203d69"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5eead4"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 10 6 1 11" fill="none" stroke="#7dd3fc" stroke-width="2"/></marker>
+  <style>
+    .label{font:600 23px system-ui,sans-serif;fill:#f8fafc}.small{font:400 17px system-ui,sans-serif;fill:#cbd5e1}.micro{font:500 15px system-ui,sans-serif;fill:#bae6fd}.title{font:700 34px system-ui,sans-serif;fill:#fff}.eyebrow{font:600 15px system-ui,sans-serif;letter-spacing:2px;fill:#5eead4}.box{fill:#172846;stroke:#3b5d87;stroke-width:2}.line{fill:none;stroke:#7dd3fc;stroke-width:3;marker-end:url(#arrow)}
+  </style>
+</defs>
+<rect width="1200" height="675" rx="28" fill="url(#bg)"/>
+<text x="64" y="62" class="eyebrow">BROWSER STORAGE · STRUCTURED RECORDS</text>
+<text x="64" y="111" class="title">IndexedDB: from app request to committed data</text>
+<rect x="64" y="196" width="218" height="206" rx="20" class="box"/>
+<rect x="88" y="222" width="42" height="42" rx="10" fill="url(#accent)"/>
+<path d="M99 237h20M99 247h20M99 257h12" stroke="#10213a" stroke-width="3" stroke-linecap="round"/>
+<text x="88" y="305" class="label">Web app</text>
+<text x="88" y="338" class="small">Open database</text>
+<text x="88" y="365" class="small">Queue a request</text>
+
+<rect x="340" y="196" width="230" height="206" rx="20" class="box"/>
+<circle cx="386" cy="245" r="23" fill="none" stroke="#5eead4" stroke-width="4"/>
+<path d="M386 232v14l10 7" fill="none" stroke="#5eead4" stroke-width="4" stroke-linecap="round"/>
+<text x="372" y="305" class="label">Transaction</text>
+<text x="372" y="338" class="small">readonly / readwrite</text>
+<text x="372" y="365" class="small">Short, scoped work</text>
+
+<rect x="628" y="196" width="230" height="206" rx="20" class="box"/>
+<rect x="657" y="223" width="52" height="43" rx="7" fill="#203b61" stroke="#38bdf8" stroke-width="2"/>
+<path d="M667 237h32M667 247h32M667 257h20" stroke="#7dd3fc" stroke-width="2"/>
+<text x="657" y="305" class="label">Object store</text>
+<text x="657" y="338" class="small">Records by key</text>
+<text x="657" y="365" class="small">e.g. notes by id</text>
+
+<rect x="916" y="196" width="220" height="206" rx="20" class="box"/>
+<path d="M951 262v-35h45v35M951 242h45M961 227v35M986 227v35" fill="none" stroke="#5eead4" stroke-width="3"/>
+<text x="945" y="305" class="label">Index</text>
+<text x="945" y="338" class="small">Alternate lookup</text>
+<text x="945" y="365" class="small">e.g. updatedAt</text>
+
+<path d="M282 299h48" class="line"/><path d="M570 299h48" class="line"/><path d="M858 299h48" class="line"/>
+<text x="291" y="278" class="micro">open</text><text x="578" y="278" class="micro">request</text><text x="866" y="278" class="micro">query</text>
+<path d="M1026 432v73H174v-73" fill="none" stroke="#5eead4" stroke-width="2.5" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+<rect x="369" y="476" width="459" height="58" rx="29" fill="#10364c" stroke="#2dd4bf" stroke-width="2"/>
+<text x="407" y="512" class="label" style="font-size:20px">Transaction completes → app handles result</text>
+<text x="64" y="603" class="small">Schema changes happen during a version upgrade; handle blocked tabs, quota errors, and failed transactions.</text>
+</svg>

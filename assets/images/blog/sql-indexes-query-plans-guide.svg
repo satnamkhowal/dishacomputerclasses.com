@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">How a database index can support a query</title>
+<desc id="desc">A conceptual diagram shows a query filter and sort pattern being compared with a composite customer and created-date index. The planner chooses between an index path and a sequential scan based on estimated costs.</desc>
+<rect width="1200" height="675" rx="26" fill="#f4f7fb"/>
+<text x="60" y="74" fill="#17324d" font-family="Arial,sans-serif" font-size="34" font-weight="700">Indexes support measured query patterns</text>
+<text x="60" y="112" fill="#4b657e" font-family="Arial,sans-serif" font-size="19">The optimizer compares candidate plans; the index scan is not always the best plan.</text>
+<rect x="70" y="170" width="390" height="120" rx="16" fill="#e1efff" stroke="#3978bd" stroke-width="3"/>
+<text x="265" y="211" text-anchor="middle" fill="#214d7c" font-family="Arial,sans-serif" font-size="22" font-weight="700">Query access pattern</text>
+<text x="265" y="249" text-anchor="middle" fill="#345d84" font-family="Arial,sans-serif" font-size="19">WHERE customer_id = ?</text>
+<text x="265" y="276" text-anchor="middle" fill="#345d84" font-family="Arial,sans-serif" font-size="19">ORDER BY created_at</text>
+<path d="M460 230h112" stroke="#55718a" stroke-width="4"/><path d="m572 220 18 10-18 10" fill="none" stroke="#55718a" stroke-width="4"/>
+<rect x="592" y="170" width="440" height="120" rx="16" fill="#e2f3e8" stroke="#3d9461" stroke-width="3"/>
+<text x="812" y="211" text-anchor="middle" fill="#23633f" font-family="Arial,sans-serif" font-size="22" font-weight="700">Candidate composite index</text>
+<text x="812" y="252" text-anchor="middle" fill="#3b7050" font-family="Arial,sans-serif" font-size="20">(customer_id, created_at)</text>
+<rect x="70" y="370" width="440" height="110" rx="16" fill="#fff0cf" stroke="#d19328" stroke-width="3"/>
+<text x="290" y="414" text-anchor="middle" fill="#76500d" font-family="Arial,sans-serif" font-size="22" font-weight="700">Index path</text>
+<text x="290" y="449" text-anchor="middle" fill="#82621c" font-family="Arial,sans-serif" font-size="18">May reduce rows examined for selective queries</text>
+<rect x="592" y="370" width="440" height="110" rx="16" fill="#eee8ff" stroke="#8065b4" stroke-width="3"/>
+<text x="812" y="414" text-anchor="middle" fill="#4d3c7c" font-family="Arial,sans-serif" font-size="22" font-weight="700">Sequential scan</text>
+<text x="812" y="449" text-anchor="middle" fill="#624a91" font-family="Arial,sans-serif" font-size="18">Can be cheaper for small tables or broad results</text>
+<path d="M812 290v44H290v26" fill="none" stroke="#55718a" stroke-width="3"/><path d="m280 360 10 18 10-18" fill="none" stroke="#55718a" stroke-width="3"/>
+<path d="M812 334v26" stroke="#55718a" stroke-width="3"/><path d="m802 360 10 18 10-18" fill="none" stroke="#55718a" stroke-width="3"/>
+<rect x="190" y="540" width="820" height="72" rx="16" fill="#ffffff" stroke="#94a6b6" stroke-width="2"/>
+<text x="600" y="584" text-anchor="middle" fill="#28445d" font-family="Arial,sans-serif" font-size="20">Use EXPLAIN, test representative data, and account for index write/storage cost.</text>
+</svg>

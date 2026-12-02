@@ -1,0 +1,49 @@
+name: Blog PHP validation
+on:
+  pull_request:
+    paths:
+      - 'blogs/**'
+      - 'head.php'
+      - 'tests/blog-*.py'
+      - '.github/workflows/blog-php.yml'
+permissions:
+  contents: read
+jobs:
+  php-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Start isolated PHP Apache
+        run: |
+          docker run -d --name je-blog-qa -p 127.0.0.1:8080:80 -v "$PWD:/var/www/html:ro" php:8.3-apache
+          docker exec je-blog-qa a2enmod rewrite
+          docker exec je-blog-qa sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
+          docker exec je-blog-qa apache2ctl -t
+          docker exec je-blog-qa apache2ctl graceful
+      - name: Lint PHP templates
+        run: |
+          docker exec je-blog-qa sh -c 'for file in /var/www/html/blogs/*.php /var/www/html/blogs/articles/*.php; do php -l "$file" || exit 1; done'
+          docker exec je-blog-qa php -l /var/www/html/head.php
+      - name: Static and rendered contracts
+        run: |
+          for attempt in $(seq 1 20); do
+            if curl --silent --fail http://127.0.0.1:8080/sitemap.xml >/dev/null; then break; fi
+            sleep 1
+          done
+          python3 tests/blog-canonical-contract.py
+          python3 tests/blog-render-http.py http://127.0.0.1:8080
+      - name: Install isolated browser test dependency
+        run: |
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install --with-deps chromium
+      - name: Responsive blog contracts
+        run: python3 tests/blog-browser.py http://127.0.0.1:8080
+      - name: Server logs on failure
+        if: failure()
+        run: docker logs je-blog-qa
+      - name: Remove isolated container
+        if: always()
+        run: docker rm -f je-blog-qa

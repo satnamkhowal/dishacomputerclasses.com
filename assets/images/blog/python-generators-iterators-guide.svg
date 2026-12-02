@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Python generator produces values on demand</title>
+<desc id="desc">A generator function pauses at each yield. A consumer requests the next value, the generator resumes, and iteration ends when the input is exhausted. A side note contrasts incremental generator output with a stored list.</desc>
+<rect width="1200" height="675" rx="28" fill="#f4f7fb"/>
+<text x="60" y="74" fill="#17324d" font-family="Arial,sans-serif" font-size="34" font-weight="700">Python generators: produce, pause, resume</text>
+<text x="60" y="112" fill="#4b657e" font-family="Arial,sans-serif" font-size="19">yield gives one value to the consumer, then keeps the function's state for the next request.</text>
+<rect x="72" y="190" width="285" height="132" rx="18" fill="#e1efff" stroke="#3978bd" stroke-width="3"/>
+<text x="214" y="232" text-anchor="middle" fill="#214d7c" font-family="Arial,sans-serif" font-size="22" font-weight="700">Generator function</text>
+<text x="214" y="271" text-anchor="middle" fill="#345d84" font-family="Arial,sans-serif" font-size="20">for item in source:</text>
+<text x="214" y="300" text-anchor="middle" fill="#345d84" font-family="Arial,sans-serif" font-size="20">    yield item</text>
+<path d="M357 254h94" stroke="#55718a" stroke-width="4"/><path d="m451 244 18 10-18 10" fill="none" stroke="#55718a" stroke-width="4"/>
+<rect x="472" y="190" width="244" height="132" rx="18" fill="#fff0cf" stroke="#d19328" stroke-width="3"/>
+<text x="594" y="236" text-anchor="middle" fill="#76500d" font-family="Arial,sans-serif" font-size="23" font-weight="700">yield</text>
+<text x="594" y="274" text-anchor="middle" fill="#82621c" font-family="Arial,sans-serif" font-size="18">pause and emit</text>
+<text x="594" y="302" text-anchor="middle" fill="#82621c" font-family="Arial,sans-serif" font-size="18">one value</text>
+<path d="M716 254h95" stroke="#55718a" stroke-width="4"/><path d="m811 244 18 10-18 10" fill="none" stroke="#55718a" stroke-width="4"/>
+<rect x="832" y="190" width="282" height="132" rx="18" fill="#e2f3e8" stroke="#3d9461" stroke-width="3"/>
+<text x="973" y="236" text-anchor="middle" fill="#23633f" font-family="Arial,sans-serif" font-size="23" font-weight="700">Consumer</text>
+<text x="973" y="274" text-anchor="middle" fill="#3b7050" font-family="Arial,sans-serif" font-size="18">next(generator)</text>
+<text x="973" y="302" text-anchor="middle" fill="#3b7050" font-family="Arial,sans-serif" font-size="18">or a for loop</text>
+<path d="M972 322v72H214v-72" fill="none" stroke="#8065b4" stroke-width="3" stroke-dasharray="10 8"/><path d="m204 332 10-18 10 18" fill="none" stroke="#8065b4" stroke-width="3"/>
+<text x="590" y="382" text-anchor="middle" fill="#624a91" font-family="Arial,sans-serif" font-size="18">request next value — resume from the last yield</text>
+<rect x="72" y="456" width="492" height="132" rx="18" fill="#ffffff" stroke="#94a6b6" stroke-width="2"/>
+<text x="104" y="497" fill="#28445d" font-family="Arial,sans-serif" font-size="22" font-weight="700">Generator</text>
+<text x="104" y="533" fill="#4b657e" font-family="Arial,sans-serif" font-size="18">Produces values incrementally; usually consumed once.</text>
+<text x="104" y="563" fill="#4b657e" font-family="Arial,sans-serif" font-size="18">Useful when processing an ordered stream.</text>
+<rect x="620" y="456" width="494" height="132" rx="18" fill="#ffffff" stroke="#94a6b6" stroke-width="2"/>
+<text x="652" y="497" fill="#28445d" font-family="Arial,sans-serif" font-size="22" font-weight="700">List</text>
+<text x="652" y="533" fill="#4b657e" font-family="Arial,sans-serif" font-size="18">Stores the computed values for reuse or indexing.</text>
+<text x="652" y="563" fill="#4b657e" font-family="Arial,sans-serif" font-size="18">Choose it when you need a stable collection.</text>
+<text x="600" y="632" text-anchor="middle" fill="#4b657e" font-family="Arial,sans-serif" font-size="17">When the source ends, the iterator is exhausted.</text>
+</svg>

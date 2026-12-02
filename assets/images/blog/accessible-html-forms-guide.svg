@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+<title id="title">Accessible HTML form feedback flow</title>
+<desc id="desc">A flow diagram shows a user completing clearly labeled fields, receiving browser and server validation, seeing an associated error message, correcting the field, and receiving a success confirmation.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#315b86"/></marker></defs>
+<rect width="1200" height="650" rx="26" fill="#f3f7fb"/>
+<text x="600" y="55" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#142d4e">Accessible form: labels, validation, correction, confirmation</text>
+<g font-family="Arial,sans-serif">
+<rect x="50" y="180" width="230" height="130" rx="18" fill="#e6f1fb" stroke="#abc5df" stroke-width="2"/>
+<text x="165" y="228" text-anchor="middle" font-size="21" font-weight="700" fill="#214d77">Labeled controls</text><text x="165" y="263" text-anchor="middle" font-size="15" fill="#41566d">visible labels + instructions</text><text x="165" y="286" text-anchor="middle" font-size="15" fill="#41566d">keyboard reachable</text>
+<rect x="355" y="180" width="230" height="130" rx="18" fill="#eee9fa" stroke="#c9b9e8" stroke-width="2"/>
+<text x="470" y="228" text-anchor="middle" font-size="21" font-weight="700" fill="#563c91">Browser checks</text><text x="470" y="263" text-anchor="middle" font-size="15" fill="#41566d">type + required constraints</text><text x="470" y="286" text-anchor="middle" font-size="15" fill="#41566d">helpful early feedback</text>
+<rect x="660" y="180" width="230" height="130" rx="18" fill="#fff0e7" stroke="#e6c4b1" stroke-width="2"/>
+<text x="775" y="228" text-anchor="middle" font-size="21" font-weight="700" fill="#8f4a2b">Server validates</text><text x="775" y="263" text-anchor="middle" font-size="15" fill="#41566d">authoritative rules</text><text x="775" y="286" text-anchor="middle" font-size="15" fill="#41566d">every submitted request</text>
+<rect x="965" y="180" width="185" height="130" rx="18" fill="#e8f5ec" stroke="#acd5b8" stroke-width="2"/>
+<text x="1057" y="228" text-anchor="middle" font-size="21" font-weight="700" fill="#236640">Outcome</text><text x="1057" y="263" text-anchor="middle" font-size="15" fill="#41566d">clear error or</text><text x="1057" y="286" text-anchor="middle" font-size="15" fill="#41566d">success feedback</text>
+<path d="M285 245 L345 245" stroke="#315b86" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M590 245 L650 245" stroke="#315b86" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M895 245 L955 245" stroke="#315b86" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M1057 320 C1057 455 470 455 470 320" fill="none" stroke="#315b86" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="350" y="395" width="510" height="78" rx="15" fill="#fff" stroke="#c7d4e2" stroke-width="2"/>
+<text x="605" y="428" text-anchor="middle" font-size="19" font-weight="700" fill="#214d77">If invalid: identify the field, explain the fix,</text><text x="605" y="453" text-anchor="middle" font-size="17" fill="#41566d">associate the message, and let the user correct it.</text>
+<text x="600" y="555" text-anchor="middle" font-size="16" fill="#64758a">Client checks guide the user; server validation protects the application.</text>
+<text x="600" y="585" text-anchor="middle" font-size="15" fill="#64758a">Never rely on color or placeholder text alone to explain a control.</text>
+</g></svg>

@@ -1,0 +1,15 @@
+# Hosting-only secrets and installer locks
+/config/database.php
+/config/mail.php
+/config/install.lock
+
+# Runtime lead queues / rate limit files
+/storage/*.jsonl
+/storage/rate-limit/
+
+# Google OAuth dependencies and private credentials
+/vendor/
+.env
+.env.*
+client_secret*.json
+*oauth-token*.json

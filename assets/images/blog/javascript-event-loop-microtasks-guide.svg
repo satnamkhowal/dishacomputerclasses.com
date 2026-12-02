@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+<title id="title">Browser JavaScript event loop sequence</title>
+<desc id="desc">A flow shows one task running to completion, the microtask queue draining including newly queued microtasks, a possible browser render update, then the next task.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#315b86"/></marker></defs>
+<rect width="1200" height="650" rx="26" fill="#f3f7fb"/>
+<text x="600" y="55" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#142d4e">A simplified browser event-loop turn</text>
+<rect x="90" y="140" width="300" height="145" rx="20" fill="#e6f1fb" stroke="#abc5df" stroke-width="2"/>
+<text x="240" y="192" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#214d77">1 · Run one task</text>
+<text x="240" y="229" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#41566d">synchronous code completes</text>
+<text x="240" y="255" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64758a">events, timer, script, etc.</text>
+<path d="M395 212 L445 212" stroke="#315b86" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="455" y="140" width="300" height="145" rx="20" fill="#eee9fa" stroke="#c9b9e8" stroke-width="2"/>
+<text x="605" y="192" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#563c91">2 · Drain microtasks</text>
+<text x="605" y="229" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#41566d">Promise callbacks + queueMicrotask</text>
+<text x="605" y="255" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64758a">until the queue is empty</text>
+<path d="M760 212 L810 212" stroke="#315b86" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="820" y="140" width="300" height="145" rx="20" fill="#e8f5ec" stroke="#acd5b8" stroke-width="2"/>
+<text x="970" y="192" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#236640">3 · Rendering opportunity</text>
+<text x="970" y="229" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#41566d">browser may update and paint</text>
+<text x="970" y="255" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64758a">when an update is needed</text>
+<path d="M970 295 C970 400 240 400 240 295" fill="none" stroke="#315b86" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="280" y="450" width="640" height="82" rx="18" fill="#fff0e7" stroke="#e6c4b1" stroke-width="2"/>
+<text x="600" y="484" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#8f4a2b">Then the next task can run</text>
+<text x="600" y="512" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#41566d">Long synchronous work or endless microtasks delay input and rendering.</text>
+<text x="600" y="600" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64758a">Simplified model: browser scheduling has more detail; keep each callback short.</text>
+</svg>

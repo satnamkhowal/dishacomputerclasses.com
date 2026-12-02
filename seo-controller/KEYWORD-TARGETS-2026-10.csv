@@ -1,0 +1,16 @@
+priority,cluster,search_intent,primary_query,canonical_url,content_action,status
+P0,Java hub,commercial,java course in jaipur,https://dishacomputerclasses.com/java-courses-jaipur,Review page quality and connect Java course subtopics,existing_page_review
+P0,Core Java,commercial,core java course in jaipur,https://dishacomputerclasses.com/core-java-course-jaipur,Add verified syllabus and practice work,existing_page_review
+P0,Java Full Stack,commercial,java full stack course in jaipur,https://dishacomputerclasses.com/java-full-stack-course-jaipur,Verify offer detail and unique capstone evidence,existing_page_review
+P0,Spring Boot,commercial,spring boot course in jaipur,https://dishacomputerclasses.com/spring-boot-course-jaipur,Highlight verified Spring Boot project curriculum,existing_page_review
+P1,Advanced Java,commercial,advanced java training in jaipur,https://dishacomputerclasses.com/advanced-java-course-jaipur,Clarify prerequisites and technologies,existing_page_review
+P1,Java JDBC,commercial,jdbc training in jaipur,https://dishacomputerclasses.com/jdbc-course-jaipur,Add grounded SQL and JDBC examples,existing_page_review
+P1,Hibernate,commercial,hibernate course in jaipur,https://dishacomputerclasses.com/hibernate-course-jaipur,Explain JPA relationships and real practice,existing_page_review
+P1,Java REST API,commercial,java rest api course in jaipur,https://dishacomputerclasses.com/java-rest-api-course-jaipur,Add detailed API exercise and expectations,existing_page_review
+P1,Java interviews,informational,java interview preparation in jaipur,https://dishacomputerclasses.com/java-interview-preparation-jaipur,Review originality and useful examples,existing_page_review
+P1,Full Stack broad,commercial,full stack developer course in jaipur,https://dishacomputerclasses.com/full-stack-development-course-jaipur,Retain distinct non Java full stack intent,existing_page_review
+P1,Python,commercial,python programming course in jaipur,https://dishacomputerclasses.com/python-programming-course-jaipur,Retain distinct Python intent,existing_page_review
+P1,Data analytics,commercial,data analytics course in jaipur,https://dishacomputerclasses.com/data-analytics-course-jaipur,Verify modules and related evidence,existing_page_review
+P1,Java roadmap,informational,core java roadmap for beginners,TO_BE_SELECTED_AFTER_CONTENT_REGISTRY_CHECK,Original learning roadmap linked to Core Java page,planned_check_duplicate
+P1,Spring Boot lab,informational,spring boot rest api project example,TO_BE_SELECTED_AFTER_CONTENT_REGISTRY_CHECK,Original working example and screenshots,planned_check_duplicate
+P2,Java comparisons,informational,core java vs advanced java vs spring boot,TO_BE_SELECTED_AFTER_CONTENT_REGISTRY_CHECK,Original comparative learning guide,planned_check_duplicate

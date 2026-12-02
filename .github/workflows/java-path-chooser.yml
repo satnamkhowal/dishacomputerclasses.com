@@ -1,0 +1,40 @@
+name: Java path chooser QA
+
+on:
+  pull_request:
+    paths:
+      - 'java-courses-jaipur.php'
+      - 'course-page-quick.php'
+      - 'course-page-extra-template.php'
+      - 'tests/java-path-chooser-contract.php'
+      - 'blogs/post.php'
+      - 'blogs/custom-posts.php'
+      - 'sitemap.xml'
+      - '.github/workflows/java-path-chooser.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact pull request head
+        uses: actions/checkout@v4
+
+      - name: Show PHP version
+        run: php --version
+
+      - name: Lint changed PHP files
+        run: |
+          php -l java-courses-jaipur.php
+          php -l course-page-quick.php
+          php -l course-page-extra-template.php
+          php -l tests/java-path-chooser-contract.php
+          php -l blogs/post.php
+          php -l blogs/custom-posts.php
+
+      - name: Verify Java route intent contracts
+        run: php tests/java-path-chooser-contract.php

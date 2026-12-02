@@ -1,0 +1,1206 @@
+{
+  "dbms-course-jaipur": {
+    "title": "DBMS Learning Guide",
+    "lead": "Database design, SQL and transactions",
+    "course": "sql-course-jaipur",
+    "sections": [
+      [
+        "Start with a data model",
+        "Model a library with Books, Members and Loans. Assign stable primary keys, connect each loan to one member and one book, and decide which fields may be null. Keep a book title on Books rather than copying it into every loan. This makes updates consistent and exposes the purpose of normalization."
+      ],
+      [
+        "Write useful SQL",
+        "Create the tables, insert five books and three members, and write a JOIN that lists current loans with member names. Add a due-date filter and use GROUP BY to count loans per member. Compare INNER JOIN with LEFT JOIN by including a member who has never borrowed a book."
+      ],
+      [
+        "Protect consistency",
+        "Use foreign keys and a unique constraint where the domain requires uniqueness. Wrap a checkout operation in a transaction so a failure cannot leave half an update committed. Explain atomicity, consistency, isolation and durability using that checkout example rather than memorizing definitions."
+      ],
+      [
+        "Practice and review",
+        "Deliver an entity relationship diagram, schema SQL, seed data and ten queries. Use EXPLAIN to inspect a lookup before and after an index. Test an invalid member ID, a duplicate identifier and a rolled-back transaction. Review why indexing every column can slow writes and consume storage."
+      ],
+      [
+        "DBMS lab: reproduce a failed checkout",
+        "Create two concurrent checkout requests for the same available copy. First observe the result without a constraint or locking strategy, then add a transaction and an appropriate uniqueness rule for active loans. Record the database's actual behaviour instead of assuming both requests execute sequentially. Your acceptance criteria are one successful checkout, a clear response to the other request and no orphaned loan row. Include the exact SQL and expected rows after rollback."
+      ]
+    ]
+  },
+  "deep-learning-course-jaipur": {
+    "title": "Deep Learning Study Guide",
+    "lead": "Neural networks, training and evaluation",
+    "course": "machine-learning-course-jaipur",
+    "sections": [
+      [
+        "Prerequisites and baseline",
+        "Start with Python arrays, matrix multiplication, derivatives and train/validation/test splits. Build a simple baseline before a neural network. Keep the test set untouched while choosing architecture and hyperparameters, so the final score measures generalization rather than repeated tuning."
+      ],
+      [
+        "Understand a training step",
+        "Follow a batch through a linear layer, activation and output layer. Compute a loss, calculate gradients, update parameters and clear gradients before the next step. Track both training and validation loss; a falling training loss alone does not establish useful performance."
+      ],
+      [
+        "Control overfitting",
+        "Compare a small network with a larger one on the same split. Try regularization and early stopping using validation data. For images, apply augmentation only to training samples. Record random seeds, preprocessing and versions so another learner can reproduce the experiment."
+      ],
+      [
+        "Build a reviewable project",
+        "Create an image classifier with documented labels, a baseline and a confusion matrix. Inspect false positives and false negatives instead of reporting accuracy alone. Submit a training notebook, saved preprocessing steps, example predictions and a short limitations section describing failure cases."
+      ],
+      [
+        "Deep learning lab: inspect the split",
+        "Before training, count examples per class in each split and display a small random sample with labels. Save the split identifiers with the experiment. Train one small baseline and inspect its most confident incorrect predictions. Write down whether each error suggests a label problem, insufficient examples or an ambiguous task. Change one factor, run again and compare the same validation examples. Keep the final test set for the end."
+      ]
+    ]
+  },
+  "computer-vision-course-jaipur": {
+    "title": "Computer Vision Learning Guide",
+    "lead": "Images, classification and object detection",
+    "course": "artificial-intelligence-course-jaipur",
+    "sections": [
+      [
+        "Understand image data",
+        "Inspect width, height, channels and numeric range before processing images. Convert colour spaces deliberately and keep resizing consistent between training and inference. Display a sample after each preprocessing step; a channel-order error can produce a technically valid array with incorrect meaning."
+      ],
+      [
+        "Choose the task",
+        "Classification assigns an image label, detection locates objects with boxes, and segmentation labels pixels. Choose annotations that fit the task. Do not evaluate a detector as though it were a classifier: localization quality and missed objects matter as well as category predictions."
+      ],
+      [
+        "Prevent data leakage",
+        "Keep images from the same source, video or person in one split when they are strongly related. Randomly splitting adjacent video frames can inflate results. Check class balance and evaluate difficult lighting, occlusion and unfamiliar backgrounds separately."
+      ],
+      [
+        "Practice project",
+        "Build a small object-counting demonstration using data you are allowed to use. Start with a manually checked validation set. Report precision, recall and examples of missed or duplicated objects. Deliver annotation notes, inference instructions and a failure gallery rather than an unsupported deployment claim."
+      ],
+      [
+        "Computer vision lab: evaluate difficult examples",
+        "Make a separate evaluation folder containing low light, partially hidden and unusually oriented objects. Keep the original images and document transformations. Run the same model and threshold over every category. Count missed objects and false detections manually for this small set. Explain why a threshold that improves recall may also increase false positives. A useful report includes several annotated mistakes and a clear statement of the conditions that were not tested."
+      ]
+    ]
+  },
+  "operating-system-course-jaipur": {
+    "title": "Operating Systems Study Guide",
+    "lead": "Processes, memory, files and concurrency",
+    "course": "linux-course-jaipur",
+    "sections": [
+      [
+        "Processes and threads",
+        "Run a small program twice and inspect its process IDs. Compare independent process memory with threads sharing one address space. Explain how scheduling allows multiple tasks to make progress, and distinguish a program waiting for input from one actively using a processor."
+      ],
+      [
+        "Memory and virtual addresses",
+        "Trace a variable from source code to a process address space. Study stack, heap and virtual memory before page replacement algorithms. Use a bounded allocation experiment to observe memory growth, without exhausting a shared or production machine."
+      ],
+      [
+        "Concurrency and deadlocks",
+        "Create a counter updated by two threads, observe a race and protect it with a lock. For deadlock, draw a resource wait graph and identify a circular dependency. Compare prevention through a fixed lock ordering with detection after a cycle forms."
+      ],
+      [
+        "Files and practical revision",
+        "Practice file permissions, directory traversal and process inspection in a disposable workspace. Explain why a file descriptor differs from a filename. Submit a short lab log covering process states, synchronization and file access failures, then connect each observation to its operating-system concept."
+      ],
+      [
+        "Operating systems lab: trace a blocked task",
+        "Run a program that waits for standard input and compare it with a program performing a bounded computation. Observe process states using your operating system's process viewer. Then redirect input from a file and explain why the waiting behaviour changes. Do not terminate unrelated processes. Record the commands, process IDs and observations in a lab notebook, and explain the difference between waiting for an event and consuming CPU time."
+      ]
+    ]
+  },
+  "system-design-course-jaipur": {
+    "title": "System Design Learning Guide",
+    "lead": "Requirements, APIs, storage and tradeoffs",
+    "course": "full-stack-development-course-jaipur",
+    "sections": [
+      [
+        "Start with requirements",
+        "Design a booking service by listing users, booking creation, cancellation and availability queries. State expected traffic, data size and acceptable latency as assumptions. Separate functional behaviour from reliability and performance goals before drawing infrastructure."
+      ],
+      [
+        "Model a working first version",
+        "Define API requests and responses, database entities and a transaction that prevents double booking. Start with a single application and relational database. Trace one request end to end and identify the component that owns each consistency rule."
+      ],
+      [
+        "Scale from a measured bottleneck",
+        "Add an index before adding an entire caching layer. If caching is justified, define keys, expiry and invalidation. If background jobs are needed, plan retries and idempotency so repeated delivery cannot create duplicate bookings or notifications."
+      ],
+      [
+        "Explain failure behaviour",
+        "Describe what happens when a database is unavailable, a client retries or a worker crashes after completing work. Document monitoring, timeout choices and recovery. Deliver a diagram, API sketch, schema and tradeoff table; there is no single architecture that fits every workload."
+      ],
+      [
+        "System design lab: prevent duplicate bookings",
+        "Write a sequence of two clients requesting the last seat at the same time. Identify where availability is checked and where ownership becomes permanent. Propose a database constraint or transactional update that enforces the rule, then show what each client receives. Add an idempotency key for a retried booking request and describe how it is stored. Review the design against one worker crash, one timeout and one repeated request."
+      ]
+    ]
+  },
+  "dsa-course-jaipur": {
+    "title": "Data Structures and Algorithms Learning Path",
+    "lead": "Complexity, problem solving and coding practice",
+    "course": "full-stack-development-course-jaipur",
+    "sections": [
+      [
+        "Reason about complexity",
+        "Begin with arrays, strings and hash maps. For each solution, describe input size and count the dominant operations. Contrast a nested search with a hash-based lookup, including the memory tradeoff. Test empty input, duplicates and large inputs rather than checking only the happy path."
+      ],
+      [
+        "Learn patterns through examples",
+        "Practice two pointers on a sorted array, sliding windows on contiguous ranges and binary search on a monotonic condition. State the invariant that remains true after each step. Avoid choosing a pattern from keywords without checking whether its assumptions hold."
+      ],
+      [
+        "Add linked and hierarchical structures",
+        "Implement a stack and queue, then traverse a tree with depth-first and breadth-first approaches. Use a visited set when traversing a graph with cycles. Explain why recursive depth can become a practical limit and when an explicit stack is appropriate."
+      ],
+      [
+        "Connect DSA to application work",
+        "Build an autocomplete prototype or dependency traversal tool. Compare a straightforward baseline with your improved approach using the same data. Submit code, tests and complexity notes. DSA supports developer interviews and reasoning, while application skills still require APIs, databases, debugging and projects."
+      ],
+      [
+        "DSA lab: compare duplicate detection approaches",
+        "Implement duplicate detection once with a pairwise comparison and once with a set. Use the same test inputs: an empty array, a single value, repeated values at different positions and a long array without duplicates. Explain the dominant operations and extra space in each approach. Measure several runs if you benchmark, and keep input generation separate from timing. A faster result on one tiny input does not prove better asymptotic behaviour."
+      ]
+    ]
+  },
+  "natural-language-processing-course-jaipur": {
+    "title": "Natural Language Processing Learning Guide",
+    "lead": "Text preparation, baselines and language-model evaluation",
+    "course": "artificial-intelligence-course-jaipur",
+    "sections": [
+      [
+        "Define a text task",
+        "Choose a specific task such as support-ticket classification. Collect examples with permission, remove unnecessary personal information and write clear label definitions. Keep related messages in the same split so near duplicates do not leak from training into evaluation."
+      ],
+      [
+        "Build a baseline",
+        "Compare a simple keyword rule with a bag-of-words or TF-IDF classifier. Inspect tokenization, punctuation and language-specific handling. A baseline makes it possible to tell whether a more complex model actually improves the task."
+      ],
+      [
+        "Evaluate relevant errors",
+        "Use a confusion matrix and per-class precision and recall. Inspect short messages, ambiguous wording and mixed languages separately. For generated text, assess correctness and supported evidence rather than relying only on fluent wording."
+      ],
+      [
+        "Deliver a useful experiment",
+        "Create a ticket classifier with an uncertainty or manual-review path. Include dataset notes, split logic, example mistakes and reproducible inference instructions. Document what the system should not decide automatically and how new data will be checked before retraining."
+      ],
+      [
+        "NLP lab: inspect ambiguous labels",
+        "Write fifteen short support messages across three categories, including examples that fit two categories. Define how such messages should be labelled before training. Compare a rule-based baseline and a simple text classifier on a held-out set. Inspect every disagreement and decide whether the model, label definition or input ambiguity caused it. Record uncertainty explicitly. Avoid promising that a small classroom dataset represents all languages, users or production traffic."
+      ]
+    ]
+  },
+  "python-data-analysis-course-jaipur": {
+    "title": "Python for Data Analysis Learning Guide",
+    "lead": "Cleaning, joining and explaining tabular data",
+    "course": "data-analytics-course-jaipur",
+    "sections": [
+      [
+        "Inspect before cleaning",
+        "Load a small CSV and inspect column types, row counts, missing values and duplicate keys. Keep the original file unchanged. Record assumptions about dates, currency and units before converting values, because a successful conversion can still encode the wrong meaning."
+      ],
+      [
+        "Transform and join safely",
+        "Filter rows, derive columns and group data to answer a defined question. Before joining two tables, check key uniqueness and expected join cardinality. Compare row counts before and after the join to catch accidental multiplication of records."
+      ],
+      [
+        "Explain the result",
+        "Build a summary table and a chart that answer the original question. Label units, time periods and exclusions. Distinguish an observed association from a causal explanation, and disclose missing records that could change the interpretation."
+      ],
+      [
+        "Practice project",
+        "Analyze monthly orders using separate customers and transactions tables. Deliver a notebook, data dictionary, cleaning log and three business questions with answers. Add checks for missing order IDs, negative quantities and duplicate transactions. Re-run the notebook from a clean session to confirm reproducibility."
+      ],
+      [
+        "Data analysis lab: verify a join",
+        "Create a customers table with unique customer IDs and an orders table with repeated customer IDs. Join them and confirm that the number of order rows is preserved. Then deliberately duplicate a customer record and observe the inflated totals. Add a uniqueness check that fails before the merge. Present the original total, incorrect total and corrected total with an explanation. This exercise turns a common silent reporting error into an explicit test."
+      ]
+    ]
+  },
+  "backend-development-course-jaipur": {
+    "title": "Backend Development Learning Path",
+    "lead": "HTTP APIs, databases, authentication and deployment",
+    "course": "node-js-course-jaipur",
+    "sections": [
+      [
+        "Define an API contract",
+        "Model a task-management API with endpoints for creating, reading, updating and deleting tasks. Specify request fields, response shapes and status codes. Validate input at the boundary and distinguish malformed input, missing resources and unauthorized actions."
+      ],
+      [
+        "Store data consistently",
+        "Use a database schema with explicit ownership and foreign keys. Parameterize queries instead of concatenating untrusted input. Put related writes in a transaction and test what happens if the second write fails."
+      ],
+      [
+        "Protect user actions",
+        "Separate authentication from authorization. A valid login does not mean a user can edit someone else's task. Test object-level permissions, expired sessions and invalid payloads. Keep secrets outside source control and avoid logging passwords or tokens."
+      ],
+      [
+        "Ship a reviewable project",
+        "Deliver API documentation, database migrations and tests for successful and failed requests. Add structured logs, health checks and an environment configuration example without credentials. Explain how the application recovers from failed database connections and repeated client requests."
+      ],
+      [
+        "Backend lab: test resource ownership",
+        "Create two test users and one task owned by each user. Verify that each can read and change their own task. Then attempt the same operations with the other user's task ID. The API must enforce ownership on the server rather than trusting a hidden button in the interface. Test missing credentials, malformed IDs and valid IDs that do not exist. Record status codes and confirm that responses do not disclose another user's private fields."
+      ]
+    ]
+  },
+  "web-designing-course-jaipur": {
+    "title": "Web Designing Learning Guide",
+    "lead": "Semantic HTML, responsive CSS and accessible interfaces",
+    "course": "web-development-course-jaipur",
+    "sections": [
+      [
+        "Build semantic structure",
+        "Create a small institute page with header, navigation, main and footer landmarks. Use headings to describe the document hierarchy and labels for form controls. Choose links for navigation and buttons for actions so keyboard users receive predictable behaviour."
+      ],
+      [
+        "Make layouts responsive",
+        "Start with a single-column layout and add wider layouts when content needs them. Use flexible images and grids, then test long headings and narrow screens. Fix the element that causes horizontal overflow instead of hiding overflow across the entire page."
+      ],
+      [
+        "Design usable interactions",
+        "Provide visible keyboard focus, clear form errors and sufficient text contrast. Keep important actions easy to tap. Show loading and error states for network-dependent interactions, and respect reduced-motion preferences when introducing animation."
+      ],
+      [
+        "Practice project",
+        "Build a three-page training website with a course listing, details page and enquiry form. Test keyboard navigation, 320-pixel width, image loading and readable text at zoom. Submit screenshots and an explanation of layout, typography and accessibility decisions."
+      ],
+      [
+        "Web design lab: complete the form by keyboard",
+        "Open the enquiry form and complete it using only the keyboard. Check that focus order follows the visual reading order and remains visible. Submit an invalid email and a missing required name, then verify that errors identify the field and explain the correction. Repeat at a narrow viewport with long course names. Keep labels visible instead of relying only on placeholders. Document one accessibility issue you found and the change that resolved it."
+      ]
+    ]
+  },
+  "why-students-struggle-learning-programming": {
+    "title": "Why Students Struggle When Learning Programming",
+    "lead": "A practical way to move from tutorials to independent coding",
+    "course": "python-programming-course-jaipur",
+    "sections": [
+      [
+        "Replace passive repetition with recall",
+        "Watching a solution can make unfamiliar code feel familiar without making it retrievable. After a short lesson, close the example and rebuild a smaller version. Write down what you remember, what fails and what you need to look up. Use the gaps to choose the next practice session."
+      ],
+      [
+        "Reduce the size of the problem",
+        "A complete application asks you to manage syntax, data, tools and design simultaneously. Start with one function and a concrete input/output example. Build a working version, test an edge case and then connect it to the next function. Smaller steps make errors explainable."
+      ],
+      [
+        "Debug one assumption at a time",
+        "Read the exact error and locate the first relevant line in your code. Inspect input values and types before rewriting the program. State an expected value, measure the actual value and change one cause. Keep a short record of bugs and their explanations so recurring mistakes become visible."
+      ],
+      [
+        "Use a repeatable weekly practice loop",
+        "Choose one small deliverable, such as a file-based expense tracker. Spend sessions implementing, testing and explaining it rather than collecting unrelated tutorials. At the end of the week, rebuild a key feature without the guide. Adjust the next week's scope based on what you can demonstrate."
+      ],
+      [
+        "Measure understanding through evidence",
+        "Explain why a loop terminates, what happens for an empty file and how invalid input is handled. Share a minimal reproducible example when seeking help. Progress is the ability to solve and explain increasingly unfamiliar tasks; it is not the number of videos completed."
+      ],
+      [
+        "Practice lab: explain a small program",
+        "Build a command-line list of expenses with add and total operations. Keep the first version in memory before adding file storage. Test an empty list, a decimal amount and invalid input. Explain where validation belongs and what happens when the file cannot be read. If you get stuck, reduce the task to the smallest failing example and ask for help with the expected result, actual result and code needed to reproduce it."
+      ]
+    ]
+  },
+  "web-development-trends-that-will-dominate-2027": {
+    "title": "Web Development Skills to Prepare for 2027",
+    "lead": "A planning guide, with predictions clearly separated from established engineering practice",
+    "course": "full-stack-development-course-jaipur",
+    "sections": [
+      [
+        "Treat the headline as a planning question",
+        "No one can verify in advance which technologies will dominate 2027. This guide therefore uses the historical URL as a place to plan durable skills. Check current project requirements and official documentation before choosing a framework, and distinguish a prediction from demonstrated adoption."
+      ],
+      [
+        "Strengthen browser and interface fundamentals",
+        "Semantic HTML, responsive layout, keyboard access and JavaScript debugging remain useful across framework choices. Build an interface with loading, empty and error states. Evaluate it on a narrow screen and a slower connection before adding animation or new dependencies."
+      ],
+      [
+        "Learn complete data flows",
+        "Trace a user action through the frontend, API, authorization check, database and response. Add input validation and object-level permission tests. A developer who understands this flow can judge whether a new rendering model or framework simplifies a real requirement."
+      ],
+      [
+        "Evaluate AI assistance with tests and review",
+        "Use generated code as a proposal that needs explanation, testing and security review. Verify unfamiliar APIs against official documentation. Keep credentials and personal data out of prompts unless you have an approved environment and a defined reason to share them."
+      ],
+      [
+        "Choose one measurable experiment",
+        "Compare two implementations of a small feature using the same functionality, data and test environment. Record loading behaviour, bundle size, accessibility and maintenance cost. Keep the simpler approach when a new tool cannot demonstrate a benefit. Revisit the decision when requirements change."
+      ],
+      [
+        "Planning lab: compare two implementations",
+        "Choose a simple course listing with filtering. Implement one baseline and one alternative approach while keeping content, image sizes and features the same. Record the test device, connection conditions and repeated measurements. Include keyboard usability and code complexity in the comparison, not just a single speed score. Explain which tradeoff matters for this project. Treat any conclusion as local to the tested scenario rather than evidence that one tool will dominate the industry."
+      ]
+    ]
+  },
+  "c-function-parameters-and-arguments": {
+    "title": "Function Parameters and Arguments in C",
+    "lead": "Trace value copies, return values and pointer arguments with a complete C program",
+    "course": "c-programming-course-jaipur",
+    "sections": [
+      [
+        "Distinguish a parameter from an argument",
+        "In add(int left, int right), left and right are parameter variables declared by the function. In add(2, 3), the expressions 2 and 3 are arguments supplied by the caller. Trace which argument initializes which parameter before reading the function body. Keep the function declaration visible before the call so the compiler can check the declared interface."
+      ],
+      [
+        "Predict the effect on the caller",
+        "C passes argument values into the function. Assigning 99 to a local integer parameter changes that parameter, not the caller's integer. A return statement can communicate a computed result, which the caller must use or store. Before running the example, predict the value of score after change_copy and write down why it should remain 7."
+      ],
+      [
+        "Use a pointer when the object must change",
+        "Passing &score supplies a pointer value identifying score. The function still receives a value copy, but writing through that valid pointer changes the referenced object. This is different from giving C a separate pass-by-reference calling mode. The example checks for NULL; that check does not make a dangling pointer or a pointer to an invalid object safe."
+      ],
+      [
+        "Compile, run and compare your prediction",
+        "Save the complete example as parameters.c. Compile with gcc -std=c11 -Wall -Wextra -Werror parameters.c -o parameters, then run ./parameters. Compare each printed line with your prediction. Treat a compiler warning as a question about the interface or implementation rather than suppressing it. The small fixed integers keep this exercise focused on parameter behaviour."
+      ],
+      [
+        "Practice a return-value version",
+        "Replace change_original with a function that returns the new integer, then write score = updated_score(score). Explain how this differs from modifying score through a pointer. Next, call add with a negative value and add a test where both inputs are zero. Keep inputs small: signed integer overflow is a separate issue and is not handled by this introductory add function."
+      ],
+      [
+        "Review checklist",
+        "You should be able to label the arguments at a call site, label the parameters in a definition, explain why change_copy leaves score unchanged and explain why *value can update score in the pointer version. If the program behaves differently, reproduce the exact compiler command and compare the copied source before changing several lines at once."
+      ]
+    ],
+    "examples": [
+      {
+        "heading": "Complete C example",
+        "code": "#include <stdio.h>\n\nstatic void change_copy(int value)\n{\n    value = 99;\n    printf(\"inside copy: %d\\n\", value);\n}\n\nstatic void change_original(int *value)\n{\n    if (value != NULL) {\n        *value = 99;\n    }\n}\n\nstatic int add(int left, int right)\n{\n    return left + right;\n}\n\nint main(void)\n{\n    int score = 7;\n    change_copy(score);\n    printf(\"after copy: %d\\n\", score);\n    change_original(&score);\n    printf(\"after pointer: %d\\n\", score);\n    printf(\"sum: %d\\n\", add(2, 3));\n    return 0;\n}\n",
+        "expected": "inside copy: 99\nafter copy: 7\nafter pointer: 99\nsum: 5"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GNU C manual: function parameter variables",
+        "url": "https://www.gnu.org/software/c-intro-and-ref/manual/html_node/Function-Parameter-Variables.html"
+      },
+      {
+        "label": "GNU C manual: function call semantics",
+        "url": "https://www.gnu.org/software/c-intro-and-ref/manual/html_node/Function-Call-Semantics.html"
+      }
+    ]
+  },
+  "css-box-model-margin-border-padding": {
+    "title": "CSS Box Model: Margin, Border and Padding",
+    "lead": "Calculate an element's width and verify content-box versus border-box in browser developer tools",
+    "course": "web-development-course-jaipur",
+    "sections": [
+      [
+        "Identify the four areas",
+        "Inspect a simple block element in browser developer tools. Find its content, padding, border and margin in the box-model view. Padding creates space inside the border, while margin controls space outside it. Use the highlighted diagram to determine which declaration creates a visible gap before changing unrelated layout properties."
+      ],
+      [
+        "Calculate the content-box example",
+        "The example declares a 200px content width, 12px padding on each horizontal side and a 3px border on each horizontal side. With content-box sizing, the border-box width is 200 + 24 + 6 = 230px. The two horizontal 10px margins sit outside that box; they do not become part of the 230px border-box measurement."
+      ],
+      [
+        "Calculate the border-box example",
+        "For the second element, border-box includes horizontal padding and border within the declared 200px width. With these values, the remaining content width is 200 - 24 - 6 = 170px. Margin remains outside. These calculations describe the supplied fixed-width block example; other layout constraints can influence an element's used size."
+      ],
+      [
+        "Measure before fixing overflow",
+        "Copy the complete HTML into a local file and open it in a browser. Select each sample in developer tools and record its border-box width. The first should measure 230px and the second 200px. Change padding to 20px and recalculate both values before checking again. Do not include margin in a bounding-rectangle measurement."
+      ],
+      [
+        "Choose the right spacing tool",
+        "Use padding when content needs breathing room inside a component, and margin or a parent layout's gap when separate components need space between them. Check margin collapsing when vertical block margins behave unexpectedly. border-box helps make declared widths easier to reason about, but it does not automatically fix oversized children, unbroken content or every overflow problem."
+      ],
+      [
+        "Practice a responsive card",
+        "Create a second version with width: 100%, max-width: 24rem and box-sizing: border-box. Add a long course title, then test a narrow viewport and browser zoom. Confirm that the text wraps and the card stays within its container. Record the declaration responsible for any overflow rather than hiding horizontal overflow on the whole document."
+      ]
+    ],
+    "examples": [
+      {
+        "heading": "Copy into box-model.html",
+        "code": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Measure the CSS box model</title>\n<style>\n  .sample {\n    width: 200px;\n    padding: 12px;\n    border: 3px solid navy;\n    margin: 10px;\n    overflow-wrap: anywhere;\n  }\n  .content { box-sizing: content-box; }\n  .border { box-sizing: border-box; }\n</style>\n<div class=\"sample content\">Content-box example</div>\n<div class=\"sample border\">Border-box example</div>\n</html>\n",
+        "expected": "First border-box width: 230px\nSecond border-box width: 200px\nBoth have 10px margins outside their border boxes."
+      }
+    ],
+    "sources": [
+      {
+        "label": "MDN: box-sizing",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing"
+      },
+      {
+        "label": "MDN: the box model",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model"
+      }
+    ]
+  },
+  "reading-and-writing-files-in-c": {
+    "title": "Reading and Writing Files in C",
+    "lead": "Practice stream creation, checked writes, bounded reads and cleanup with a complete C example",
+    "course": "c-programming-course-jaipur",
+    "sections": [
+      [
+        "Follow the stream lifecycle",
+        "Plan the program as create or open, check, write, reposition or reopen for reading, read, inspect the result and close. The example uses tmpfile so the exercise does not overwrite a named document. For a persistent file, choose an explicit path and review the fopen mode first; opening an existing file with w can truncate it."
+      ],
+      [
+        "Make the first run reproducible",
+        "Save the example as file_io.c and compile with gcc -std=c11 -Wall -Wextra -Werror file_io.c -o file_io. Run ./file_io and compare the output below. The supplied records are intentionally shorter than the 64-byte buffer. Keep this first run unchanged so unexpected output can be separated from changes you introduce during practice."
+      ],
+      [
+        "Test an empty stream deliberately",
+        "Run ./file_io empty. The program creates the stream but skips writing records, so the documented result is chunks read: 0. This is a normal end-of-input case, not a read failure. Compare that outcome with tmpfile returning NULL or ferror reporting a read problem, both of which make the program return a failure status."
+      ],
+      [
+        "Understand bounded reading",
+        "fgets reads into the buffer within the supplied capacity and terminates a successfully read string. A newline that is read stays in the string. One successful call does not necessarily represent a whole logical line: a longer record may need several calls. The counter therefore says chunks rather than lines. Do not claim this small demonstration parses arbitrary CSV or binary files."
+      ],
+      [
+        "Check state changes and cleanup",
+        "fseek returns the update stream to its beginning before reading; its result is checked. The example also checks writing, reading and closing outcomes. A single cleanup label ensures that the stream is closed after an error once it has been created. The temporary file is removed when closed; this example is for practice, not persistent storage."
+      ],
+      [
+        "Extend the exercise in controlled steps",
+        "First change one record and confirm both content and chunk count. Next make a record longer than the buffer and predict how many fgets calls it needs, including any remaining newline. Then build a separate named-file version in a disposable folder, using r to read existing content or a to append. Never point an introductory w-mode exercise at files you need to keep."
+      ],
+      [
+        "Explain what the example does not test",
+        "The empty option is tested, but it does not simulate a storage failure. To investigate actual I/O failures, use an isolated test environment and describe the failing operation and return value. Do not assume a NULL read result always means normal end-of-file, and do not continue using a FILE pointer after fclose."
+      ]
+    ],
+    "examples": [
+      {
+        "heading": "Complete file_io.c example",
+        "code": "#include <stdio.h>\n#include <string.h>\n\nint main(int argc, char **argv)\n{\n    int empty = argc == 2 && strcmp(argv[1], \"empty\") == 0;\n    if (argc > 2 || (argc == 2 && !empty)) {\n        fputs(\"usage: file_io [empty]\\n\", stderr);\n        return 2;\n    }\n\n    FILE *stream = tmpfile();\n    if (stream == NULL) {\n        perror(\"tmpfile\");\n        return 1;\n    }\n\n    int status = 0;\n    if (!empty && fputs(\"Java practice\\nC file handling\\n\", stream) == EOF) {\n        perror(\"write\");\n        status = 1;\n        goto cleanup;\n    }\n    if (fseek(stream, 0L, SEEK_SET) != 0) {\n        perror(\"seek\");\n        status = 1;\n        goto cleanup;\n    }\n\n    char buffer[64];\n    unsigned int chunks = 0;\n    while (fgets(buffer, sizeof buffer, stream) != NULL) {\n        if (fputs(buffer, stdout) == EOF) {\n            status = 1;\n            goto cleanup;\n        }\n        ++chunks;\n    }\n    if (ferror(stream)) {\n        fputs(\"read failed\\n\", stderr);\n        status = 1;\n        goto cleanup;\n    }\n    if (printf(\"chunks read: %u\\n\", chunks) < 0) {\n        status = 1;\n    }\n\ncleanup:\n    if (fclose(stream) == EOF) {\n        perror(\"close\");\n        status = 1;\n    }\n    return status;\n}\n",
+        "expected": "Normal run:\nJava practice\nC file handling\nchunks read: 2\n\nRun with empty argument:\nchunks read: 0"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GNU C Library: opening streams",
+        "url": "https://sourceware.org/glibc/manual/2.43/html_node/Opening-Streams.html"
+      },
+      {
+        "label": "GNU C Library: temporary files",
+        "url": "https://sourceware.org/glibc/manual/2.42/html_node/Temporary-Files.html"
+      },
+      {
+        "label": "The Open Group: fgets contract",
+        "url": "https://pubs.opengroup.org/onlinepubs/009696699/functions/fgets.html"
+      }
+    ]
+  },
+  "github-for-data-analytics-projects": {
+    "title": "GitHub for Data Analytics Projects",
+    "lead": "Organize, document and review an analytics repository so another learner can reproduce your work",
+    "course": "data-analytics-course-jaipur",
+    "sections": [
+      [
+        "Start with one question and permitted data",
+        "Choose a bounded question such as comparing product revenue in a synthetic orders sample. Write the question before creating charts. Record where the dataset came from, whether redistribution is allowed and which fields mean what. Use generated classroom records for this exercise; a portfolio repository does not need private customer or employer data to demonstrate analysis skills."
+      ],
+      [
+        "Separate inputs, analysis and explanation",
+        "Keep a small permitted sample under data, analysis logic in a script or notebook, and the project explanation in README.md. Describe how inputs become outputs and where each transformation happens. Avoid a repository containing only a screenshot: a reviewer should also understand the calculation and the steps needed to reproduce it."
+      ],
+      [
+        "Write a README that can be followed",
+        "Use the example below as a starting template, then replace its instructions with your actual setup, command and expected output. Explain the question, data source, field definitions, cleaning decisions and limitations. If the project requires additional packages, record the versions used. Include a compact result table only after it agrees with the committed input and analysis."
+      ],
+      [
+        "Review the staged changes",
+        "Before a commit, use git status and git diff --staged to check the files and content you are about to record. Stage a small coherent change such as documenting the dataset or adding a duplicate-ID check. Write a commit message that identifies that change. A visible sequence of understandable improvements is more useful than manufacturing a long commit history."
+      ],
+      [
+        "Use ignore rules with the right expectation",
+        "Add local environment files, caches and private input folders to .gitignore before staging them. Git ignore rules concern untracked files; adding a rule does not remove a file already tracked or erase earlier commits. Inspect what is actually tracked. If credentials were exposed, remove their validity through the relevant service rather than assuming an ignore rule makes them safe."
+      ],
+      [
+        "Test reproduction in a fresh copy",
+        "After preparing the project, make a separate local copy from the committed version and follow only the README. Check that every required input is available, file paths work and commands do not depend on unsaved notebook state. Record discrepancies and fix the instructions or implementation. Do not claim reproducibility merely because the project runs in your original working folder."
+      ],
+      [
+        "Practice a reviewable mini project",
+        "Implement the synthetic orders example: validate unique order IDs, calculate quantity times unit_price, group revenue by product and display the result. Add an empty-input case and a duplicate-ID case with explicit expected behaviour. Ask a peer to explain your result from the README and source. Their questions show which assumptions or steps still need documentation."
+      ],
+      [
+        "Finish the portfolio handoff",
+        "Provide a direct repository link only after checking access and reviewing all committed files. Keep screenshots consistent with the current code, identify the sample's limitations and distinguish your work from borrowed libraries or datasets. Do not invent a company assignment, client outcome or placement result. The deliverable is evidence of a clear analysis process and a result someone else can inspect."
+      ]
+    ],
+    "examples": [
+      {
+        "heading": "README starting template—complete before publishing",
+        "code": "# Sample Orders Analysis\n\n## Question\nWhich product has the highest revenue in the supplied synthetic sample?\n\n## Data\nUse a small, synthetic CSV with these fields:\norder_id, product, quantity, unit_price\nDocument units and explain missing-value handling.\nNever substitute private customer records into this public example.\n\n## Project files\n- README.md: question, setup, data notes and limitations\n- analysis.py: cleaning, validation and calculation steps you implement\n- data/sample.csv: permitted synthetic input\n- .gitignore: local/private files excluded from future additions\n\n## Reproduce\n1. State the Python version and any dependency versions you use.\n2. Add your actual command for running analysis.py.\n3. State the expected output for the committed sample.\n4. Run those instructions from a fresh local copy.\n\n## Review\nCheck duplicate order IDs, missing product names and invalid quantities.\nExplain whether unit_price and calculated revenue include tax.\n\n## Limitations\nThis is a classroom sample, not evidence about a real market.\nComplete the run command and expected output before publishing.\n",
+        "expected": "A complete project has an actual run command, documented input and expected output. The template is a checklist, not a completed analysis or a claim that files already exist."
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Docs: repository READMEs",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+      },
+      {
+        "label": "GitHub Docs: ignoring files",
+        "url": "https://docs.github.com/en/get-started/git-basics/ignoring-files"
+      },
+      {
+        "label": "Git: gitignore and tracked-file behaviour",
+        "url": "https://git-scm.com/docs/gitignore"
+      }
+    ]
+  },
+  "data-analyst-portfolio-website": {
+    "title": "Build a Data Analyst Portfolio Website",
+    "lead": "Present one transparent analysis case study with data, method, results and limitations",
+    "course": "data-analytics-course-jaipur",
+    "sections": [
+      [
+        "Choose evidence for the reader",
+        "A portfolio should help a reviewer understand a question you investigated, the work you performed and the evidence behind the result. Start with one coherent case study rather than an unverified list of tools. State whether the data is synthetic, public or privately supplied, and only publish material you have permission to share."
+      ],
+      [
+        "Make the page easy to scan",
+        "Use a short introduction, a project summary and a case-study section with a clear heading. Put the question and conclusion near each other, then explain the method. Add working source links where appropriate. Avoid presenting unfinished templates, empty project cards or decorative dashboard images as completed analytical work."
+      ],
+      [
+        "Connect every result to its input",
+        "The self-contained example below includes all three synthetic input records, row calculations and product totals. A reader can verify 100 plus 50 plus 50 equals 200 without obtaining a hidden file. For a larger project, provide a permitted sample or clear retrieval instructions, a data dictionary and the steps needed to reproduce the result."
+      ],
+      [
+        "Explain an analytical decision",
+        "Describe how you handled duplicate identifiers, missing values and units. Separate a measured result from an interpretation. In the example, Notebook revenue exceeds Pen revenue in an invented three-order sample; this does not prove a real market preference or profit advantage. Mention what information would be needed to investigate those broader questions."
+      ],
+      [
+        "Use accessible charts and tables",
+        "Do not make a screenshot the only way to understand a result. Provide a text explanation of important findings and an accessible table when exact values matter. For a complex chart image, provide a suitable short alternative and a fuller equivalent description nearby or through an appropriate link. Give tables meaningful captions and identify header cells."
+      ],
+      [
+        "Review the complete browser experience",
+        "Save the example as portfolio.html and open it locally. Check the project navigation link, heading order, table readability and keyboard access. Test narrow screens and browser zoom. If you later add a repository or dashboard link, verify that a reader without your account can access the intended content and that it does not expose private records."
+      ],
+      [
+        "Practice a second version",
+        "Replace the invented records with a different permitted sample and recalculate every result. Keep units explicit and include one data-quality check. Ask another learner to reproduce the total from the page. If the explanation cannot account for a number, revise the analysis before polishing the design."
+      ],
+      [
+        "Know what publishing changes",
+        "A local HTML file is a practice artifact. Hosting it publishes content to an audience whose access rules you must understand. Static hosts can serve HTML/CSS/JavaScript, but they do not automatically turn a local analysis into a private application. Review all files and screenshots before publishing. Do not add fictional employers, client impact, certificates or placement claims."
+      ]
+    ],
+    "examples": [
+      {
+        "heading": "Complete local portfolio.html example",
+        "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Data Analyst Portfolio: Synthetic Orders Study</title>\n<style>\nbody { font: 1rem/1.6 system-ui, sans-serif; margin: 0; padding: 1rem; color: #183047; }\nmain { max-width: 52rem; margin: auto; }\ntable { width: 100%; border-collapse: collapse; }\nth, td { text-align: left; padding: .4rem; border: 1px solid #adc0cf; }\na { color: #124e94; }\n</style>\n</head>\n<body>\n<main>\n<h1>My Data Analysis Practice</h1>\n<p>Classroom portfolio example using synthetic records. No real client outcome is claimed.</p>\n<nav aria-label=\"Project navigation\"><a href=\"#orders-study\">Orders case study</a></nav>\n<article id=\"orders-study\">\n<h2>Which product generated more revenue?</h2>\n<p>Question: compare revenue for two products in a three-order synthetic sample.</p>\n<table>\n<caption>Complete synthetic input. Prices are arbitrary INR values.</caption>\n<thead><tr><th scope=\"col\">Order</th><th scope=\"col\">Product</th><th scope=\"col\">Quantity</th><th scope=\"col\">Unit price</th></tr></thead>\n<tbody>\n<tr><td>1</td><td>Notebook</td><td>2</td><td>50</td></tr>\n<tr><td>2</td><td>Pen</td><td>5</td><td>10</td></tr>\n<tr><td>3</td><td>Notebook</td><td>1</td><td>50</td></tr>\n</tbody>\n</table>\n<h3>Method</h3>\n<p>Check distinct order IDs and positive quantities. Calculate quantity times unit price for each order, then sum by product. Row values are 100, 50 and 50 INR.</p>\n<table>\n<caption>Revenue by product in this sample only</caption>\n<thead><tr><th scope=\"col\">Product</th><th scope=\"col\">Revenue (INR)</th></tr></thead>\n<tbody><tr><th scope=\"row\">Notebook</th><td>150</td></tr><tr><th scope=\"row\">Pen</th><td>50</td></tr></tbody>\n</table>\n<p>Total sample revenue: <strong id=\"sample-revenue\">200 INR</strong>.</p>\n<h3>Interpretation and limitations</h3>\n<p>Notebooks contribute more revenue in this sample. Three invented records cannot establish real customer demand, profit or a market trend. Tax, returns and costs are not modelled.</p>\n<h3>Next check</h3>\n<p>Insert a duplicate order ID and decide how the analysis should report it before recalculating totals.</p>\n</article>\n</main>\n</body>\n</html>\n",
+        "expected": "Input row revenue: 100, 50 and 50 INR.\nNotebook: 150 INR. Pen: 50 INR.\nTotal: 200 INR.\nThis is synthetic classroom data, not a real business result."
+      }
+    ],
+    "sources": [
+      {
+        "label": "W3C WAI: text alternatives for complex images",
+        "url": "https://www.w3.org/WAI/tutorials/images/complex/"
+      },
+      {
+        "label": "GitHub Docs: GitHub Pages static hosting",
+        "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
+      }
+    ]
+  },
+  "handling-api-data-in-react": {
+    "title": "Handling API Data in React",
+    "lead": "Build explicit loading, error, empty and success states with cleanup for changing requests",
+    "course": "react-js-course-jaipur",
+    "sections": [
+      [
+        "Define the response before rendering",
+        "This component expects an array of objects with unique string IDs and string labels. Write that contract down before mapping data into list elements. Treat an unexpected response shape as a visible error rather than letting a property-access exception appear deep in rendering. In a real application, choose validation that matches your actual endpoint and domain."
+      ],
+      [
+        "Separate four interface states",
+        "Loading means the current request is not finished. Error means it failed or returned invalid data. An empty array is a successful response with no records, while a non-empty array can render the list. The example keeps those states distinct, clears old rows when starting a new request and supplies a status or alert message where appropriate."
+      ],
+      [
+        "Check the HTTP result and parsing",
+        "The fetch promise does not automatically reject every unsuccessful HTTP status. Check response.ok before reading the JSON body, then validate the parsed value. The component shows HTTP status errors separately from its Unexpected data message. JSON parsing failures also enter the error path; avoid showing raw server internals or personal data in a production error message."
+      ],
+      [
+        "Clean up when the request changes",
+        "The Effect depends on url and request. Cleanup marks its result inactive and aborts its controller before a replacement Effect runs or when the component unmounts. The active flag also prevents an old result from changing state if the underlying request ignores cancellation. Keep an injected request function stable; recreating it on every parent render would repeatedly restart this Effect."
+      ],
+      [
+        "Integrate the component deliberately",
+        "Save the code as orders.jsx inside an existing React project, import Orders and render it with your actual read-only API URL. It uses JSX and requires your normal React build setup; it is not a script to paste directly into a plain HTML page. No /api/orders backend is created by this lesson. Keep credentials and authorization checks in their appropriate application layers."
+      ],
+      [
+        "Practice without an external service",
+        "The companion orders-demo.jsx uses local synthetic Response objects and a scenario selector. Use it as your app entry alongside orders.jsx to practise without sending network requests. It mounts to an element with id root. The slow scenario intentionally ignores abort to test the separate stale-result guard. The normal component still defaults to the browser's fetch when no request prop is supplied."
+      ],
+      [
+        "Run a focused acceptance checklist",
+        "Check that success renders Sample order, empty renders No orders found, HTTP error shows HTTP 503 and malformed data shows Unexpected data. Switch from slow to empty before the old result arrives; the empty state must remain after the slow response completes. Test cleanup under Strict Mode as well as when replacing the URL."
+      ],
+      [
+        "Understand the limits of this example",
+        "This is a small client-side learning example, not a general data-loading architecture. It has no cache, pagination, automatic retries, server rendering or production authentication. A framework's supported data-loading approach or a dedicated client data library may suit a larger application. The exercise is to explain state and cleanup, then choose the appropriate approach for the actual project."
+      ]
+    ],
+    "examples": [
+      {
+        "heading": "orders.jsx — React component with a defined response contract",
+        "code": "import React, { useEffect, useState } from \"react\";\n\nexport function Orders({ url, request = fetch }) {\n  const [result, setResult] = useState({ status: \"loading\", rows: [], error: \"\" });\n  useEffect(() => {\n    const controller = new AbortController();\n    let active = true;\n    setResult({ status: \"loading\", rows: [], error: \"\" });\n    async function load() {\n      try {\n        const response = await request(url, { signal: controller.signal });\n        if (!response.ok) throw new Error(\"HTTP \" + response.status);\n        const rows = await response.json();\n        if (!Array.isArray(rows) || rows.some(row =>\n          !row || typeof row.id !== \"string\" || typeof row.label !== \"string\"\n        ) || new Set(rows.map(row => row.id)).size !== rows.length) {\n          throw new Error(\"Unexpected data\");\n        }\n        if (active) setResult({ status: \"ready\", rows, error: \"\" });\n      } catch (error) {\n        if (active && error.name !== \"AbortError\") {\n          setResult({ status: \"error\", rows: [], error: error.message });\n        }\n      }\n    }\n    load();\n    return () => { active = false; controller.abort(); };\n  }, [url, request]);\n\n  if (result.status === \"loading\") return <p role=\"status\">Loading orders...</p>;\n  if (result.status === \"error\") return <p role=\"alert\">{result.error}</p>;\n  if (result.rows.length === 0) return <p role=\"status\">No orders found.</p>;\n  return <ul>{result.rows.map(row => <li key={row.id}>{row.label}</li>)}</ul>;\n}\n",
+        "expected": "Success: Sample order\nEmpty: No orders found.\nHTTP failure: HTTP 503\nMalformed response: Unexpected data\nSlow followed by empty: remains empty after the old result completes."
+      }
+    ],
+    "sources": [
+      {
+        "label": "React: synchronizing with Effects and cleanup",
+        "url": "https://react.dev/learn/synchronizing-with-effects"
+      },
+      {
+        "label": "MDN: using Fetch",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+      },
+      {
+        "label": "Companion synthetic demo JSX source",
+        "url": "/docs/gsc-recovery-20261017/examples/orders-demo.jsx"
+      }
+    ]
+  },
+  "dsa-for-full-stack-developers-is-it-necessary": {
+    "title": "Is DSA Necessary for Full-Stack Developers?",
+    "lead": "A practical decision guide for application work, interviews and learning priorities",
+    "course": "full-stack-development-course-jaipur",
+    "sections": [
+      [
+        "The short answer",
+        "Learn enough data structures and algorithms to explain your code and choose sensible ways to store, search and process data. You do not need to finish every competitive-programming topic before building a full-stack application. A working app also depends on HTTP, databases, accessibility, authentication, testing and debugging. This guide helps you decide where DSA practice improves a project; it does not claim that a particular employer requires a fixed syllabus or that one learning path guarantees a job."
+      ],
+      [
+        "Recognize the problem inside the feature",
+        "Suppose a cart contains product IDs and quantities, while a catalog contains IDs and prices. Repeatedly searching the catalog is a lookup problem, even though the feature appears to be ordinary UI work. Other examples include a stack for undo history and a queue for work waiting to be processed. Start by naming the input, required output and correctness rules. For the cart, preserve line order and repeated cart entries, and explicitly report products absent from the catalog."
+      ],
+      [
+        "Compare a clear baseline with an index",
+        "The example below first scans products for each cart line, then builds a Map keyed by product ID. With P products and L lines, the scan can compare P times L IDs when all lookups miss. The indexed version inserts P products and performs L lookup calls, while storing an additional product index. These operation counts describe the program, not measured milliseconds. Typical hash-based analysis treats lookup as average constant time; JavaScript does not promise constant time for every Map operation, so avoid presenting that assumption as a universal runtime guarantee."
+      ],
+      [
+        "Read the example's contract before copying it",
+        "Use unique normalized string product IDs, finite integer prices and positive integer quantities in this classroom dataset. Real API data needs separate shape and business-rule validation, including limits that avoid unsafe totals. A missing product produces total null rather than zero, so callers can distinguish unavailable data from a genuine free item. The indexed version rejects duplicate catalog IDs instead of silently keeping the last price. The scan baseline assumes a unique catalog; equivalence tests use only inputs satisfying that precondition. Neither function mutates the inputs or calculates shipping, tax, discounts or a payment amount."
+      ],
+      [
+        "Know when the index is not the right answer",
+        "A tiny catalog used once may not justify an extra structure. Rebuilding an index on every UI render can waste the benefit; reusing it requires an explicit invalidation strategy when prices change. For large persistent datasets, ask the database for relevant rows and inspect query plans rather than downloading everything to JavaScript. Algorithm practice cannot replace server-side authorization or transaction handling. Profile the actual bottleneck before optimizing: network delays, repeated queries or unnecessary renders may matter more than this lookup."
+      ],
+      [
+        "Choose practice that supports your current project",
+        "If you are beginning, build one end-to-end feature and practice arrays, strings, maps, sets and basic complexity alongside it. Then study searching, sorting and traversal when you can explain their assumptions through a feature. Interview preparation can require additional patterns, but use the actual role description and interview guidance instead of assuming every full-stack role asks the same questions. Keep a short note describing why you selected a structure, how correctness was tested and which limitations remain."
+      ],
+      [
+        "Run the exercise and explain the result",
+        "Save the module below as full-stack-lookup.mjs. Download the companion full-stack-lookup.test.mjs from the same examples directory in this repository, place both together and run node full-stack-lookup.test.mjs. The synthetic fixture expects pen totals 20 and 30, a book total 50 and null for a missing ID. The tests also compare empty inputs, repeated lines, preserved input data and duplicate-ID rejection. In a 100-product, 100-missing-line case, verify 10000 scan comparisons against 100 indexed lookup calls, plus the separately counted 100 indexed products. These are deterministic operation counters, not a speed benchmark."
+      ],
+      [
+        "Turn the exercise into project evidence",
+        "Extend the fixture with an updated catalog price and explain when the index must be rebuilt. Add schema validation before both algorithms and tests for invalid quantities. If you measure elapsed time, keep data generation outside timing, repeat runs on the same inputs and report environment details. Submit the baseline, revised implementation, tests and a short tradeoff note. This is stronger evidence of applied reasoning than listing algorithm names without showing where they helped."
+      ]
+    ],
+    "examples": [
+      {
+        "heading": "Synthetic cart lookup: scan versus indexed lookup",
+        "code": "// Synthetic classroom example: normalized string IDs and integer prices.\n// Validate API data separately before using this in an application.\nexport function scanJoin(products, lines) {\n  let probes = 0;\n  const rows = lines.map(line => {\n    let match;\n    for (const product of products) {\n      probes++;\n      if (product.id === line.productId) {\n        match = product;\n        break;\n      }\n    }\n    return {\n      productId: line.productId,\n      total: match ? match.price * line.quantity : null\n    };\n  });\n  return { rows, probes };\n}\n\nexport function indexedJoin(products, lines) {\n  const byId = new Map();\n  for (const product of products) {\n    if (byId.has(product.id)) throw new Error(\"Duplicate product ID\");\n    byId.set(product.id, product);\n  }\n  let probes = 0;\n  const rows = lines.map(line => {\n    probes++;\n    const match = byId.get(line.productId);\n    return {\n      productId: line.productId,\n      total: match ? match.price * line.quantity : null\n    };\n  });\n  return { rows, probes, indexedProducts: byId.size };\n}\n",
+        "expected": "Fixture totals in input order: 20, 50, null, 30\nFixture scan comparisons: 7; indexed lookup calls: 4\n100 absent IDs: 10000 scan comparisons; 100 indexed lookup calls\nIndex construction is additional work for 100 products."
+      }
+    ],
+    "sources": [
+      {
+        "label": "MDN: JavaScript Map semantics and performance requirements",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map"
+      },
+      {
+        "label": "Node.js: strict assertions for checking example results",
+        "url": "https://nodejs.org/api/assert.html"
+      },
+      {
+        "label": "Download the example module",
+        "url": "https://dishacomputerclasses.com/docs/gsc-recovery-20261017/examples/full-stack-lookup.mjs"
+      },
+      {
+        "label": "Download the companion test module",
+        "url": "https://dishacomputerclasses.com/docs/gsc-recovery-20261017/examples/full-stack-lookup.test.mjs"
+      }
+    ]
+  },
+  "debugging-techniques-fixing-code-errors": {
+    "title": "Debugging Techniques for Fixing Code Errors",
+    "lead": "A repeatable workflow for reproducing, isolating and preventing software defects",
+    "course": "full-stack-development-course-jaipur",
+    "sections": [
+      [
+        "Start with an observable failure",
+        "Write down the smallest input, action, actual result and expected result that demonstrate the problem. Capture the complete error message and stack trace before changing code. Confirm the environment, dependency version and data shape. If the failure cannot be repeated reliably, record how often it occurs and which evidence is missing instead of guessing. A useful report says that target 3 in [1, 3, 3, 7] returned the second duplicate when the contract requires the first; “search is broken” is not specific enough."
+      ],
+      [
+        "Reduce the failing surface",
+        "Remove unrelated UI, network and database steps until the failure remains in a small function or request. Change one factor at a time and keep a known-good comparison. Use a minimal fixture that still contains the important boundary, such as duplicate values. Do not delete validation, catch every exception or replace real inputs with an unrelated toy merely to make the symptom disappear. The purpose is to locate the first incorrect state, not to hide the final error."
+      ],
+      [
+        "Read the stack and inspect state",
+        "Begin at the first frame in code you own, then inspect the inputs that reached it. A debugger statement or IDE breakpoint can pause execution when debugging tools are active; remove temporary pauses before committing production code. Prefer focused observations such as low, high and middle over logging whole user records. Never put passwords, tokens or personal data in logs. Check the last correct value and the first incorrect value—the transition often reveals the violated assumption."
+      ],
+      [
+        "State an invariant before editing",
+        "For the binary search below, the candidate answer is always in the half-open range [low, high). Values before low are known to be below the target. Each loop must shrink the range. Setting high to middle keeps a matching value eligible, which is necessary to find the first duplicate. Writing these rules makes an off-by-one change reviewable. If you cannot explain why each branch preserves the invariant, more random edits are unlikely to produce a dependable fix."
+      ],
+      [
+        "Turn the reproducer into a test",
+        "Add the smallest failing example before applying the correction, confirm that the old implementation fails it, then run the wider suite after the change. Include empty input, one value, duplicates, values before and after the range and invalid input. A passing test only proves the assertions that actually ran, so inspect the expected values and make the test fail deliberately once. Keep regression tests deterministic: avoid live APIs, current time and shared mutable state unless the test controls them."
+      ],
+      [
+        "Separate cause, fix and cleanup",
+        "Make the smallest change that repairs the stated contract. Avoid combining it with renaming, formatting, dependency upgrades or performance work, because a wide diff makes the cause hard to verify. After tests pass, remove temporary logs and debugger statements, review error handling, and document any input assumptions. Explain why the change prevents recurrence rather than saying only that it works now."
+      ],
+      [
+        "Know when local debugging is insufficient",
+        "Browser and unit tests cannot reveal every production problem. Intermittent failures may require request IDs, timestamps, sanitized structured logs, deployment version and metrics. Database concurrency issues need transaction evidence; network failures need status, timeout and retry context. Do not copy production secrets or personal records into a local fixture. If evidence is incomplete, preserve it and escalate with a narrow hypothesis instead of asserting a root cause."
+      ],
+      [
+        "Run the boundary exercise",
+        "Save the module below and the companion debugging-boundary.test.mjs in the same directory, then run node debugging-boundary.test.mjs. The function returns the index of the first value greater than or equal to the target, or -1 when none exists. The test covers seven boundary cases, rejects unsorted/non-array input, verifies that the array is unchanged and confirms that the displayed example matches the tested file. Set a breakpoint inside the loop and watch how [low, high) shrinks for target 3."
+      ]
+    ],
+    "examples": [
+      {
+        "heading": "Corrected boundary search with explicit input checks",
+        "code": "export function firstAtLeast(sorted, target) {\n  if (!Array.isArray(sorted)) throw new TypeError(\"Expected an array\");\n  for (let index = 1; index < sorted.length; index++) {\n    if (sorted[index] < sorted[index - 1]) {\n      throw new RangeError(\"Input must be sorted in ascending order\");\n    }\n  }\n\n  let low = 0;\n  let high = sorted.length;\n  while (low < high) {\n    const middle = low + Math.floor((high - low) / 2);\n    if (sorted[middle] < target) {\n      low = middle + 1;\n    } else {\n      high = middle;\n    }\n  }\n  return low < sorted.length ? low : -1;\n}\n",
+        "expected": "Target 3 in [1, 3, 3, 7] -> index 1\nTarget 4 in [1, 3, 3, 7] -> index 3\nTarget 8 -> -1\nUnsorted input -> RangeError\nTest output: PASS: 7 boundary cases, sortedness/type failures, immutability and displayed-code consistency"
+      }
+    ],
+    "sources": [
+      {
+        "label": "MDN: JavaScript debugger statement",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger"
+      },
+      {
+        "label": "Node.js: test runner documentation",
+        "url": "https://nodejs.org/api/test.html"
+      },
+      {
+        "label": "Node.js: strict assertion documentation",
+        "url": "https://nodejs.org/api/assert.html"
+      },
+      {
+        "label": "Download the tested boundary-search module",
+        "url": "https://dishacomputerclasses.com/docs/gsc-recovery-20261017/examples/debugging-boundary.mjs"
+      },
+      {
+        "label": "Download the companion assertions",
+        "url": "https://dishacomputerclasses.com/docs/gsc-recovery-20261017/examples/debugging-boundary.test.mjs"
+      }
+    ]
+  },
+  "how-students-build-logical-thinking-for-coding": {
+    "title": "How Students Can Build Logical Thinking for Coding",
+    "lead": "Turn plain-language requirements into decisions, boundaries and tested code",
+    "course": "full-stack-development-course-jaipur",
+    "sections": [
+      [
+        "Replace vague goals with a precise question",
+        "Logical thinking is not a trick that appears after solving a large number of puzzles. Begin by describing one decision with named inputs and one observable output. The synthetic exercise below asks whether a library member may borrow another item. It is not a real library policy. The goal is to practice converting rules into code without changing their meaning."
+      ],
+      [
+        "Write the rules before the conditions",
+        "For this exercise, evaluate rules in a stated order: an inactive member is rejected; otherwise an overdue item is rejected; otherwise a member at the borrowing limit is rejected; otherwise borrowing is allowed. Ordering matters when more than one rejection condition is true because the function returns one reason. If a product owner needs every reason, that is a different output contract. Resolve that question before implementation rather than letting an accidental if-statement order decide it."
+      ],
+      [
+        "Name inputs and constraints",
+        "The function receives active, overdueCount, borrowedCount and limit. active must be a Boolean. Counts and limit are integers; counts cannot be negative and limit must be at least one. The exercise does not define dates, item categories, reservations, user identity or database updates. Listing what is outside scope prevents a small Boolean function from being mistaken for a complete authorization system."
+      ],
+      [
+        "Create a decision table",
+        "Use rows for active true/false and overdue count zero/positive. For each row, check borrowed counts below, equal to and above the limit. Predict the reason code before running the function. This exposes combinations that example-only thinking misses, such as an inactive member who also has an overdue item. The test below evaluates 12 combinations for limit three and separately checks invalid inputs."
+      ],
+      [
+        "Focus on boundary values",
+        "For a rule borrowedCount >= limit, the useful values are one below, exactly equal and above the limit. If only borrowedCount zero is tested, the most likely comparison mistake remains invisible. Apply the same technique to empty collections, first and last indexes, minimum values and time cutoffs. Boundaries are selected from the requirement; they are not random numbers."
+      ],
+      [
+        "Keep Boolean expressions actually Boolean",
+        "JavaScript logical operators return operand values, not automatically true or false in every use. This example validates active as a Boolean and uses explicit comparisons for numeric rules. That prevents strings such as yes and negative counters from quietly entering the decision. Validation belongs at a trusted boundary in a real system; repeating it everywhere can also create inconsistent rules, so decide where the contract is enforced."
+      ],
+      [
+        "Compare predictions with results",
+        "Run the test and inspect a deliberately changed condition, such as borrowedCount > limit. Confirm the equal-to-limit case then fails. Restore >= and rerun the complete table. A strong exercise includes the prediction, actual result and explanation of the mismatch. Copying a passing solution without predicting cases does not practice the reasoning step."
+      ],
+      [
+        "Extend one dimension at a time",
+        "Add one new rule, such as a temporary maintenance closure, only after writing how it interacts with all existing reasons. Update the decision table before code. If rules grow, consider returning all applicable reasons or representing a small state machine, but do not add abstraction without a concrete need. In a real application, authorization and concurrent updates require server-side enforcement and transaction design; a client-side decision helper alone is not sufficient."
+      ]
+    ],
+    "examples": [
+      {
+        "heading": "Synthetic borrowing rules with explicit reason codes",
+        "code": "export function borrowingDecision(input) {\n  const { active, overdueCount, borrowedCount, limit } = input;\n  if (typeof active !== \"boolean\") throw new TypeError(\"active must be boolean\");\n  for (const [name, value] of Object.entries({ overdueCount, borrowedCount, limit })) {\n    if (!Number.isInteger(value) || value < 0) {\n      throw new RangeError(name + \" must be a non-negative integer\");\n    }\n  }\n  if (limit < 1) throw new RangeError(\"limit must be at least 1\");\n\n  if (!active) return { allowed: false, reason: \"INACTIVE\" };\n  if (overdueCount > 0) return { allowed: false, reason: \"OVERDUE\" };\n  if (borrowedCount >= limit) return { allowed: false, reason: \"AT_LIMIT\" };\n  return { allowed: true, reason: \"ELIGIBLE\" };\n}\n",
+        "expected": "active=false -> INACTIVE\nactive=true, overdueCount=1 -> OVERDUE\nactive=true, borrowedCount=3, limit=3 -> AT_LIMIT\nactive=true, overdueCount=0, borrowedCount=2, limit=3 -> ELIGIBLE\nTest output: PASS: 12 decision-table combinations, boundaries, validation, immutability and displayed-code consistency"
+      }
+    ],
+    "sources": [
+      {
+        "label": "MDN: JavaScript logical AND behavior",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND"
+      },
+      {
+        "label": "Node.js: strict assertions",
+        "url": "https://nodejs.org/api/assert.html"
+      },
+      {
+        "label": "Download the tested rules module",
+        "url": "https://dishacomputerclasses.com/docs/gsc-recovery-20261017/examples/logical-thinking-rules.mjs"
+      },
+      {
+        "label": "Download the companion decision-table test",
+        "url": "https://dishacomputerclasses.com/docs/gsc-recovery-20261017/examples/logical-thinking-rules.test.mjs"
+      }
+    ]
+  },
+  "data-analyst-resume-building-guide": {
+    "title": "Data Analyst Resume Building Guide",
+    "lead": "Turn verifiable project evidence into concise resume bullets without inventing impact",
+    "course": "data-analytics-course-jaipur",
+    "sections": [
+      [
+        "Start with an evidence inventory",
+        "Before writing a bullet, list the project question, permitted dataset, record count, method, checked result and limitation. Keep a link or local note showing how each number was derived. If you cannot reproduce a metric, omit it rather than estimating or presenting it as business impact."
+      ],
+      [
+        "Separate practice from employment",
+        "A classroom, personal or synthetic project belongs in a Projects section, not Work Experience. Label synthetic data clearly. Do not invent employers, clients, job titles, dates, certificates, revenue impact or placement outcomes. A small transparent project is stronger evidence than a large unsupported claim."
+      ],
+      [
+        "Use a traceable bullet structure",
+        "A useful project bullet can name the action, bounded input, method, output and limitation: what you analysed, how much data was involved, which method you used, what reproducible artifact resulted and what the sample cannot establish. Choose only details that help a reader verify the work."
+      ],
+      [
+        "Describe tools through decisions",
+        "Do not make a long tool list carry the explanation. Connect SQL, spreadsheets, Python or a dashboard to a concrete task such as validating keys, aggregating values or explaining missing data. Include a tool only when you can discuss the decision and show permitted evidence."
+      ],
+      [
+        "Keep metrics honest",
+        "Counts, totals and error rates need a defined denominator, unit and source. A result calculated from three synthetic rows is a classroom result, not customer or company impact. Avoid verbs such as increased, saved or improved unless a documented comparison supports the direction and amount."
+      ],
+      [
+        "Link a reviewable artifact",
+        "A project link should open the intended public repository, notebook or portfolio page without requiring a private account. Provide a short README with the question, data source or synthetic-data label, setup steps, method, result and limitations. Remove secrets, personal records and confidential screenshots before publishing."
+      ],
+      [
+        "Tailor by relevance, not fabrication",
+        "For each application, reorder genuine projects and skills so the most relevant evidence appears first. Mirror accurate terminology only when it describes work you actually performed. Keep one source-of-truth evidence sheet so edits do not accidentally change dates, counts or results."
+      ],
+      [
+        "Run a final evidence audit",
+        "Open every link, recalculate every number and ask whether each claim is supported by a visible artifact or a truthful record. Check spelling, dates and consistent tense, then export and reread the final file. The exercise below makes unsupported or incomplete project evidence fail instead of silently producing a polished claim."
+      ]
+    ],
+    "examples": [
+      {
+        "heading": "Build a bullet only from complete project evidence",
+        "code": "export function buildEvidenceBullet(project) {\n  if (!project || typeof project !== \"object\" || Array.isArray(project)) {\n    throw new TypeError(\"project must be an object\");\n  }\n  const textFields = [\"dataset\", \"method\", \"artifact\", \"limitation\"];\n  for (const field of textFields) {\n    if (typeof project[field] !== \"string\" || !project[field].trim()) {\n      throw new TypeError(`${field} must be non-empty text`);\n    }\n  }\n  if (!Number.isSafeInteger(project.records) || project.records < 1) {\n    throw new RangeError(\"records must be a positive safe integer\");\n  }\n\n  return `Analyzed ${project.records} records from ${project.dataset.trim()} using ${project.method.trim()}; produced ${project.artifact.trim()}; limitation: ${project.limitation.trim()}.`;\n}\n\nconst evidence = {\n  dataset: \"a synthetic classroom orders table\",\n  records: 3,\n  method: \"validated IDs and aggregated revenue by product\",\n  artifact: \"a reproducible HTML case study with a 200 INR sample total\",\n  limitation: \"the invented sample does not show real customer demand\"\n};\n\nconsole.log(buildEvidenceBullet(evidence));\n",
+        "expected": "Analyzed 3 records from a synthetic classroom orders table using validated IDs and aggregated revenue by product; produced a reproducible HTML case study with a 200 INR sample total; limitation: the invented sample does not show real customer demand."
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Docs: managing your profile README",
+        "url": "https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme"
+      },
+      {
+        "label": "Node.js documentation: strict assertion mode",
+        "url": "https://nodejs.org/api/assert.html#strict-assertion-mode"
+      }
+    ]
+  },
+  "postman-tutorial-api-testing-tools": {
+    "title": "Postman Tutorial: Test an API Request Safely",
+    "lead": "Build a small, repeatable API check with variables, assertions and failure diagnosis",
+    "course": "api-testing-course-jaipur",
+    "sections": [
+      [
+        "Define the contract before clicking Send",
+        "Write down the HTTP method, path, required headers, expected status and smallest valid response shape. A green status alone does not prove the body is usable. In this tutorial the contract is a GET request to /users/42 that returns JSON with numeric id 42 and a non-empty name."
+      ],
+      [
+        "Use only an authorized target",
+        "Run requests against a local classroom service, a documented public sandbox or a system you are explicitly allowed to test. The downloadable collection defaults to 127.0.0.1 and does not contact a production service. Do not probe unrelated hosts, guess credentials or submit destructive requests."
+      ],
+      [
+        "Separate the base URL from the route",
+        "Store the environment-specific origin in baseUrl and the resource identifier in userId. The request becomes {{baseUrl}}/users/{{userId}}. This keeps the route readable and lets a learner change an authorized environment without editing every request."
+      ],
+      [
+        "Add only necessary headers",
+        "For this GET example, Accept: application/json states the response format the client can use. Content-Type describes a request body and is unnecessary when there is no body. Authentication is deliberately disabled in the sample. Never commit real tokens, passwords, cookies or private environment exports."
+      ],
+      [
+        "Assert the response contract",
+        "Add Post-response tests for status 200, a JSON Content-Type, numeric id matching userId and a non-empty string name. Each assertion answers a different question. If one fails, read its message instead of replacing a precise check with a broad status-only check."
+      ],
+      [
+        "Diagnose transport and contract failures",
+        "A refused localhost connection usually means the practice server is not running or the port differs. A 404 suggests the path or identifier is wrong. A 401 or 403 requires checking the authorized authentication setup; it is not a reason to bypass access controls. Invalid JSON or a changed field type is a contract failure even when the status is 200."
+      ],
+      [
+        "Save a reproducible collection",
+        "Give requests descriptive names, include a purpose and permission note, and keep example values non-sensitive. Export the collection without active secrets. A teammate should be able to import it, supply their own authorized environment and understand the expected response without reading chat history."
+      ],
+      [
+        "Extend the exercise deliberately",
+        "Add a permitted not-found case for a known absent user and assert its documented status and error shape. Then test a malformed response in a local mock. Do not turn the exercise into high-volume, load, security or destructive testing; those activities require separate scope, tooling and authorization."
+      ]
+    ],
+    "examples": [
+      {
+        "heading": "Importable Postman Collection v2.1 (localhost by default)",
+        "code": "{\n  \"info\": {\n    \"_postman_id\": \"8e6747a2-e678-4baa-900b-68fe7c84a467\",\n    \"name\": \"Local Users API Practice\",\n    \"description\": \"Classroom collection for an API you own or are authorized to test. Default target is localhost.\",\n    \"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\"\n  },\n  \"auth\": {\n    \"type\": \"noauth\"\n  },\n  \"variable\": [\n    {\n      \"key\": \"baseUrl\",\n      \"value\": \"http://127.0.0.1:3000\",\n      \"type\": \"string\"\n    },\n    {\n      \"key\": \"userId\",\n      \"value\": \"42\",\n      \"type\": \"string\"\n    }\n  ],\n  \"item\": [\n    {\n      \"name\": \"Get one user\",\n      \"request\": {\n        \"auth\": {\n          \"type\": \"noauth\"\n        },\n        \"method\": \"GET\",\n        \"header\": [\n          {\n            \"key\": \"Accept\",\n            \"value\": \"application/json\",\n            \"type\": \"text\"\n          }\n        ],\n        \"url\": {\n          \"raw\": \"{{baseUrl}}/users/{{userId}}\",\n          \"host\": [\n            \"{{baseUrl}}\"\n          ],\n          \"path\": [\n            \"users\",\n            \"{{userId}}\"\n          ]\n        },\n        \"description\": \"Run only against a local classroom API or another API you are authorized to test.\"\n      },\n      \"event\": [\n        {\n          \"listen\": \"test\",\n          \"script\": {\n            \"type\": \"text/javascript\",\n            \"exec\": [\n              \"pm.test(\\\"status is 200\\\", function () {\",\n              \"  pm.response.to.have.status(200);\",\n              \"});\",\n              \"pm.test(\\\"response is JSON\\\", function () {\",\n              \"  pm.expect(pm.response.headers.get(\\\"Content-Type\\\")).to.include(\\\"application/json\\\");\",\n              \"});\",\n              \"pm.test(\\\"user shape matches the contract\\\", function () {\",\n              \"  const body = pm.response.json();\",\n              \"  pm.expect(body).to.have.property(\\\"id\\\", Number(pm.variables.get(\\\"userId\\\")));\",\n              \"  pm.expect(body).to.have.property(\\\"name\\\").that.is.a(\\\"string\\\").and.not.empty;\",\n              \"});\"\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}",
+        "expected": "With an authorized local API returning {\"id\":42,\"name\":\"Asha\"} as JSON, all three tests pass. Connection, status, header or response-shape differences fail with a specific assertion."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Postman Docs: write scripts to test API response data",
+        "url": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts/"
+      },
+      {
+        "label": "Postman Docs: group requests in collections",
+        "url": "https://learning.postman.com/docs/collections/collections-overview/"
+      }
+    ]
+  },
+  "local-development-setup-developer-environment": {
+    "title": "Local Development Setup: A Reproducible Developer Environment",
+    "lead": "Turn a fresh project checkout into a documented, testable workspace without sharing secrets",
+    "course": "backend-development-course-jaipur",
+    "sections": [
+      [
+        "Start from a clean checkout",
+        "A setup guide is useful only if it works for someone who does not have your machine's hidden state. Begin in a new directory from the intended repository revision. Read the project README and runtime files before installing anything. Do not copy an existing dependency folder from another project."
+      ],
+      [
+        "Record the runtime and package manager",
+        "Use the runtime version declared by the project, such as a Node engines field or version file, and the package manager implied by the committed lockfile. Do not mix lockfiles casually. A lockfile records dependency resolution, but it does not replace reading install errors or security notices."
+      ],
+      [
+        "Install dependencies reproducibly",
+        "For a Node project with a compatible package-lock.json, npm ci performs a clean lockfile-based install and fails when package metadata and the lock disagree. Use the project's documented command rather than assuming every repository uses npm. Keep generated dependency directories out of version control."
+      ],
+      [
+        "Document configuration without secrets",
+        "List required variable names in .env.example with safe placeholders or non-sensitive local defaults. Put .env in .gitignore and supply real values through an approved local or deployment mechanism. Never commit API keys, passwords, private certificates, session cookies or production connection strings."
+      ],
+      [
+        "Make services and ports explicit",
+        "Document every local service, port, database name and startup order. Prefer loopback addresses for practice services. If a port is occupied, identify the process and decide whether to stop it or choose a documented alternative; do not terminate unrelated processes blindly."
+      ],
+      [
+        "Prepare data safely",
+        "Use migrations, a schema script or a clearly versioned fixture to build local data. Synthetic or sanitized records should be labelled. Never copy production personal data into a laptop just to make a tutorial work. Record reset steps so repeated practice starts from a known state."
+      ],
+      [
+        "Run checks before feature work",
+        "Execute the project's formatter, linter, unit tests and a small smoke test before changing code. A failing baseline belongs in the setup notes; otherwise a later developer may attribute it to their change. The example checker below verifies only a few repository conventions and is not a substitute for project tests."
+      ],
+      [
+        "Close the reproducibility loop",
+        "Ask another learner or a clean CI environment to follow the written steps. Record the exact failure, command and relevant non-sensitive versions when setup breaks. Remove temporary debugging output, stop local services and keep the guide updated when runtime, lockfile, variables or migrations change."
+      ]
+    ],
+    "examples": [
+      {
+        "heading": "Small Node workspace convention checker",
+        "code": "import { readFile } from \"node:fs/promises\";\nimport { resolve } from \"node:path\";\nimport { pathToFileURL } from \"node:url\";\n\nasync function text(path, issues, label) {\n  try {\n    return await readFile(path, \"utf8\");\n  } catch {\n    issues.push(`missing ${label}`);\n    return \"\";\n  }\n}\n\nexport async function checkWorkspace(root) {\n  const issues = [];\n  const packageText = await text(resolve(root, \"package.json\"), issues, \"package.json\");\n  const ignoreText = await text(resolve(root, \".gitignore\"), issues, \".gitignore\");\n  const envExample = await text(resolve(root, \".env.example\"), issues, \".env.example\");\n\n  if (packageText) {\n    try {\n      const pkg = JSON.parse(packageText);\n      if (typeof pkg.scripts?.test !== \"string\" || !pkg.scripts.test.trim()) {\n        issues.push(\"package.json needs a test script\");\n      }\n    } catch {\n      issues.push(\"package.json is not valid JSON\");\n    }\n  }\n\n  const ignoreLines = ignoreText.split(/\\r?\\n/).map(line => line.trim());\n  if (ignoreText && !ignoreLines.includes(\".env\")) {\n    issues.push(\".gitignore must include .env\");\n  }\n\n  const envKeys = envExample\n    .split(/\\r?\\n/)\n    .map(line => line.trim())\n    .filter(line => line && !line.startsWith(\"#\"))\n    .map(line => line.split(\"=\", 1)[0]);\n  if (envExample && envKeys.some(key => !/^[A-Z][A-Z0-9_]*$/.test(key))) {\n    issues.push(\".env.example contains an invalid key\");\n  }\n\n  return issues;\n}\n\nif (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {\n  const issues = await checkWorkspace(process.cwd());\n  if (issues.length) {\n    console.error(issues.join(\"\\n\"));\n    process.exitCode = 1;\n  } else {\n    console.log(\"workspace checks passed\");\n  }\n}",
+        "expected": "A workspace with valid package.json test script, .gitignore containing .env, and valid uppercase keys in .env.example prints: workspace checks passed. Missing or invalid files produce specific lines and a non-zero exit code."
+      }
+    ],
+    "sources": [
+      {
+        "label": "npm Docs: npm ci",
+        "url": "https://docs.npmjs.com/cli/v11/commands/npm-ci"
+      },
+      {
+        "label": "Git documentation: gitignore pattern format",
+        "url": "https://git-scm.com/docs/gitignore"
+      }
+    ]
+  },
+  "habits-of-successful-software-developers": {
+    "title": "Practical Habits for Software Developers",
+    "lead": "Build a repeatable plan–test–review loop instead of relying on vague productivity claims",
+    "course": "backend-development-course-jaipur",
+    "sections": [
+      [
+        "Define success for the task",
+        "Replace “work on the feature” with a small observable result: reproduce one defect, add one failing test, document one API response or complete one reviewable slice. A precise finish condition reduces hidden scope and makes it easier to stop, ask for help or continue tomorrow."
+      ],
+      [
+        "Work in small reversible changes",
+        "Keep a change narrow enough to understand and review. Separate formatting, dependency updates and behaviour changes when practical. Check the diff before committing, and do not include generated files, secrets or unrelated edits. Small changes do not guarantee correctness, but they make evidence easier to inspect."
+      ],
+      [
+        "Reproduce before fixing",
+        "Record the input, environment, observed result and expected result. Reduce the case until the failure is understandable. A fix without a reproducible case may only hide the symptom. Preserve a minimal regression test when the project can support one."
+      ],
+      [
+        "Test at the right boundary",
+        "Use focused unit tests for local rules, integration tests for component contracts and a small end-to-end check for critical flows. Also inspect failure paths and invalid inputs. Passing tests are evidence for the cases they cover, not proof that every possible condition works."
+      ],
+      [
+        "Read and explain unfamiliar code",
+        "Trace data from its input to its output, write down assumptions and identify who calls the code before editing it. Use documentation and source links for behaviour that may change. If you cannot explain an existing rule, isolate the uncertainty rather than guessing around it."
+      ],
+      [
+        "Ask for review with context",
+        "Provide the problem, chosen approach, alternatives considered, tests run and known limits. Point reviewers to the risky lines instead of sending a large diff without guidance. Treat review comments as questions about the change; verify suggestions rather than applying them mechanically."
+      ],
+      [
+        "Keep an engineering log",
+        "A short log can record what was planned, what was tested, what was reviewed and which gaps remain. It should not become attendance theatre or a ranking system. Use it to find repeated friction, such as changes that reach review without a failure-path test."
+      ],
+      [
+        "Run a weekly retrospective",
+        "Choose one recurring gap and one small experiment for the next week. For example, add a five-minute diff check before every review request. Compare the next log with the previous one, but do not turn a tiny sample into a productivity or career claim. Sustainable learning, breaks and honest limits matter."
+      ]
+    ],
+    "examples": [
+      {
+        "heading": "Summarize a small plan–test–review practice log",
+        "code": "export function summarizePracticeLog(entries) {\n  if (!Array.isArray(entries)) throw new TypeError(\"entries must be an array\");\n  const dates = new Set();\n  const summary = { days: entries.length, planned: 0, tested: 0, reviewed: 0, gaps: [] };\n\n  for (const entry of entries) {\n    if (!entry || typeof entry !== \"object\" || Array.isArray(entry)) {\n      throw new TypeError(\"each entry must be an object\");\n    }\n    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(entry.date) || dates.has(entry.date)) {\n      throw new RangeError(\"dates must use YYYY-MM-DD and be unique\");\n    }\n    dates.add(entry.date);\n    for (const field of [\"planned\", \"tested\", \"reviewed\"]) {\n      if (typeof entry[field] !== \"boolean\") {\n        throw new TypeError(`${field} must be boolean`);\n      }\n      if (entry[field]) summary[field] += 1;\n      else summary.gaps.push(`${entry.date}: ${field}`);\n    }\n  }\n\n  return summary;\n}",
+        "expected": "For the three synthetic entries in the companion test: {\"days\":3,\"planned\":3,\"tested\":2,\"reviewed\":2,\"gaps\":[\"2026-10-19: reviewed\",\"2026-10-20: tested\"]}. The result describes recorded actions only; it does not score developer ability or predict career outcomes."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Git documentation: reviewing changes with git diff",
+        "url": "https://git-scm.com/docs/git-diff"
+      },
+      {
+        "label": "Node.js documentation: test runner",
+        "url": "https://nodejs.org/api/test.html"
+      }
+    ]
+  },
+  "aws-vs-azure-cloud-comparison": {
+    "title": "AWS vs Azure: Choose for a Workload, Not a Universal Winner",
+    "lead": "Compare architecture, operations, constraints and dated cost estimates with a documented decision matrix",
+    "course": "cloud-computing-course-jaipur",
+    "sections": [
+      [
+        "Reject the universal-best question",
+        "AWS and Microsoft Azure are large, changing cloud platforms. A useful decision names one workload, its constraints and who will operate it. A choice for a small classroom API does not automatically apply to regulated data, an analytics platform, a desktop estate or a global consumer application."
+      ],
+      [
+        "Write requirements before mapping services",
+        "Record users and regions, data classification, recovery targets, latency needs, expected traffic shape, deployment frequency, identity boundaries, integration dependencies and team experience. Separate hard constraints from preferences. If a required capability is unclear, mark it for investigation rather than awarding a convenient score."
+      ],
+      [
+        "Use architecture frameworks consistently",
+        "Review both candidates against security, reliability, operations, performance and cost concerns using the providers' current Well-Architected guidance. The frameworks are not identical checklists and should not be used to declare a winner by counting headings. Translate each concern into evidence for the actual workload."
+      ],
+      [
+        "Verify region and service details directly",
+        "Confirm required services, versions, quotas, data-residency options and support availability in the intended region using current official documentation. Product names and availability change. Do not rely on a static comparison table, a cached screenshot or the assumption that similarly named services behave identically."
+      ],
+      [
+        "Estimate the complete cost model",
+        "Create dated estimates in the official calculators with the same workload assumptions: compute schedule, storage growth, requests, database capacity, backups, logs, support and data transfer. Record currency, region and discount assumptions. Calculator results are estimates, not invoices or guaranteed future prices."
+      ],
+      [
+        "Include people and operations",
+        "Evaluate identity administration, infrastructure-as-code practices, monitoring, incident response, skills already available and the cost of changing those practices. Familiarity can reduce early friction, but it should not override security, compliance or reliability constraints."
+      ],
+      [
+        "Run a bounded pilot",
+        "Build the smallest non-production slice that can test deployment, observability, failure recovery, permissions and one realistic data path. Use synthetic or approved data. Define success and stop conditions before the pilot. Do not connect production accounts or copy sensitive data into a classroom exercise."
+      ],
+      [
+        "Document the decision and exit triggers",
+        "Keep the requirement evidence, official links, calculator snapshots, pilot results, risks and date. State why the selected option fits this workload and what would trigger a new review. The weighted matrix below organizes reviewed evidence; its numbers are judgments, not provider facts."
+      ]
+    ],
+    "examples": [
+      {
+        "heading": "Weighted decision matrix for evidence you have already reviewed",
+        "code": "export function rankCandidates(criteria, candidates) {\n  if (!Array.isArray(criteria) || !criteria.length) {\n    throw new TypeError(\"criteria must be a non-empty array\");\n  }\n  const names = new Set();\n  let totalWeight = 0;\n  for (const item of criteria) {\n    if (!item || typeof item.name !== \"string\" || !item.name.trim() || names.has(item.name)) {\n      throw new TypeError(\"criterion names must be unique non-empty text\");\n    }\n    if (!Number.isFinite(item.weight) || item.weight <= 0) {\n      throw new RangeError(\"weights must be positive numbers\");\n    }\n    names.add(item.name);\n    totalWeight += item.weight;\n  }\n  if (!Array.isArray(candidates) || !candidates.length) {\n    throw new TypeError(\"candidates must be a non-empty array\");\n  }\n\n  return candidates.map(candidate => {\n    if (!candidate || typeof candidate.name !== \"string\" || !candidate.name.trim()) {\n      throw new TypeError(\"candidate names must be non-empty text\");\n    }\n    let weighted = 0;\n    for (const criterion of criteria) {\n      const score = candidate.scores?.[criterion.name];\n      if (!Number.isInteger(score) || score < 1 || score > 5) {\n        throw new RangeError(\"every score must be an integer from 1 to 5\");\n      }\n      weighted += score * criterion.weight;\n    }\n    return { name: candidate.name, score: weighted / totalWeight };\n  }).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));\n}",
+        "expected": "With the synthetic classroom inputs in the companion test, Candidate A scores 4.1667 and Candidate B scores 4.0. These labels and scores are illustrative only; replace them with dated workload evidence before making a real decision."
+      }
+    ],
+    "sources": [
+      {
+        "label": "AWS Well-Architected Framework documentation",
+        "url": "https://docs.aws.amazon.com/wellarchitected/"
+      },
+      {
+        "label": "Microsoft Azure Well-Architected Framework pillars",
+        "url": "https://learn.microsoft.com/en-us/azure/well-architected/pillars"
+      },
+      {
+        "label": "AWS Pricing Calculator documentation",
+        "url": "https://docs.aws.amazon.com/pricing-calculator/"
+      },
+      {
+        "label": "Microsoft Azure Pricing Calculator",
+        "url": "https://azure.microsoft.com/en-us/pricing/calculator/"
+      }
+    ]
+  },
+  "technical-interview-preparation-guide-freshers": {
+    "title": "Technical Interview Preparation for Freshers: Evidence, Practice and Review",
+    "lead": "Build a role-specific preparation loop with tested code, clear reasoning, honest project evidence and useful follow-up notes",
+    "course": "full-stack-development-course-jaipur",
+    "sections": [
+      [
+        "Start from the role, not a universal question list",
+        "Read the job description and group its requirements into language fundamentals, data structures, web or database concepts, debugging, tools and communication. Mark what you can demonstrate with code or a project. Different teams use different formats, so confirm the stages and allowed tools with the recruiter instead of assuming one standard interview."
+      ],
+      [
+        "Prepare truthful project evidence",
+        "For each project, record the problem, your exact contribution, one decision, one failure you investigated, how you tested the change and what remains incomplete. Separate personal work from team work. Do not invent users, revenue, employers, production scale or performance gains; a small reproducible project is stronger than an unverifiable claim."
+      ],
+      [
+        "Practice explaining while solving",
+        "Restate the problem, identify inputs and outputs, ask about constraints, work through a small example and name edge cases before coding. State the simplest correct approach first, then discuss trade-offs. If you change direction, explain the evidence that changed your mind rather than silently replacing the solution."
+      ],
+      [
+        "Make tests part of the answer",
+        "Use a normal case, empty or minimum input, boundary values, repeated values, invalid data when relevant and a case that disproves a tempting shortcut. Run the code when the format allows it. When execution is unavailable, trace a concrete example and clearly distinguish what you verified from what you only expect."
+      ],
+      [
+        "Review fundamentals through retrieval",
+        "Close notes and answer a focused prompt from memory, then check trusted documentation and correct the explanation. Keep short review cards for concepts you missed, not every fact you read. Revisit mistakes after a delay and use the concept in a small program so recall is connected to working behavior."
+      ],
+      [
+        "Use code review and debugging drills",
+        "Take a small pull request or bug report and identify the observable behavior, likely risk, reproduction steps, relevant tests and a minimal change. Review the diff rather than guessing from the title. Do not expose private repository code, credentials, customer data or confidential interview material in public practice."
+      ],
+      [
+        "Prepare concise behavioral examples",
+        "Use situation, task, action and result as an organizing structure, but keep the account factual. Explain your own decisions, how you collaborated and what you learned. A result can be a verified technical outcome such as a passing regression test; it does not need an inflated business metric."
+      ],
+      [
+        "Run a timed mock and keep a gap log",
+        "Simulate the expected format with a peer or by recording yourself. Afterward, log only observable gaps: unclear requirement, missing edge case, syntax lookup, weak project evidence or poor time allocation. Choose one correction and retest it. Do not treat one mock score as a prediction of hiring success."
+      ]
+    ],
+    "examples": [
+      {
+        "heading": "Summarize named test cases without hiding failures",
+        "code": "export function summarizeCases(cases) {\n  if (!Array.isArray(cases) || cases.length === 0) {\n    throw new TypeError(\"cases must be a non-empty array\");\n  }\n  const seen = new Set();\n  const failed = [];\n  let passed = 0;\n\n  for (const testCase of cases) {\n    if (!testCase || typeof testCase.name !== \"string\" || !testCase.name.trim()) {\n      throw new TypeError(\"each case needs a non-empty name\");\n    }\n    if (seen.has(testCase.name)) {\n      throw new TypeError(\"case names must be unique\");\n    }\n    if (typeof testCase.passed !== \"boolean\") {\n      throw new TypeError(\"passed must be boolean\");\n    }\n    seen.add(testCase.name);\n    if (testCase.passed) passed += 1;\n    else failed.push(testCase.name);\n  }\n\n  return { total: cases.length, passed, failed };\n}",
+        "expected": "For [{name:\"normal\",passed:true},{name:\"empty\",passed:false},{name:\"boundary\",passed:true}], the result is {total:3, passed:2, failed:[\"empty\"]}. Duplicate names and non-Boolean results are rejected."
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Docs: reviewing proposed changes in a pull request",
+        "url": "https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request"
+      },
+      {
+        "label": "MDN: JavaScript debugging and error handling",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Debugging_JavaScript"
+      },
+      {
+        "label": "OWASP Input Validation Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+      }
+    ]
+  }
+}

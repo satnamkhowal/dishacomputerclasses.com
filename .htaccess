@@ -1,0 +1,306 @@
+# Disha Computer Classes clean public URLs
+# Keep PHP files on disk; expose extensionless URLs to visitors and search engines.
+
+Options -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Retire the old singular blog directory before Apache adds a trailing slash.
+# Keep POST requests untouched; the canonical editorial hub is /blogs/.
+<If "%{REQUEST_URI} == '/blog'">
+    DirectorySlash Off
+</If>
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^blog/?$ /blogs/ [R=301,L,NE]
+# Let the explicit /courses file-route rule run before mod_dir adds a slash.
+# Other real directories retain their normal DirectorySlash behavior.
+RewriteOptions AllowNoSlash
+<If "%{REQUEST_URI} == '/courses'">
+    # Only the catalog/file collision is slashless; never expose a directory listing.
+    DirectorySlash Off
+    Options -Indexes
+</If>
+
+# GSC recovery: reviewed exact legacy aliases; preserve POST requests.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/mastering-chatgpt-course-in-jaipur-ai-training-at-groot-academy/?$ /ai-tools-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/dbms-course-in-jaipur/?$ /dbms-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/artificial-intelligence-course-ai-ml-deep-learning/?$ /artificial-intelligence-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/data-analyst-course/?$ /data-analytics-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/deep-learning-course-jaipur/?$ /deep-learning-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/backend-development-course-in-jaipur/?$ /backend-development-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/core-java-training-jaipur/?$ /core-java-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/dot-net-course-for-beginners-jaipur/?$ /dotnet-full-stack-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/computer-vision-course-in-jaipur/?$ /computer-vision-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/java-programming-tutorial/?$ /java-programming-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/computer-networks-course-jaipur/?$ /networking-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/digital-marketing-course-in-jaipur-disha-computer-classes/?$ /digital-marketing-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/spring-boot-training-jaipur/?$ /spring-boot-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/machine-learning-course-in-jaipur/?$ /machine-learning-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/net-development-course-in-jaipur-disha-computer-classes/?$ /dotnet-full-stack-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/python-programming-course-jaipur/?$ /python-programming-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/system-design-course-in-jaipur/?$ /system-design-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/power-bi-course-in-jaipur/?$ /power-bi-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/c-programming-course-in-jaipur-disha-computer-classes/?$ /c-programming-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/c-programming-course-in-jaipur/?$ /c-programming-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/next-js-course-complete-guide/?$ /next-js-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/data-science-course/?$ /data-science-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/web-designing-course-in-jaipur/?$ /web-designing-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/operating-system-course/?$ /operating-system-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/data-science-course-in-jaipur-disha-computer-classes/?$ /data-science-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/ui-ux-design-course-in-jaipur/?$ /ui-ux-design-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/mern-stack-development-course-in-jaipur-disha-computer-classes/?$ /mern-stack-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/data-analytics-course-in-jaipur-disha-computer-classes/?$ /data-analytics-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/python-course-for-beginners/?$ /python-programming-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/php-mysql-development-course/?$ /php-web-development-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/react-js-course-complete-beginner-to-advanced-guide-2026/?$ /react-js-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/java-tutorial-for-beginners-in-jaipur-2026-guide-learn-core-advanced-java/?$ /java-courses-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/dsa-course-in-jaipur/?$ /dsa-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/best-python-course-for-beginners-learn-python-step-by-step/?$ /python-programming-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/best-natural-language-processing-course-in-jaipur/?$ /natural-language-processing-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/javascript-course-in-jaipur/?$ /javascript-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/sql-for-data-analysis-course/?$ /sql-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/machine-learning-course-jaipur/?$ /machine-learning-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/javascript-course-for-beginners/?$ /javascript-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/python-for-data-analysis-course/?$ /python-data-analysis-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^data-science-and-machine-learning-course-in-jaipur/?$ /data-science-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^full-stack-web-development-course-in-jaipur/?$ /full-stack-development-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^full-stack-web-development-course-in-jaipur-2/?$ /full-stack-development-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^core-java-and-advanced-java-course-in-jaipur/?$ /java-courses-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^about-disha-computer-classes-academy/?$ /about-institute [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^lp-courses/?$ /courses [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses-grid/?$ /courses [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^our-team/?$ /our-trainers [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^reviews/?$ /testimonials [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^contact/?$ /contact-us [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^contact-us/index\.html/?$ /contact-us [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^blog/index\.html/?$ /blog [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^social-media-marketing-course-jaipur/branches/?$ /branches [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^social-media-marketing-course-jaipur/internship-programs-jaipur/?$ /internship-programs-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^react-js-course-jaipur/college-admission-guidance-jaipur/?$ /college-admission-guidance-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^social-media-marketing-course-jaipur/gallery/?$ /gallery [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^social-media-marketing-course-jaipur/mission-vision/?$ /mission-vision [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^react-js-course-jaipur/diploma-digital-marketing-jaipur/?$ /diploma-digital-marketing-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^social-media-marketing-course-jaipur/contact-us/?$ /contact-us [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^index\.html/?$ / [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^data-analytics-course-in-jaipur/?$ /data-analytics-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^data-analytics-course-in-jaipur/index\.html/?$ /data-analytics-course-jaipur [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^python-programming-course-in-jaipur/?$ /python-programming-course-jaipur [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^java-programming-course-in-jaipur/?$ /java-programming-course-jaipur [R=301,L,NE]
+
+# Self-canonical paths for recovered learning resources.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^dbms-course-jaipur/$ /dbms-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^deep-learning-course-jaipur/$ /deep-learning-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^computer-vision-course-jaipur/$ /computer-vision-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^operating-system-course-jaipur/$ /operating-system-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^system-design-course-jaipur/$ /system-design-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^dsa-course-jaipur/$ /dsa-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^natural-language-processing-course-jaipur/$ /natural-language-processing-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^python-data-analysis-course-jaipur/$ /python-data-analysis-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^backend-development-course-jaipur/$ /backend-development-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^web-designing-course-jaipur/$ /web-designing-course-jaipur [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^why-students-struggle-learning-programming/$ /why-students-struggle-learning-programming [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^web-development-trends-that-will-dominate-2027/$ /web-development-trends-that-will-dominate-2027 [R=301,L,NE]
+
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/c-programming-course-in-jaipur-disha-computer-classes/lessons/function-parameters-and-arguments-in-c-programming/?$ /c-function-parameters-and-arguments [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^c-function-parameters-and-arguments/$ /c-function-parameters-and-arguments [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/web-designing-course-in-jaipur/lessons/css-box-model-margin-border-padding/?$ /css-box-model-margin-border-padding [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^css-box-model-margin-border-padding/$ /css-box-model-margin-border-padding [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/c-programming-course-in-jaipur-disha-computer-classes/lessons/reading-and-writing-files-in-c-programming/?$ /reading-and-writing-files-in-c [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^reading-and-writing-files-in-c/$ /reading-and-writing-files-in-c [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/data-analyst-course/lessons/github-for-data-analytics-projects/?$ /github-for-data-analytics-projects [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^github-for-data-analytics-projects/$ /github-for-data-analytics-projects [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/data-analyst-course/lessons/data-analyst-portfolio-website/?$ /data-analyst-portfolio-website [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^data-analyst-portfolio-website/$ /data-analyst-portfolio-website [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/react-js-course-complete-beginner-to-advanced-guide-2026/lessons/handling-api-data-in-react/?$ /handling-api-data-in-react [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^handling-api-data-in-react/$ /handling-api-data-in-react [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^dsa-for-full-stack-developers-is-it-necessary/$ /dsa-for-full-stack-developers-is-it-necessary [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^debugging-techniques-fixing-code-errors/$ /debugging-techniques-fixing-code-errors [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^how-students-build-logical-thinking-for-coding/$ /how-students-build-logical-thinking-for-coding [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/data-analyst-course/lessons/resume-building-for-data-analyst/?$ /data-analyst-resume-building-guide [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^data-analyst-resume-building-guide/$ /data-analyst-resume-building-guide [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^postman-tutorial-api-testing-tools/$ /postman-tutorial-api-testing-tools [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^local-development-setup-developer-environment/$ /local-development-setup-developer-environment [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^habits-of-successful-software-developers/$ /habits-of-successful-software-developers [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^which-cloud-service-is-the-best-aws-or-microsoft-azure/index\.html/?$ /aws-vs-azure-cloud-comparison [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^aws-vs-azure-cloud-comparison/$ /aws-vs-azure-cloud-comparison [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^technical-interview-preparation-guide-freshers/$ /technical-interview-preparation-guide-freshers [R=301,L,NE]
+
+# Canonical hostname: use the non-www HTTPS domain already present in the sitemap,
+# canonical links and business schema. Avoid redirecting POST requests from forms.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteCond %{HTTP_HOST} ^www\.dishacomputerclasses\.com$ [NC]
+RewriteRule ^(.*)$ https://dishacomputerclasses.com/$1 [R=301,L,NE]
+
+# /index is another internally valid homepage route; consolidate it into /.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteCond %{THE_REQUEST} \s/+index(?:[/?\s]) [NC]
+RewriteRule ^index/?$ / [R=301,L,NE]
+
+
+# Canonical home URL: /index.php -> /
+# Redirect only GET/HEAD so POST bodies are never lost.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php(?:[\s?]) [NC]
+RewriteRule ^(.*/)?index\.php$ /$1 [R=301,L,NE]
+
+# Canonical public URLs: /page.php -> /page
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.php(?:[\s?]) [NC]
+RewriteRule ^(.+)\.php$ /$1 [R=301,L,NE]
+
+# Handle route/file collisions where an extensionless page name also exists as a directory.
+# /courses serves courses.php, while /courses/... continues to use the real directory.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^courses/$ /courses [R=301,L,NE]
+RewriteRule ^courses/?$ courses.php [L,QSA]
+
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^recovered-learning-guides/$ /recovered-learning-guides [R=301,L,NE]
+
+# Internally resolve /page to /page.php when that PHP file exists.
+# Existing files and directories (assets, install, api, etc.) are left untouched.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+# Test the complete matched route, not a filename shortened by PATH_INFO.
+RewriteCond %{DOCUMENT_ROOT}/$1.php -f
+RewriteRule ^(.+?)/?$ $1.php [L,QSA]
+</IfModule>
+
+# Performance: cache static assets only; dynamic HTML/PHP remains uncached.
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/avif "access plus 1 month"
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType image/x-icon "access plus 1 month"
+ExpiresByType font/woff2 "access plus 1 month"
+ExpiresByType text/css "access plus 7 days"
+ExpiresByType application/javascript "access plus 7 days"
+ExpiresByType text/javascript "access plus 7 days"
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.(?:avif|webp|woff2)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+</IfModule>

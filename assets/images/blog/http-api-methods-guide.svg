@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">HTTP method safety and idempotency</title>
+<desc id="desc">Matrix diagram classifying GET, HEAD and OPTIONS as safe and idempotent; PUT and DELETE as idempotent but not safe; and POST and PATCH as not guaranteed idempotent.</desc>
+<rect width="1200" height="675" rx="26" fill="#f4f7fb"/>
+<text x="58" y="70" fill="#17324d" font-family="Arial,sans-serif" font-size="34" font-weight="700">HTTP methods: safety is not idempotency</text>
+<text x="58" y="108" fill="#52677a" font-family="Arial,sans-serif" font-size="19">“Safe” means read-only by intent; “idempotent” means repeatable intended effect</text>
+<rect x="86" y="154" width="1028" height="390" rx="20" fill="#fff" stroke="#cbd7e3" stroke-width="3"/>
+<rect x="86" y="154" width="1028" height="62" rx="18" fill="#e8f0fb"/>
+<text x="126" y="195" fill="#17324d" font-family="Arial,sans-serif" font-size="21" font-weight="700">Method</text>
+<text x="404" y="195" fill="#17324d" font-family="Arial,sans-serif" font-size="21" font-weight="700">Safe?</text>
+<text x="651" y="195" fill="#17324d" font-family="Arial,sans-serif" font-size="21" font-weight="700">Idempotent?</text>
+<text x="880" y="195" fill="#17324d" font-family="Arial,sans-serif" font-size="21" font-weight="700">Notes</text>
+<path d="M370 154 V544 M620 154 V544 M848 154 V544" stroke="#dbe3ea" stroke-width="2"/>
+<path d="M86 216 H1114 M86 270 H1114 M86 324 H1114 M86 378 H1114 M86 432 H1114 M86 486 H1114" stroke="#dbe3ea" stroke-width="2"/>
+<text x="126" y="252" fill="#17324d" font-family="Arial,sans-serif" font-size="20" font-weight="700">GET / HEAD / OPTIONS</text>
+<text x="426" y="252" fill="#176344" font-family="Arial,sans-serif" font-size="19">Yes</text>
+<text x="691" y="252" fill="#176344" font-family="Arial,sans-serif" font-size="19">Yes</text>
+<text x="877" y="252" fill="#52677a" font-family="Arial,sans-serif" font-size="17">Read / inspect</text>
+<text x="126" y="306" fill="#17324d" font-family="Arial,sans-serif" font-size="20" font-weight="700">PUT</text>
+<text x="426" y="306" fill="#8b3732" font-family="Arial,sans-serif" font-size="19">No</text>
+<text x="691" y="306" fill="#176344" font-family="Arial,sans-serif" font-size="19">Yes</text>
+<text x="877" y="306" fill="#52677a" font-family="Arial,sans-serif" font-size="17">Replace target state</text>
+<text x="126" y="360" fill="#17324d" font-family="Arial,sans-serif" font-size="20" font-weight="700">DELETE</text>
+<text x="426" y="360" fill="#8b3732" font-family="Arial,sans-serif" font-size="19">No</text>
+<text x="691" y="360" fill="#176344" font-family="Arial,sans-serif" font-size="19">Yes</text>
+<text x="877" y="360" fill="#52677a" font-family="Arial,sans-serif" font-size="17">Remove target state</text>
+<text x="126" y="414" fill="#17324d" font-family="Arial,sans-serif" font-size="20" font-weight="700">POST</text>
+<text x="426" y="414" fill="#8b3732" font-family="Arial,sans-serif" font-size="19">No</text>
+<text x="691" y="414" fill="#8b3732" font-family="Arial,sans-serif" font-size="19">No*</text>
+<text x="877" y="414" fill="#52677a" font-family="Arial,sans-serif" font-size="17">Retry needs API contract</text>
+<text x="126" y="468" fill="#17324d" font-family="Arial,sans-serif" font-size="20" font-weight="700">PATCH</text>
+<text x="426" y="468" fill="#8b3732" font-family="Arial,sans-serif" font-size="19">No</text>
+<text x="691" y="468" fill="#b97812" font-family="Arial,sans-serif" font-size="19">Depends</text>
+<text x="877" y="468" fill="#52677a" font-family="Arial,sans-serif" font-size="17">Operation determines repeatability</text>
+<text x="100" y="581" fill="#52677a" font-family="Arial,sans-serif" font-size="17">* POST can be designed for safe retries, but HTTP does not guarantee idempotency by default.</text>
+</svg>

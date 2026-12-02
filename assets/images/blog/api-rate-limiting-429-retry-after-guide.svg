@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+<title id="title">API rate limit and retry flow</title>
+<desc id="desc">A client sends requests within a limit. When a request exceeds the limit, the API returns HTTP 429 and Retry-After; the client waits with bounded jitter before retrying.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#315b86"/></marker></defs>
+<rect width="1200" height="660" rx="26" fill="#f3f7fb"/>
+<text x="600" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#142d4e">A useful rate-limit response gives clients a recovery path</text>
+<rect x="70" y="230" width="220" height="130" rx="20" fill="#e6f1fb" stroke="#abc5df" stroke-width="2"/>
+<text x="180" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#214d77">API client</text><text x="180" y="319" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#41566d">bounded requests</text>
+<rect x="480" y="230" width="240" height="130" rx="20" fill="#e8f5ec" stroke="#acd5b8" stroke-width="2"/>
+<text x="600" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#236640">Rate policy</text><text x="600" y="319" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#41566d">identity + endpoint + budget</text>
+<rect x="910" y="230" width="220" height="130" rx="20" fill="#fff0e7" stroke="#e6c4b1" stroke-width="2"/>
+<text x="1020" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#8f4a2b">API server</text><text x="1020" y="319" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#41566d">429 when exceeded</text>
+<path d="M300 275 L470 275" stroke="#315b86" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M730 275 L900 275" stroke="#315b86" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="385" y="253" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#41566d">request</text>
+<text x="815" y="253" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#41566d">over limit</text>
+<rect x="710" y="430" width="330" height="92" rx="16" fill="#fff" stroke="#e1b79e" stroke-width="2"/>
+<text x="875" y="469" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#8f4a2b">429 + Retry-After</text>
+<text x="875" y="498" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#41566d">clear response; no secret details</text>
+<path d="M1020 370 C1020 407 1000 416 980 425" fill="none" stroke="#315b86" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="260" y="430" width="330" height="92" rx="16" fill="#eee9fa" stroke="#c9b9e8" stroke-width="2"/>
+<text x="425" y="469" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#563c91">Wait, then retry safely</text>
+<text x="425" y="498" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#41566d">bounded exponential backoff + jitter</text>
+<path d="M700 475 L600 475" stroke="#315b86" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M260 475 C160 475 150 400 165 370" fill="none" stroke="#315b86" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="600" y="594" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#64758a">Honor server guidance as a minimum; cap attempts and do not replay unsafe operations automatically.</text>
+</svg>

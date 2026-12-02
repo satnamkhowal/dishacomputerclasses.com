@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Semantic HTML page structure and landmarks</title>
+  <desc id="desc">A page outline showing a header, two separately named navigation areas, one main region containing an article and a labelled section, and a footer. Notes show that sections become region landmarks when named.</desc>
+  <rect width="1200" height="675" rx="28" fill="#f5f8fc"/>
+  <text x="64" y="76" fill="#16324f" font-family="Arial,sans-serif" font-size="34" font-weight="700">Build a page with meaningful HTML</text>
+  <text x="64" y="115" fill="#45617c" font-family="Arial,sans-serif" font-size="19">Landmarks describe major regions; headings organize their content.</text>
+  <rect x="64" y="148" width="700" height="90" rx="14" fill="#d9ebff" stroke="#2872b8" stroke-width="3"/>
+  <text x="90" y="188" fill="#153858" font-family="Arial,sans-serif" font-size="24" font-weight="700">&lt;header&gt;</text>
+  <text x="90" y="218" fill="#315a7a" font-family="Arial,sans-serif" font-size="17">Site identity and introductory material</text>
+  <rect x="64" y="254" width="700" height="66" rx="14" fill="#e7defe" stroke="#7354b4" stroke-width="3"/>
+  <text x="90" y="295" fill="#382869" font-family="Arial,sans-serif" font-size="22" font-weight="700">&lt;nav aria-label="Primary"&gt;</text>
+  <rect x="64" y="336" width="700" height="66" rx="14" fill="#eee8ff" stroke="#9279c5" stroke-width="2"/>
+  <text x="90" y="377" fill="#4d3a7a" font-family="Arial,sans-serif" font-size="22">&lt;nav aria-label="On this page"&gt;</text>
+  <rect x="64" y="418" width="700" height="146" rx="14" fill="#d9f2e5" stroke="#31845b" stroke-width="3"/>
+  <text x="90" y="458" fill="#174d34" font-family="Arial,sans-serif" font-size="24" font-weight="700">&lt;main&gt; — unique primary content</text>
+  <rect x="96" y="476" width="298" height="66" rx="10" fill="#ffffff" stroke="#69a985" stroke-width="2"/>
+  <text x="116" y="516" fill="#174d34" font-family="Arial,sans-serif" font-size="20">&lt;article&gt; — standalone</text>
+  <rect x="414" y="476" width="316" height="66" rx="10" fill="#ffffff" stroke="#69a985" stroke-width="2"/>
+  <text x="434" y="505" fill="#174d34" font-family="Arial,sans-serif" font-size="18">&lt;section aria-labelledby=...&gt;</text>
+  <text x="434" y="529" fill="#45617c" font-family="Arial,sans-serif" font-size="15">named section = region landmark</text>
+  <rect x="64" y="580" width="700" height="60" rx="14" fill="#ffe9d6" stroke="#bd7132" stroke-width="3"/>
+  <text x="90" y="619" fill="#66370e" font-family="Arial,sans-serif" font-size="22" font-weight="700">&lt;footer&gt; — site or section closing content</text>
+  <rect x="804" y="148" width="332" height="492" rx="18" fill="#ffffff" stroke="#c7d4e1" stroke-width="2"/>
+  <text x="834" y="194" fill="#16324f" font-family="Arial,sans-serif" font-size="24" font-weight="700">Choose by purpose</text>
+  <text x="834" y="242" fill="#234563" font-family="Arial,sans-serif" font-size="20" font-weight="700">nav</text>
+  <text x="834" y="270" fill="#45617c" font-family="Arial,sans-serif" font-size="17">Major navigation links</text>
+  <text x="834" y="326" fill="#234563" font-family="Arial,sans-serif" font-size="20" font-weight="700">article</text>
+  <text x="834" y="354" fill="#45617c" font-family="Arial,sans-serif" font-size="17">Self-contained composition</text>
+  <text x="834" y="410" fill="#234563" font-family="Arial,sans-serif" font-size="20" font-weight="700">section</text>
+  <text x="834" y="438" fill="#45617c" font-family="Arial,sans-serif" font-size="17">Thematic group, usually headed</text>
+  <text x="834" y="494" fill="#234563" font-family="Arial,sans-serif" font-size="20" font-weight="700">div</text>
+  <text x="834" y="522" fill="#45617c" font-family="Arial,sans-serif" font-size="17">Generic wrapper when needed</text>
+  <line x1="834" y1="552" x2="1106" y2="552" stroke="#d5e0e9" stroke-width="2"/>
+  <text x="834" y="588" fill="#45617c" font-family="Arial,sans-serif" font-size="16">Prefer native elements and</text>
+  <text x="834" y="613" fill="#45617c" font-family="Arial,sans-serif" font-size="16">clear labels for repeated regions.</text>
+</svg>

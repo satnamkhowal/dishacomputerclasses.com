@@ -1,0 +1,329 @@
+{
+  "checked_date_utc": "2026-10-20",
+  "method": "GET",
+  "redirects_followed": true,
+  "selection": "All 32 pending performance-example extensionless root URLs with a same-name PHP file in current PR tree; saved missing flags both false.",
+  "results": [
+    {
+      "url": "https://dishacomputerclasses.com/api-testing-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/api-testing-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/api-testing-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/placements",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/placements",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/placements"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/winter-internship-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/winter-internship-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/winter-internship-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/about-us",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/about-us",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/about-us"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/ios-app-development-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/ios-app-development-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/ios-app-development-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/courses",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/courses",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/courses"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/android-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/android-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/android-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/ceh-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/ceh-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/ceh-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/mobile-app-development-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/mobile-app-development-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/mobile-app-development-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/cyber-security-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/cyber-security-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/cyber-security-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/data-analytics-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/data-analytics-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/data-analytics-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/servlets-jsp-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/servlets-jsp-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/servlets-jsp-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/c-programming-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/c-programming-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/c-programming-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/python-programming-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/python-programming-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/python-programming-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/python-full-stack-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/python-full-stack-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/python-full-stack-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/php-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/php-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/php-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/java-design-patterns-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/java-design-patterns-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/java-design-patterns-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/seo-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/seo-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/seo-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/dotnet-full-stack-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/dotnet-full-stack-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/dotnet-full-stack-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/support",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/support",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/support"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/spring-framework-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/spring-framework-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/spring-framework-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/personality-development-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/personality-development-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/personality-development-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/ccna-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/ccna-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/ccna-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/mern-stack-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/mern-stack-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/mern-stack-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/student-placements",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/student-placements",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/student-placements"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/ccnp-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/ccnp-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/ccnp-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/windows-server-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/windows-server-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/windows-server-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/diploma-python-programming-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/diploma-python-programming-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/diploma-python-programming-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/machine-learning-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/machine-learning-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/machine-learning-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/azure-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/azure-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/azure-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/react-native-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/react-native-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/react-native-course-jaipur"
+      ],
+      "runtime_error": false
+    },
+    {
+      "url": "https://dishacomputerclasses.com/full-stack-development-course-jaipur",
+      "status": 200,
+      "final_url": "https://dishacomputerclasses.com/full-stack-development-course-jaipur",
+      "h1": 1,
+      "canonical": [
+        "https://dishacomputerclasses.com/full-stack-development-course-jaipur"
+      ],
+      "runtime_error": false
+    }
+  ],
+  "limitation": "HTTP/H1/canonical/runtime-marker checks only. Not fresh GSC, content accuracy, course availability, indexation or full SEO approval."
+}

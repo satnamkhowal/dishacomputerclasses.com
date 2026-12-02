@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">SQL NULL and three-valued logic</title>
+<desc id="desc">Truth table diagram showing that comparing a value with NULL produces UNKNOWN, WHERE keeps only TRUE rows, and IS NULL explicitly tests for missing values.</desc>
+<rect width="1200" height="675" rx="26" fill="#f4f7fb"/>
+<text x="58" y="70" fill="#17324d" font-family="Arial,sans-serif" font-size="34" font-weight="700">SQL NULL: three-valued logic</text>
+<text x="58" y="108" fill="#52677a" font-family="Arial,sans-serif" font-size="19">A missing value is not zero or an empty string</text>
+<rect x="76" y="158" width="452" height="355" rx="20" fill="#fff" stroke="#cbd7e3" stroke-width="3"/>
+<text x="111" y="204" fill="#17324d" font-family="Arial,sans-serif" font-size="22" font-weight="700">Comparison result</text>
+<rect x="108" y="230" width="385" height="64" rx="12" fill="#e5f3ec"/>
+<text x="135" y="271" fill="#176344" font-family="Arial,sans-serif" font-size="20">5 = 5</text>
+<text x="406" y="271" fill="#176344" font-family="Arial,sans-serif" font-size="20" font-weight="700">TRUE</text>
+<rect x="108" y="309" width="385" height="64" rx="12" fill="#fde9e8"/>
+<text x="135" y="350" fill="#8b3732" font-family="Arial,sans-serif" font-size="20">5 = 8</text>
+<text x="397" y="350" fill="#8b3732" font-family="Arial,sans-serif" font-size="20" font-weight="700">FALSE</text>
+<rect x="108" y="388" width="385" height="64" rx="12" fill="#fff2dd"/>
+<text x="135" y="429" fill="#7b4d06" font-family="Arial,sans-serif" font-size="20">5 = NULL</text>
+<text x="374" y="429" fill="#7b4d06" font-family="Arial,sans-serif" font-size="20" font-weight="700">UNKNOWN</text>
+<text x="111" y="485" fill="#52677a" font-family="Arial,sans-serif" font-size="16">NULL comparison does not prove equal or unequal.</text>
+<rect x="604" y="158" width="520" height="355" rx="20" fill="#fff" stroke="#cbd7e3" stroke-width="3"/>
+<text x="640" y="204" fill="#17324d" font-family="Arial,sans-serif" font-size="22" font-weight="700">What WHERE keeps</text>
+<rect x="640" y="230" width="440" height="82" rx="14" fill="#e5f3ec"/>
+<text x="671" y="267" fill="#176344" font-family="Arial,sans-serif" font-size="20" font-weight="700">TRUE → row is kept</text>
+<text x="671" y="294" fill="#376d61" font-family="Arial,sans-serif" font-size="16">condition matches</text>
+<rect x="640" y="326" width="440" height="72" rx="14" fill="#fde9e8"/>
+<text x="671" y="371" fill="#8b3732" font-family="Arial,sans-serif" font-size="20" font-weight="700">FALSE → row is filtered</text>
+<rect x="640" y="412" width="440" height="72" rx="14" fill="#fff2dd"/>
+<text x="671" y="457" fill="#7b4d06" font-family="Arial,sans-serif" font-size="20" font-weight="700">UNKNOWN → row is filtered</text>
+<rect x="76" y="548" width="1048" height="65" rx="14" fill="#e8f0fb"/>
+<text x="108" y="589" fill="#17324d" font-family="Arial,sans-serif" font-size="20" font-weight="700">Test missing values explicitly: column IS NULL</text>
+</svg>

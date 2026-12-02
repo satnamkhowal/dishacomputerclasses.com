@@ -1,0 +1,116 @@
+name: Blog and NPE integration rehearsal
+on:
+  pull_request:
+    paths:
+      - 'blogs/**'
+      - 'head.php'
+      - 'tests/blog-*.py'
+      - '.github/workflows/blog-integration.yml'
+permissions:
+  contents: read
+jobs:
+  php-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          ref: 74fa29c951cee8ec6aa1bd34c82e0aad2aa181f0
+          path: .qa-npe-source
+          persist-credentials: false
+      - name: Rehearse selected file integration without committing
+        run: |
+          git show 01ca16bdfe017f86d4fecee8c39ee9d775d4a3d3:blogs/post.php > "$RUNNER_TEMP/je-post-base.php"
+          git merge-file blogs/post.php "$RUNNER_TEMP/je-post-base.php" .qa-npe-source/blogs/post.php
+          cp .qa-npe-source/blogs/custom-posts.php blogs/custom-posts.php
+          cp .qa-npe-source/blogs/articles/java-nullpointerexception-debugging-guide.php blogs/articles/java-nullpointerexception-debugging-guide.php
+          mkdir -p resources/java assets/images/blog seo-controller
+          cp .qa-npe-source/resources/java/NullPointerDebuggingLab.java resources/java/NullPointerDebuggingLab.java
+          cp .qa-npe-source/assets/images/blog/java-nullpointerexception-debugging-disha-computer-classes.webp assets/images/blog/java-nullpointerexception-debugging-disha-computer-classes.webp
+          cp .qa-npe-source/seo-controller/CONTENT-REGISTRY.csv seo-controller/CONTENT-REGISTRY.csv
+          cp .qa-npe-source/tests/npe-lab-browser.py tests/npe-lab-browser.py
+          python3 - <<'PY'
+          import csv
+          from pathlib import Path
+
+          asset = Path("assets/images/blog/java-nullpointerexception-debugging-disha-computer-classes.webp")
+          data = asset.read_bytes()
+          assert data[:4] == b"RIFF" and data[8:12] == b"WEBP", "NPE hero is not WebP"
+          kind = data[12:16]
+          if kind == b"VP8 ":
+              assert data[23:26] == b"\x9d\x01\x2a", "Invalid VP8 frame header"
+              width = int.from_bytes(data[26:28], "little") & 0x3FFF
+              height = int.from_bytes(data[28:30], "little") & 0x3FFF
+          elif kind == b"VP8X":
+              width = 1 + int.from_bytes(data[24:27], "little")
+              height = 1 + int.from_bytes(data[27:30], "little")
+          else:
+              raise AssertionError(f"Unsupported WebP chunk {kind!r}")
+          assert (width, height) == (1200, 675), (width, height)
+
+          custom = Path("blogs/custom-posts.php").read_text()
+          expected = "assets/images/blog/java-nullpointerexception-debugging-disha-computer-classes.webp"
+          assert expected in custom
+          assert "'image' => 'assets/images/blog/2.jpg'" not in custom
+
+          with Path("seo-controller/CONTENT-REGISTRY.csv").open(newline="") as handle:
+              rows = list(csv.DictReader(handle))
+          matches = [row for row in rows if row.get("id") == "JE2-20261005-01"]
+          assert len(matches) == 1
+          assert matches[0]["published_url"] == "https://dishacomputerclasses.com/blogs/post?slug=java-nullpointerexception-debugging-guide"
+          assert matches[0]["hero_image_filename"] == "java-nullpointerexception-debugging-disha-computer-classes.webp"
+          print("PASS NPE image and registry integration contracts")
+          PY
+          git diff --check
+          git diff --stat
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Start isolated PHP Apache
+        run: |
+          docker run -d --name je-blog-qa -p 127.0.0.1:8080:80 -v "$PWD:/var/www/html:ro" php:8.3-apache
+          docker exec je-blog-qa a2enmod rewrite
+          docker exec je-blog-qa sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
+          docker exec je-blog-qa apache2ctl -t
+          docker exec je-blog-qa apache2ctl graceful
+      - name: Lint PHP templates
+        run: |
+          docker exec je-blog-qa sh -c 'for file in /var/www/html/blogs/*.php /var/www/html/blogs/articles/*.php; do php -l "$file" || exit 1; done'
+          docker exec je-blog-qa php -l /var/www/html/head.php
+      - name: Static and rendered contracts
+        run: |
+          for attempt in $(seq 1 20); do
+            if curl --silent --fail http://127.0.0.1:8080/sitemap.xml >/dev/null; then break; fi
+            sleep 1
+          done
+          python3 tests/blog-canonical-contract.py
+          python3 tests/blog-render-http.py http://127.0.0.1:8080
+      - name: Install isolated browser test dependency
+        run: |
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install --with-deps chromium
+      - name: Responsive blog contracts
+        run: |
+          python3 tests/blog-browser.py http://127.0.0.1:8080
+          python3 tests/npe-lab-browser.py http://127.0.0.1:8080
+      - name: Capture bounded visual evidence
+        run: python3 tests/blog-visual-capture.py http://127.0.0.1:8080 visual-qa
+      - name: Upload visual evidence
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: blog-integration-visual-qa
+          path: visual-qa/*.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Server logs on failure
+        if: failure()
+        run: docker logs je-blog-qa
+      - name: Remove isolated container
+        if: always()
+        run: docker rm -f je-blog-qa

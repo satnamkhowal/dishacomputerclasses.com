@@ -1,0 +1,35 @@
+name: Spring Boot idempotency lab QA
+
+on:
+  pull_request:
+    paths:
+      - 'spring-boot-course-jaipur.php'
+      - 'course-page-quick.php'
+      - 'course-page-extra-template.php'
+      - 'resources/java/IdempotentOrderServiceLab.java'
+      - 'tests/spring-boot-idempotency-lab.py'
+      - '.github/workflows/spring-boot-idempotency-lab.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  spring-boot-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Lint PHP integration files
+        run: |
+          php -l spring-boot-course-jaipur.php
+          php -l course-page-quick.php
+          php -l course-page-extra-template.php
+      - name: Run Java lab and page contract
+        run: python3 tests/spring-boot-idempotency-lab.py

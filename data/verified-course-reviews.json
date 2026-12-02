@@ -1,0 +1,11 @@
+{
+  "_note": "Publish only audited, course-specific first-party review evidence. Both visible HTML and JSON-LD must come from the same approved records. Do not enter estimates, copied third-party totals, draft targets or placeholder ratings.",
+  "courses": {},
+  "aggregates": {},
+  "_aggregate_requirements": [
+    "Use the exact canonical course path as the key.",
+    "Record only the audited rating value and review count for that course.",
+    "Provide a same-site HTTPS source page where the score and count are visible to readers.",
+    "Set verified and approved to true only after evidence review."
+  ]
+}

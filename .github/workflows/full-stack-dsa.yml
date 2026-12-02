@@ -1,0 +1,40 @@
+name: Full-stack DSA Java lab QA
+
+on:
+  pull_request:
+    paths:
+      - 'dsa-for-full-stack-developers-is-it-necessary.php'
+      - 'resources/java/FullStackDsaLookupLab.java'
+      - 'tests/full-stack-dsa-contract.py'
+      - '.github/workflows/full-stack-dsa.yml'
+      - 'head.php'
+      - 'header.php'
+      - 'footer.php'
+      - 'batch-calendar/embed.php'
+      - 'includes/business.php'
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact pull request head
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Lint rendered PHP dependencies
+        run: |
+          php --version
+          php -l dsa-for-full-stack-developers-is-it-necessary.php
+          php -l head.php
+          php -l header.php
+          php -l footer.php
+          php -l batch-calendar/embed.php
+      - name: Run rendered contract and Java lab
+        run: python3 tests/full-stack-dsa-contract.py

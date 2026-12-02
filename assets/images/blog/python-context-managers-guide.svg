@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Python context manager lifecycle</title>
+<desc id="desc">A flow diagram shows a with statement entering a context manager, running the body, and always calling exit for cleanup on normal completion or exception. The exit method may suppress an exception only when it returns true.</desc>
+<rect width="1200" height="675" rx="26" fill="#f4f7fb"/>
+<text x="60" y="76" fill="#17324d" font-family="Arial,sans-serif" font-size="34" font-weight="700">Python context manager lifecycle</text>
+<text x="60" y="115" fill="#4b657e" font-family="Arial,sans-serif" font-size="19">The with statement pairs setup with reliable cleanup around a block.</text>
+<rect x="80" y="190" width="270" height="100" rx="16" fill="#e1efff" stroke="#3978bd" stroke-width="3"/>
+<text x="215" y="231" text-anchor="middle" fill="#214d7c" font-family="Arial,sans-serif" font-size="23" font-weight="700">with manager</text>
+<text x="215" y="263" text-anchor="middle" fill="#345d84" font-family="Arial,sans-serif" font-size="18">evaluate context</text>
+<path d="M350 240h95" stroke="#55718a" stroke-width="4"/><path d="m445 230 18 10-18 10" fill="none" stroke="#55718a" stroke-width="4"/>
+<rect x="465" y="190" width="270" height="100" rx="16" fill="#e2f3e8" stroke="#3d9461" stroke-width="3"/>
+<text x="600" y="231" text-anchor="middle" fill="#23633f" font-family="Arial,sans-serif" font-size="23" font-weight="700">__enter__()</text>
+<text x="600" y="263" text-anchor="middle" fill="#3b7050" font-family="Arial,sans-serif" font-size="18">acquire / prepare</text>
+<path d="M735 240h95" stroke="#55718a" stroke-width="4"/><path d="m830 230 18 10-18 10" fill="none" stroke="#55718a" stroke-width="4"/>
+<rect x="850" y="190" width="270" height="100" rx="16" fill="#fff0cf" stroke="#d19328" stroke-width="3"/>
+<text x="985" y="231" text-anchor="middle" fill="#76500d" font-family="Arial,sans-serif" font-size="23" font-weight="700">with body</text>
+<text x="985" y="263" text-anchor="middle" fill="#82621c" font-family="Arial,sans-serif" font-size="18">work or exception</text>
+<path d="M985 290v87H600v23" fill="none" stroke="#8065b4" stroke-width="3"/><path d="m590 400 10 18 10-18" fill="none" stroke="#8065b4" stroke-width="3"/>
+<rect x="465" y="420" width="270" height="100" rx="16" fill="#eee8ff" stroke="#8065b4" stroke-width="3"/>
+<text x="600" y="461" text-anchor="middle" fill="#4d3c7c" font-family="Arial,sans-serif" font-size="23" font-weight="700">__exit__()</text>
+<text x="600" y="493" text-anchor="middle" fill="#624a91" font-family="Arial,sans-serif" font-size="18">cleanup / release</text>
+<rect x="80" y="420" width="300" height="100" rx="16" fill="#ffffff" stroke="#94a6b6" stroke-width="2"/>
+<text x="230" y="461" text-anchor="middle" fill="#28445d" font-family="Arial,sans-serif" font-size="22" font-weight="700">Normal exit</text>
+<text x="230" y="493" text-anchor="middle" fill="#4b657e" font-family="Arial,sans-serif" font-size="18">continue after the block</text>
+<rect x="820" y="420" width="300" height="100" rx="16" fill="#ffe4e4" stroke="#c45151" stroke-width="2"/>
+<text x="970" y="461" text-anchor="middle" fill="#8d3030" font-family="Arial,sans-serif" font-size="22" font-weight="700">Exception exit</text>
+<text x="970" y="493" text-anchor="middle" fill="#934646" font-family="Arial,sans-serif" font-size="18">propagate unless suppressed</text>
+<path d="M465 470h-65" stroke="#55718a" stroke-width="3"/><path d="m400 462-15 8 15 8" fill="none" stroke="#55718a" stroke-width="3"/>
+<path d="M735 470h65" stroke="#55718a" stroke-width="3"/><path d="m800 462 15 8-15 8" fill="none" stroke="#55718a" stroke-width="3"/>
+<text x="600" y="584" text-anchor="middle" fill="#4b657e" font-family="Arial,sans-serif" font-size="18">A true return from __exit__ suppresses the exception; false or None lets it continue.</text>
+</svg>

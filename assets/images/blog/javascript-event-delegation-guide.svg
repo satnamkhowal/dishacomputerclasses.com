@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">JavaScript event bubbling and delegation</title>
+<desc id="desc">A click travels down the DOM capture path to a remove button and bubbles back to a task-list parent listener, which identifies the button with closest and handles the action.</desc>
+<rect width="1200" height="675" rx="26" fill="#f4f7fb"/>
+<text x="56" y="68" fill="#17324d" font-family="Arial,sans-serif" font-size="34" font-weight="700">JavaScript event delegation</text>
+<text x="56" y="105" fill="#52677a" font-family="Arial,sans-serif" font-size="19">One stable parent can handle clicks from many current or future child controls</text>
+<rect x="74" y="150" width="1050" height="435" rx="22" fill="#fff" stroke="#cbd7e3" stroke-width="3"/>
+<text x="108" y="190" fill="#17324d" font-family="Arial,sans-serif" font-size="21" font-weight="700">Task list (stable parent listener)</text>
+<rect x="116" y="222" width="964" height="62" rx="12" fill="#edf4fb"/>
+<text x="145" y="261" fill="#28445e" font-family="Arial,sans-serif" font-size="20">Task row</text>
+<rect x="770" y="233" width="248" height="40" rx="9" fill="#d8eee8"/>
+<text x="794" y="260" fill="#14594a" font-family="Arial,sans-serif" font-size="17" font-weight="700">Remove button</text>
+<circle cx="1004" cy="251" r="8" fill="#14594a"/>
+<text x="108" y="328" fill="#17324d" font-family="Arial,sans-serif" font-size="21" font-weight="700">Event path</text>
+<rect x="114" y="355" width="300" height="82" rx="14" fill="#eef3f8" stroke="#a9bbca" stroke-width="2"/>
+<text x="151" y="389" fill="#17324d" font-family="Arial,sans-serif" font-size="20" font-weight="700">Ancestor elements</text>
+<text x="151" y="416" fill="#52677a" font-family="Arial,sans-serif" font-size="16">capture phase travels downward</text>
+<rect x="462" y="355" width="235" height="82" rx="14" fill="#fff2dd" stroke="#e7bb70" stroke-width="2"/>
+<text x="514" y="389" fill="#7b4d06" font-family="Arial,sans-serif" font-size="20" font-weight="700">Button target</text>
+<text x="494" y="416" fill="#765f37" font-family="Arial,sans-serif" font-size="16">event.target may be a child</text>
+<rect x="746" y="355" width="332" height="82" rx="14" fill="#e4f3ef" stroke="#76b7a6" stroke-width="2"/>
+<text x="777" y="389" fill="#14594a" font-family="Arial,sans-serif" font-size="20" font-weight="700">List listener</text>
+<text x="777" y="416" fill="#376d61" font-family="Arial,sans-serif" font-size="16">currentTarget; find control with closest()</text>
+<path d="M414 386 H451" stroke="#476176" stroke-width="4"/>
+<path d="M451 386 l-12 -9 v18 z" fill="#476176"/>
+<path d="M698 407 H735" stroke="#16856e" stroke-width="5"/>
+<path d="M735 407 l-12 -9 v18 z" fill="#16856e"/>
+<text x="110" y="493" fill="#16856e" font-family="Arial,sans-serif" font-size="18" font-weight="700">Bubble phase returns upward</text>
+<path d="M1060 474 C1010 527 805 536 680 500 C566 468 463 467 365 483" fill="none" stroke="#16856e" stroke-width="5"/>
+<path d="M365 483 l15 -3 -7 14 z" fill="#16856e"/>
+<rect x="114" y="526" width="964" height="40" rx="10" fill="#fff7e8"/>
+<text x="139" y="553" fill="#76511c" font-family="Arial,sans-serif" font-size="16">The parent handles new matching buttons too; no separate listener is needed for each row.</text>
+</svg>

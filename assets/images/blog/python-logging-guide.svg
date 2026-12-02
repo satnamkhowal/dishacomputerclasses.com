@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Python logging event flow</title>
+<desc id="desc">A diagram shows Python application code creating a record through a named logger, the record passing through logger level and filters to a handler, and a formatter shaping output to a console or file destination.</desc>
+<rect width="1200" height="675" rx="26" fill="#f4f7fb"/>
+<text x="60" y="76" fill="#17324d" font-family="Arial,sans-serif" font-size="34" font-weight="700">Python logging: event to destination</text>
+<text x="60" y="114" fill="#4b657e" font-family="Arial,sans-serif" font-size="19">Separate event creation, routing, output formatting, and destination.</text>
+<rect x="65" y="210" width="220" height="120" rx="16" fill="#e1efff" stroke="#3978bd" stroke-width="3"/>
+<text x="175" y="254" text-anchor="middle" fill="#214d7c" font-family="Arial,sans-serif" font-size="22" font-weight="700">Application</text>
+<text x="175" y="292" text-anchor="middle" fill="#345d84" font-family="Arial,sans-serif" font-size="18">logger.info(...)</text>
+<path d="M285 270h58" stroke="#55718a" stroke-width="4"/><path d="m343 260 18 10-18 10" fill="none" stroke="#55718a" stroke-width="4"/>
+<rect x="365" y="210" width="215" height="120" rx="16" fill="#eee8ff" stroke="#8065b4" stroke-width="3"/>
+<text x="472" y="254" text-anchor="middle" fill="#4d3c7c" font-family="Arial,sans-serif" font-size="22" font-weight="700">Logger</text>
+<text x="472" y="292" text-anchor="middle" fill="#624a91" font-family="Arial,sans-serif" font-size="18">name + severity</text>
+<path d="M580 270h58" stroke="#55718a" stroke-width="4"/><path d="m638 260 18 10-18 10" fill="none" stroke="#55718a" stroke-width="4"/>
+<rect x="660" y="210" width="215" height="120" rx="16" fill="#fff0cf" stroke="#d19328" stroke-width="3"/>
+<text x="767" y="254" text-anchor="middle" fill="#76500d" font-family="Arial,sans-serif" font-size="22" font-weight="700">Handler</text>
+<text x="767" y="292" text-anchor="middle" fill="#82621c" font-family="Arial,sans-serif" font-size="18">select destination</text>
+<path d="M875 270h58" stroke="#55718a" stroke-width="4"/><path d="m933 260 18 10-18 10" fill="none" stroke="#55718a" stroke-width="4"/>
+<rect x="955" y="210" width="190" height="120" rx="16" fill="#e2f3e8" stroke="#3d9461" stroke-width="3"/>
+<text x="1050" y="254" text-anchor="middle" fill="#23633f" font-family="Arial,sans-serif" font-size="22" font-weight="700">Output</text>
+<text x="1050" y="292" text-anchor="middle" fill="#3b7050" font-family="Arial,sans-serif" font-size="18">console / file</text>
+<rect x="200" y="400" width="800" height="100" rx="18" fill="#ffffff" stroke="#94a6b6" stroke-width="2"/>
+<text x="600" y="441" text-anchor="middle" fill="#28445d" font-family="Arial,sans-serif" font-size="22" font-weight="700">Formatter shapes each record</text>
+<text x="600" y="477" text-anchor="middle" fill="#4b657e" font-family="Arial,sans-serif" font-size="18">timestamp + level + logger name + message</text>
+<path d="M767 330v54H600v16" fill="none" stroke="#55718a" stroke-width="3"/><path d="m590 390 10 18 10-18" fill="none" stroke="#55718a" stroke-width="3"/>
+<rect x="200" y="545" width="800" height="60" rx="14" fill="#ffe8e8" stroke="#c45151" stroke-width="2"/>
+<text x="600" y="583" text-anchor="middle" fill="#8d3030" font-family="Arial,sans-serif" font-size="19" font-weight="700">Filter secrets and sensitive personal data before writing logs.</text>
+</svg>

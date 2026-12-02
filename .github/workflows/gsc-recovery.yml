@@ -1,0 +1,98 @@
+name: GSC recovery validation
+on:
+  pull_request:
+    paths:
+      - '.htaccess'
+      - '*course-jaipur.php'
+      - '*programming.php'
+      - 'web-development-trends-that-will-dominate-2027.php'
+      - 'recovered-learning-guides.php'
+      - 'includes/recovered-learning-*'
+      - 'courses.php'
+      - 'sitemap.xml'
+      - 'docs/gsc-recovery-20261017/**'
+      - 'tests/gsc-recovery-http.py'
+      - 'tests/gsc-recovery-browser.py'
+      - 'c-function-parameters-and-arguments.php'
+      - 'reading-and-writing-files-in-c.php'
+      - 'github-for-data-analytics-projects.php'
+      - 'data-analyst-portfolio-website.php'
+      - 'handling-api-data-in-react.php'
+      - 'dsa-for-full-stack-developers-is-it-necessary.php'
+      - 'debugging-techniques-fixing-code-errors.php'
+      - 'how-students-build-logical-thinking-for-coding.php'
+      - 'data-analyst-resume-building-guide.php'
+      - 'postman-tutorial-api-testing-tools.php'
+      - 'local-development-setup-developer-environment.php'
+      - 'habits-of-successful-software-developers.php'
+      - 'aws-vs-azure-cloud-comparison.php'
+      - 'technical-interview-preparation-guide-freshers.php'
+      - 'css-box-model-margin-border-padding.php'
+      - '.github/workflows/gsc-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  apache-php:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start isolated Apache and PHP
+        run: |
+          docker run -d --name je-gsc -p 127.0.0.1:8080:80 -v "$PWD:/var/www/html:ro" php:8.3-apache
+          docker exec je-gsc a2enmod rewrite
+          docker exec je-gsc sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
+          docker exec je-gsc apache2ctl -t
+          docker exec je-gsc apache2ctl graceful
+      - name: Lint recovery PHP
+        run: |
+          docker exec je-gsc sh -c 'for file in /var/www/html/*.php; do php -l "$file" || exit 1; done'
+          docker exec je-gsc php -l /var/www/html/includes/recovered-learning-template.php
+      - name: Validate Apache redirects and rendered HTML
+        run: |
+          for attempt in $(seq 1 20); do
+            if curl --silent --fail http://127.0.0.1:8080/sitemap.xml >/dev/null; then break; fi
+            sleep 1
+          done
+          python3 tests/gsc-recovery-http.py http://127.0.0.1:8080
+      - name: Compile and execute C lesson example
+        run: |
+          gcc -std=c11 -Wall -Wextra -Werror docs/gsc-recovery-20261017/examples/parameters.c -o /tmp/je-parameters
+          python3 -c 'import subprocess; assert subprocess.check_output(["/tmp/je-parameters"], text=True).splitlines() == ["inside copy: 99", "after copy: 7", "after pointer: 99", "sum: 5"]'
+      - name: Compile and test file I/O lesson
+        run: |
+          gcc -std=c11 -Wall -Wextra -Werror docs/gsc-recovery-20261017/examples/file_io.c -o /tmp/je-file-io
+          python3 -c 'import subprocess; assert subprocess.check_output(["/tmp/je-file-io"], text=True).splitlines() == ["Java practice", "C file handling", "chunks read: 2"]; assert subprocess.check_output(["/tmp/je-file-io", "empty"], text=True).splitlines() == ["chunks read: 0"]; assert subprocess.run(["/tmp/je-file-io", "invalid"], capture_output=True).returncode == 2'
+      - name: Test full-stack DSA lookup example
+        run: node docs/gsc-recovery-20261017/examples/full-stack-lookup.test.mjs
+      - name: Test debugging boundary example
+        run: node docs/gsc-recovery-20261017/examples/debugging-boundary.test.mjs
+      - name: Test logical-thinking decision table
+        run: node docs/gsc-recovery-20261017/examples/logical-thinking-rules.test.mjs
+      - name: Test resume evidence example
+        run: node docs/gsc-recovery-20261017/examples/resume-evidence.test.mjs
+      - name: Validate Postman collection example
+        run: node docs/gsc-recovery-20261017/examples/postman-collection.test.mjs
+      - name: Test local workspace checker
+        run: node docs/gsc-recovery-20261017/examples/verify-local-workspace.test.mjs
+      - name: Test developer practice-log example
+        run: node docs/gsc-recovery-20261017/examples/developer-practice-log.test.mjs
+      - name: Test cloud decision-matrix example
+        run: node docs/gsc-recovery-20261017/examples/cloud-decision-matrix.test.mjs
+      - name: Test interview case-summary example
+        run: node docs/gsc-recovery-20261017/examples/interview-case-summary.test.mjs
+      - name: Build isolated synthetic React example
+        run: |
+          npm install --prefix /tmp/je-react-demo --no-save react@19 react-dom@19 esbuild@0.25
+          NODE_PATH=/tmp/je-react-demo/node_modules /tmp/je-react-demo/node_modules/.bin/esbuild docs/gsc-recovery-20261017/examples/orders-demo.jsx --bundle --outfile=docs/gsc-recovery-20261017/examples/react-demo.js
+      - name: Check lesson example and responsive code layout
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+          python3 tests/gsc-recovery-browser.py
+      - name: Server logs
+        if: failure()
+        run: docker logs je-gsc
+      - name: Remove isolated server
+        if: always()
+        run: docker rm -f je-gsc

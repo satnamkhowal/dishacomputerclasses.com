@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+<title id="title">Debounce and throttle timing comparison</title>
+<desc id="desc">Two event timelines compare debounce, which runs once after a quiet period, with throttle, which runs at bounded intervals while events continue.</desc>
+<rect width="1200" height="650" rx="26" fill="#f3f7fb"/>
+<text x="600" y="56" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#142d4e">Two ways to limit event-driven work</text>
+<rect x="55" y="100" width="1090" height="220" rx="22" fill="#fff" stroke="#bfd1e4" stroke-width="2"/>
+<text x="95" y="145" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#176b87">DEBOUNCE</text>
+<text x="95" y="176" font-family="Arial,sans-serif" font-size="16" fill="#41566d">wait until events pause</text>
+<line x1="300" y1="230" x2="1060" y2="230" stroke="#9aafc3" stroke-width="3"/>
+<g fill="#4d82b5"><circle cx="350" cy="230" r="10"/><circle cx="410" cy="230" r="10"/><circle cx="470" cy="230" r="10"/><circle cx="530" cy="230" r="10"/></g>
+<text x="440" y="209" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#41566d">rapid input calls</text>
+<path d="M530 230 L700 230" stroke="#9b6ccb" stroke-width="3" stroke-dasharray="7 7"/>
+<circle cx="720" cy="230" r="14" fill="#7b55ad"/>
+<text x="720" y="276" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#563c91">one call after quiet</text>
+<rect x="55" y="350" width="1090" height="220" rx="22" fill="#fff" stroke="#bfd1e4" stroke-width="2"/>
+<text x="95" y="395" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#236640">THROTTLE</text>
+<text x="95" y="426" font-family="Arial,sans-serif" font-size="16" fill="#41566d">bound calls during activity</text>
+<line x1="300" y1="480" x2="1060" y2="480" stroke="#9aafc3" stroke-width="3"/>
+<g fill="#4d82b5"><circle cx="350" cy="480" r="9"/><circle cx="400" cy="480" r="9"/><circle cx="450" cy="480" r="9"/><circle cx="500" cy="480" r="9"/><circle cx="550" cy="480" r="9"/><circle cx="600" cy="480" r="9"/><circle cx="650" cy="480" r="9"/><circle cx="700" cy="480" r="9"/><circle cx="750" cy="480" r="9"/></g>
+<g fill="#24805a"><circle cx="350" cy="480" r="14"/><circle cx="500" cy="480" r="14"/><circle cx="650" cy="480" r="14"/><circle cx="800" cy="480" r="14"/></g>
+<text x="560" y="535" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#236640">periodic calls while events continue</text>
+<text x="600" y="615" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64758a">Debounce favors the final value; throttle favors bounded ongoing updates.</text>
+</svg>

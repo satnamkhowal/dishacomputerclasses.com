@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Python TaskGroup lifecycle</title>
+<desc id="desc">A parent coroutine enters an asyncio TaskGroup, starts two independent child tasks, waits for both on normal completion, and cancels and joins unfinished siblings if one task fails.</desc>
+<rect width="1200" height="675" rx="26" fill="#f4f7fb"/>
+<text x="56" y="70" fill="#17324d" font-family="Arial,sans-serif" font-size="34" font-weight="700">Python asyncio.TaskGroup lifecycle</text>
+<text x="56" y="108" fill="#52677a" font-family="Arial,sans-serif" font-size="19">One operation owns its related child tasks through completion or cleanup</text>
+<rect x="72" y="164" width="275" height="135" rx="18" fill="#e8f0fb" stroke="#9db5d1" stroke-width="3"/>
+<text x="106" y="208" fill="#17324d" font-family="Arial,sans-serif" font-size="22" font-weight="700">Parent coroutine</text>
+<text x="106" y="244" fill="#35536f" font-family="Arial,sans-serif" font-size="17">async with TaskGroup()</text>
+<text x="106" y="274" fill="#35536f" font-family="Arial,sans-serif" font-size="16">owns the operation scope</text>
+<rect x="470" y="151" width="640" height="317" rx="24" fill="#fff" stroke="#78ae9f" stroke-width="3"/>
+<text x="508" y="194" fill="#14594a" font-family="Arial,sans-serif" font-size="22" font-weight="700">Task group</text>
+<rect x="522" y="229" width="258" height="93" rx="15" fill="#e4f3ef" stroke="#83b9aa" stroke-width="2"/>
+<text x="554" y="268" fill="#14594a" font-family="Arial,sans-serif" font-size="20" font-weight="700">Child task A</text>
+<text x="554" y="297" fill="#376d61" font-family="Arial,sans-serif" font-size="16">fetch profile</text>
+<rect x="817" y="229" width="258" height="93" rx="15" fill="#e4f3ef" stroke="#83b9aa" stroke-width="2"/>
+<text x="849" y="268" fill="#14594a" font-family="Arial,sans-serif" font-size="20" font-weight="700">Child task B</text>
+<text x="849" y="297" fill="#376d61" font-family="Arial,sans-serif" font-size="16">fetch activity</text>
+<path d="M347 218 H446" stroke="#476176" stroke-width="4"/>
+<path d="M446 218 l-13 -9 v18 z" fill="#476176"/>
+<path d="M347 264 H445" stroke="#476176" stroke-width="4"/>
+<path d="M445 264 l-13 -9 v18 z" fill="#476176"/>
+<path d="M652 323 V375 H936 V323" fill="none" stroke="#16856e" stroke-width="4"/>
+<text x="651" y="409" fill="#14594a" font-family="Arial,sans-serif" font-size="18" font-weight="700">Normal exit: wait for both, then read results</text>
+<rect x="115" y="508" width="970" height="92" rx="18" fill="#fff2dd" stroke="#e6bb74" stroke-width="2"/>
+<text x="151" y="547" fill="#7b4d06" font-family="Arial,sans-serif" font-size="20" font-weight="700">If a child fails</text>
+<text x="151" y="580" fill="#765f37" font-family="Arial,sans-serif" font-size="17">Cancel unfinished siblings → wait for cleanup → raise grouped failure</text>
+<path d="M660 468 V493" stroke="#b97812" stroke-width="4"/>
+<path d="M660 493 l-9 -13 h18 z" fill="#b97812"/>
+</svg>

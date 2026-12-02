@@ -1,0 +1,42 @@
+name: Canonical redirect validation
+
+on:
+  pull_request:
+    paths:
+      - '.htaccess'
+      - 'tests/seo-canonical-local.sh'
+      - '.github/workflows/seo-canonical.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  apache-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Start isolated Apache with rewrite enabled
+        run: |
+          docker run -d --name je-canonical-qa -p 127.0.0.1:8080:80 -v "$PWD:/var/www/html:ro" php:8.3-apache
+          docker exec je-canonical-qa a2enmod rewrite
+          docker exec je-canonical-qa sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
+          docker exec je-canonical-qa apache2ctl -t
+          docker exec je-canonical-qa apache2ctl graceful
+          for attempt in $(seq 1 20); do
+            if curl --silent --fail --header 'Host: dishacomputerclasses.com' http://127.0.0.1:8080/ >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+      - name: Run redirect and method-safety contracts
+        run: bash tests/seo-canonical-local.sh http://127.0.0.1:8080
+      - name: Server logs on failure
+        if: failure()
+        run: docker logs je-canonical-qa
+      - name: Remove isolated container
+        if: always()
+        run: docker rm -f je-canonical-qa

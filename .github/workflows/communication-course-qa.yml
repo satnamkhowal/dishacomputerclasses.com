@@ -1,0 +1,207 @@
+name: Communication course PHP and browser QA
+on:
+  pull_request:
+    paths:
+      - 'java-interview-preparation-jaipur.php'
+      - 'sitemap.xml'
+      - 'course-page-quick.php'
+      - 'course-page-extra-template.php'
+      - 'includes/course-brochures.php'
+      - '.github/workflows/communication-course-qa.yml'
+      - 'course-card-data.php'
+      - 'course-page-data.php'
+      - 'batch-calendar/embed.php'
+      - 'batch-calendar/catalog.php'
+      - 'batch-calendar/ongoing.json'
+      - 'head.php'
+      - 'header.php'
+      - 'footer.php'
+      - 'assets/**'
+      - 'includes/design-card.php'
+      - 'includes/business.php'
+      - 'includes/industry-profile-reading.php'
+      - 'config/business.php'
+      - 'config/design-card.php'
+      - 'check-communication-render.py'
+      - 'check-communication-sitemap.py'
+permissions:
+  contents: read
+jobs:
+  php-syntax:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /java-interview-preparation-jaipur.php
+            /sitemap.xml
+            /course-page-quick.php
+            /course-page-extra-template.php
+            /includes/course-brochures.php
+            /course-card-data.php
+            /course-page-data.php
+            /batch-calendar/embed.php
+            /batch-calendar/catalog.php
+            /batch-calendar/ongoing.json
+            /head.php
+            /header.php
+            /footer.php
+            /includes/design-card.php
+            /includes/business.php
+            /includes/industry-profile-reading.php
+            /config/business.php
+            /config/design-card.php
+            /check-communication-render.py
+            /check-communication-sitemap.py
+          sparse-checkout-cone-mode: false
+      - name: Confirm PHP is available
+        run: php --version
+      - name: Lint course and its immediate templates
+        run: |
+          php -l java-interview-preparation-jaipur.php
+          php -l course-page-quick.php
+          php -l course-page-extra-template.php
+          php -l includes/course-brochures.php
+      - name: Validate actual rendered PHP output without submitting leads
+        run: python3 check-communication-render.py
+      - name: Validate course sitemap discovery and uniqueness
+        run: python3 check-communication-sitemap.py
+
+  rendered-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Lint rendered-page dependencies
+        run: |
+          php -l java-interview-preparation-jaipur.php
+          php -l course-page-quick.php
+          php -l course-page-extra-template.php
+          php -l head.php
+          php -l header.php
+          php -l footer.php
+      - name: Install Chromium test runtime
+        run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Start read-only local PHP server
+        run: |
+          php -S 127.0.0.1:8080 -t . > /tmp/je2-php.log 2>&1 &
+          echo $! > /tmp/je2-php.pid
+          for attempt in {1..20}; do
+            curl --fail --silent http://127.0.0.1:8080/java-interview-preparation-jaipur.php > /dev/null && exit 0
+            sleep 1
+          done
+          cat /tmp/je2-php.log
+          exit 1
+      - name: Check desktop, mobile, assets and enquiry markup without submitting
+        run: |
+          mkdir -p browser-artifacts
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+
+          (async () => {
+            const browser = await chromium.launch({headless: true});
+            const viewports = [
+              {name: 'desktop', width: 1440, height: 1000, isMobile: false},
+              {name: 'mobile', width: 390, height: 844, isMobile: true}
+            ];
+            for (const viewport of viewports) {
+              const context = await browser.newContext({
+                viewport: {width: viewport.width, height: viewport.height},
+                isMobile: viewport.isMobile
+              });
+              const page = await context.newPage();
+              const pageErrors = [];
+              const failedLocal = [];
+              let postRequests = 0;
+              page.on('pageerror', error => pageErrors.push(error.message));
+              page.on('request', request => {
+                if (request.method() === 'POST') postRequests += 1;
+              });
+              page.on('requestfailed', request => {
+                if (request.url().startsWith('http://127.0.0.1:8080/')) {
+                  failedLocal.push(request.url());
+                }
+              });
+
+              await page.goto('http://127.0.0.1:8080/java-interview-preparation-jaipur.php', {
+                waitUntil: 'domcontentloaded'
+              });
+              await page.waitForTimeout(750);
+              await page.screenshot({
+                path: `browser-artifacts/java-interview-${viewport.name}.png`,
+                fullPage: true
+              });
+
+              assert.equal(await page.locator('h1').count(), 1);
+              assert.equal((await page.locator('h1').innerText()).trim(), 'Java Interview Preparation in Jaipur');
+              assert.equal(
+                await page.locator('link[rel="canonical"]').getAttribute('href'),
+                'https://dishacomputerclasses.com/java-interview-preparation-jaipur'
+              );
+              const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
+              const types = schemas.flatMap(text => {
+                const parsed = JSON.parse(text);
+                const nodes = Array.isArray(parsed) ? parsed : (parsed['@graph'] || [parsed]);
+                return nodes.flatMap(node => Array.isArray(node['@type']) ? node['@type'] : [node['@type']]).filter(Boolean);
+              });
+              assert(types.includes('Course'));
+
+              await page.locator('#curriculum').waitFor({state: 'visible'});
+              await page.locator('#enquiry').waitFor({state: 'visible'});
+              assert.equal(await page.locator('#curriculum .je-content-card').count(), 8);
+              assert.equal(await page.locator('a[href="#enquiry"]').count() >= 2, true);
+              const missingTargets = await page.locator('a[href^="#"]').evaluateAll(links =>
+                [...new Set(links.map(link => link.getAttribute('href')))]
+                  .filter(href => href !== '#' && !document.querySelector(href))
+              );
+              assert.deepEqual(missingTargets, []);
+
+              const heroImage = page.locator('.je-course-media-card img');
+              assert.equal(await heroImage.count(), 1);
+              assert(await heroImage.evaluate(img => img.complete && img.naturalWidth > 0), 'Course image did not load');
+
+              const form = page.locator('#enquiry form');
+              assert.equal(await form.count(), 1);
+              assert.equal(await form.getAttribute('action'), 'lead-submit');
+              assert.equal((await form.getAttribute('method')).toLowerCase(), 'post');
+              assert.equal(await form.locator('input[name="name"][required]').count(), 1);
+              assert.equal(await form.locator('input[name="phone"][required]').count(), 1);
+              assert.equal(await form.locator('input[name="course"][readonly]').count(), 1);
+              assert.equal(await form.locator('button[type="submit"]').count(), 1);
+              assert.equal(postRequests, 0);
+
+              const overflow = await page.evaluate(() =>
+                document.documentElement.scrollWidth - document.documentElement.clientWidth
+              );
+              fs.writeFileSync(
+                `browser-artifacts/java-interview-${viewport.name}.json`,
+                JSON.stringify({types, missingTargets, overflow, pageErrors, failedLocal}, null, 2)
+              );
+              assert(overflow <= 8, `${viewport.name} horizontal overflow: ${overflow}px`);
+              assert.deepEqual(pageErrors, []);
+              assert.deepEqual(failedLocal, []);
+              await context.close();
+            }
+            await browser.close();
+          })().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          NODE
+      - name: Upload browser evidence
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-interview-browser-evidence
+          path: browser-artifacts/
+          if-no-files-found: error
+          retention-days: 14

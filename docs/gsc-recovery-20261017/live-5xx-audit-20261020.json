@@ -1,0 +1,164 @@
+{
+  "checked_date_utc": "2026-10-20",
+  "method": "GET",
+  "redirects_followed": false,
+  "source": "29 pending_review saved GSC 5xx examples; fresh HTTP checks, not a fresh GSC export",
+  "results": [
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/18/",
+      "status": 500,
+      "seconds": 5.291174
+    },
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/9/index.html",
+      "status": 500,
+      "seconds": 5.457069
+    },
+    {
+      "url": "https://dishacomputerclasses.com/header/main-header-hidden-sidebar/",
+      "status": 500,
+      "seconds": 5.515689
+    },
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/13/index.html",
+      "status": 500,
+      "seconds": 5.467712
+    },
+    {
+      "url": "https://dishacomputerclasses.com/header/sticky-header-5/",
+      "status": 500,
+      "seconds": 4.595328
+    },
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/10/index.html",
+      "status": 500,
+      "seconds": 4.298392
+    },
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/10/",
+      "status": 500,
+      "seconds": 4.582791
+    },
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/14/index.html",
+      "status": 500,
+      "seconds": 4.17772
+    },
+    {
+      "url": "https://dishacomputerclasses.com/header/main-header-5/",
+      "status": 500,
+      "seconds": 5.043339
+    },
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/40/index.html",
+      "status": 500,
+      "seconds": 4.060458
+    },
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/41/index.html",
+      "status": 500,
+      "seconds": 3.979009
+    },
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/18/index.html",
+      "status": 500,
+      "seconds": 4.238199
+    },
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/40/",
+      "status": 500,
+      "seconds": 3.706154
+    },
+    {
+      "url": "https://dishacomputerclasses.com/course-tag/java-coding-classes/",
+      "status": 404,
+      "seconds": 6.056951
+    },
+    {
+      "url": "https://dishacomputerclasses.com/header/main-header-4/",
+      "status": 500,
+      "seconds": 4.070618
+    },
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/29/index.html",
+      "status": 500,
+      "seconds": 4.423579
+    },
+    {
+      "url": "https://dishacomputerclasses.com/footer/footer-3/",
+      "status": 500,
+      "seconds": 3.881912
+    },
+    {
+      "url": "https://dishacomputerclasses.com/header/sticky-header-4/",
+      "status": 500,
+      "seconds": 3.931322
+    },
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/30/",
+      "status": 500,
+      "seconds": 4.180626
+    },
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/35/index.html",
+      "status": 500,
+      "seconds": 3.663335
+    },
+    {
+      "url": "https://dishacomputerclasses.com/header/emty-header/",
+      "status": 500,
+      "seconds": 3.968988
+    },
+    {
+      "url": "https://dishacomputerclasses.com/footer/footer-4/",
+      "status": 500,
+      "seconds": 4.064499
+    },
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/32/",
+      "status": 500,
+      "seconds": 4.924774
+    },
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/14/index5073.html?srsltid=AfmBOoqrZFtmcduV4-EoFdCoQ5zjk5nXOuq-E8qb-qWHYPSI129AhsVo",
+      "status": 500,
+      "seconds": 3.785466
+    },
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/31/",
+      "status": 500,
+      "seconds": 4.361498
+    },
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/26/index.html",
+      "status": 500,
+      "seconds": 3.741209
+    },
+    {
+      "url": "https://dishacomputerclasses.com/wp-content/plugins/popup-maker/",
+      "status": 404,
+      "seconds": 3.554589
+    },
+    {
+      "url": "https://dishacomputerclasses.com/blog/page/14/",
+      "status": 500,
+      "seconds": 3.576219
+    },
+    {
+      "url": "https://dishacomputerclasses.com/courses/c-programming-course-in-jaipur-disha-computer-classes/lessons/unions-in-c-programming/",
+      "status": 404,
+      "seconds": 5.923309
+    }
+  ],
+  "controls": [
+    {
+      "url": "https://dishacomputerclasses.com/machine-learning-course-jaipur",
+      "status": 200
+    },
+    {
+      "url": "https://dishacomputerclasses.com/gsc-diagnostic-not-a-real-page-20261020/",
+      "status": 404
+    }
+  ],
+  "limitations": "One observation per URL except /blog/page/18/ repeated HEAD/GET. No server logs or hosting config; status alone does not establish root cause or durable resolution."
+}

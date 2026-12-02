@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">How responsive image selection works</title>
+<desc id="desc">Diagram showing a browser matching a layout slot described by sizes to image candidates listed in srcset, while picture can provide a separate mobile crop or preferred format and img remains the fallback.</desc>
+<rect width="1200" height="675" rx="26" fill="#f4f7fb"/>
+<text x="58" y="70" fill="#17324d" font-family="Arial,sans-serif" font-size="34" font-weight="700">Responsive images: give the browser good choices</text>
+<text x="58" y="108" fill="#52677a" font-family="Arial,sans-serif" font-size="19">srcset + sizes help with resolution; picture helps with crop or format changes</text>
+<rect x="64" y="156" width="295" height="350" rx="20" fill="#fff" stroke="#cbd7e3" stroke-width="3"/>
+<text x="96" y="202" fill="#17324d" font-family="Arial,sans-serif" font-size="22" font-weight="700">1. Layout slot</text>
+<rect x="105" y="236" width="213" height="95" rx="12" fill="#e8f0fb"/>
+<text x="135" y="276" fill="#35536f" font-family="Arial,sans-serif" font-size="19">Mobile: 100vw</text>
+<text x="135" y="307" fill="#35536f" font-family="Arial,sans-serif" font-size="17">sizes describes width</text>
+<rect x="105" y="356" width="148" height="95" rx="12" fill="#e4f3ef"/>
+<text x="120" y="396" fill="#14594a" font-family="Arial,sans-serif" font-size="17">Desktop: 720px</text>
+<text x="120" y="427" fill="#376d61" font-family="Arial,sans-serif" font-size="16">sizes hint</text>
+<rect x="454" y="156" width="325" height="350" rx="20" fill="#fff" stroke="#cbd7e3" stroke-width="3"/>
+<text x="486" y="202" fill="#17324d" font-family="Arial,sans-serif" font-size="22" font-weight="700">2. Candidate files</text>
+<rect x="497" y="236" width="238" height="58" rx="11" fill="#edf4fb"/>
+<text x="521" y="273" fill="#35536f" font-family="Arial,sans-serif" font-size="18">480w • small</text>
+<rect x="497" y="313" width="238" height="58" rx="11" fill="#e4f3ef"/>
+<text x="521" y="350" fill="#14594a" font-family="Arial,sans-serif" font-size="18">800w • medium</text>
+<rect x="497" y="390" width="238" height="58" rx="11" fill="#fff2dd"/>
+<text x="521" y="427" fill="#7b4d06" font-family="Arial,sans-serif" font-size="18">1280w • large</text>
+<text x="497" y="477" fill="#52677a" font-family="Arial,sans-serif" font-size="15">width descriptors match real file widths</text>
+<rect x="870" y="156" width="265" height="350" rx="20" fill="#fff" stroke="#cbd7e3" stroke-width="3"/>
+<text x="900" y="202" fill="#17324d" font-family="Arial,sans-serif" font-size="22" font-weight="700">3. Browser choice</text>
+<rect x="915" y="240" width="175" height="112" rx="12" fill="#e5f3ec"/>
+<text x="941" y="280" fill="#176344" font-family="Arial,sans-serif" font-size="18" font-weight="700">Match slot</text>
+<text x="933" y="311" fill="#376d61" font-family="Arial,sans-serif" font-size="15">with screen density</text>
+<text x="933" y="337" fill="#376d61" font-family="Arial,sans-serif" font-size="15">and candidates</text>
+<text x="915" y="401" fill="#17324d" font-family="Arial,sans-serif" font-size="17">picture: alternate crop</text>
+<text x="915" y="432" fill="#17324d" font-family="Arial,sans-serif" font-size="17">or format + img fallback</text>
+<path d="M359 331 H442" stroke="#476176" stroke-width="5"/>
+<path d="M442 331 l-14 -10 v20 z" fill="#476176"/>
+<path d="M779 331 H858" stroke="#16856e" stroke-width="5"/>
+<path d="M858 331 l-14 -10 v20 z" fill="#16856e"/>
+<rect x="64" y="546" width="1071" height="70" rx="15" fill="#e8f0fb"/>
+<text x="96" y="590" fill="#17324d" font-family="Arial,sans-serif" font-size="19" font-weight="700">Add real width/height and descriptive alt; lazy-load below-the-fold images only.</text>
+</svg>

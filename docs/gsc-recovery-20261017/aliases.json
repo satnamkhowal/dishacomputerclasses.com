@@ -1,0 +1,360 @@
+[
+  {
+    "from": "/courses/mastering-chatgpt-course-in-jaipur-ai-training-at-groot-academy",
+    "to": "/ai-tools-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/dbms-course-in-jaipur",
+    "to": "/dbms-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/artificial-intelligence-course-ai-ml-deep-learning",
+    "to": "/artificial-intelligence-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/data-analyst-course",
+    "to": "/data-analytics-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/deep-learning-course-jaipur",
+    "to": "/deep-learning-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/backend-development-course-in-jaipur",
+    "to": "/backend-development-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/core-java-training-jaipur",
+    "to": "/core-java-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/dot-net-course-for-beginners-jaipur",
+    "to": "/dotnet-full-stack-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/computer-vision-course-in-jaipur",
+    "to": "/computer-vision-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/java-programming-tutorial",
+    "to": "/java-programming-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/computer-networks-course-jaipur",
+    "to": "/networking-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/digital-marketing-course-in-jaipur-disha-computer-classes",
+    "to": "/digital-marketing-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/spring-boot-training-jaipur",
+    "to": "/spring-boot-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/machine-learning-course-in-jaipur",
+    "to": "/machine-learning-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/net-development-course-in-jaipur-disha-computer-classes",
+    "to": "/dotnet-full-stack-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/python-programming-course-jaipur",
+    "to": "/python-programming-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/system-design-course-in-jaipur",
+    "to": "/system-design-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/power-bi-course-in-jaipur",
+    "to": "/power-bi-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/c-programming-course-in-jaipur-disha-computer-classes",
+    "to": "/c-programming-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/c-programming-course-in-jaipur",
+    "to": "/c-programming-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/next-js-course-complete-guide",
+    "to": "/next-js-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/data-science-course",
+    "to": "/data-science-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/web-designing-course-in-jaipur",
+    "to": "/web-designing-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/operating-system-course",
+    "to": "/operating-system-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/data-science-course-in-jaipur-disha-computer-classes",
+    "to": "/data-science-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/ui-ux-design-course-in-jaipur",
+    "to": "/ui-ux-design-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/mern-stack-development-course-in-jaipur-disha-computer-classes",
+    "to": "/mern-stack-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/data-analytics-course-in-jaipur-disha-computer-classes",
+    "to": "/data-analytics-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/python-course-for-beginners",
+    "to": "/python-programming-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/php-mysql-development-course",
+    "to": "/php-web-development-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/react-js-course-complete-beginner-to-advanced-guide-2026",
+    "to": "/react-js-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/java-tutorial-for-beginners-in-jaipur-2026-guide-learn-core-advanced-java",
+    "to": "/java-courses-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/dsa-course-in-jaipur",
+    "to": "/dsa-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/best-python-course-for-beginners-learn-python-step-by-step",
+    "to": "/python-programming-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/best-natural-language-processing-course-in-jaipur",
+    "to": "/natural-language-processing-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/javascript-course-in-jaipur",
+    "to": "/javascript-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/sql-for-data-analysis-course",
+    "to": "/sql-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/machine-learning-course-jaipur",
+    "to": "/machine-learning-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/javascript-course-for-beginners",
+    "to": "/javascript-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/courses/python-for-data-analysis-course",
+    "to": "/python-data-analysis-course-jaipur",
+    "reason": "Legacy course URL; preserve subject intent"
+  },
+  {
+    "from": "/data-science-and-machine-learning-course-in-jaipur",
+    "to": "/data-science-course-jaipur",
+    "reason": "Legacy equivalent page"
+  },
+  {
+    "from": "/full-stack-web-development-course-in-jaipur",
+    "to": "/full-stack-development-course-jaipur",
+    "reason": "Legacy equivalent page"
+  },
+  {
+    "from": "/full-stack-web-development-course-in-jaipur-2",
+    "to": "/full-stack-development-course-jaipur",
+    "reason": "Legacy equivalent page"
+  },
+  {
+    "from": "/core-java-and-advanced-java-course-in-jaipur",
+    "to": "/java-courses-jaipur",
+    "reason": "Legacy equivalent page"
+  },
+  {
+    "from": "/about-disha-computer-classes-academy",
+    "to": "/about-institute",
+    "reason": "Legacy equivalent page"
+  },
+  {
+    "from": "/lp-courses",
+    "to": "/courses",
+    "reason": "Legacy equivalent page"
+  },
+  {
+    "from": "/courses-grid",
+    "to": "/courses",
+    "reason": "Legacy equivalent page"
+  },
+  {
+    "from": "/our-team",
+    "to": "/our-trainers",
+    "reason": "Legacy equivalent page"
+  },
+  {
+    "from": "/reviews",
+    "to": "/testimonials",
+    "reason": "Legacy equivalent page"
+  },
+  {
+    "from": "/contact",
+    "to": "/contact-us",
+    "reason": "Legacy equivalent page"
+  },
+  {
+    "from": "/contact-us/index.html",
+    "to": "/contact-us",
+    "reason": "Legacy index alias"
+  },
+  {
+    "from": "/blog/index.html",
+    "to": "/blog",
+    "reason": "Legacy index alias"
+  },
+  {
+    "from": "/social-media-marketing-course-jaipur/branches",
+    "to": "/branches",
+    "reason": "Malformed relative navigation URL; exact reported path only"
+  },
+  {
+    "from": "/social-media-marketing-course-jaipur/internship-programs-jaipur",
+    "to": "/internship-programs-jaipur",
+    "reason": "Malformed relative navigation URL; exact reported path only"
+  },
+  {
+    "from": "/react-js-course-jaipur/college-admission-guidance-jaipur",
+    "to": "/college-admission-guidance-jaipur",
+    "reason": "Malformed relative navigation URL; exact reported path only"
+  },
+  {
+    "from": "/social-media-marketing-course-jaipur/gallery",
+    "to": "/gallery",
+    "reason": "Malformed relative navigation URL; exact reported path only"
+  },
+  {
+    "from": "/social-media-marketing-course-jaipur/mission-vision",
+    "to": "/mission-vision",
+    "reason": "Malformed relative navigation URL; exact reported path only"
+  },
+  {
+    "from": "/react-js-course-jaipur/diploma-digital-marketing-jaipur",
+    "to": "/diploma-digital-marketing-jaipur",
+    "reason": "Malformed relative navigation URL; exact reported path only"
+  },
+  {
+    "from": "/social-media-marketing-course-jaipur/contact-us",
+    "to": "/contact-us",
+    "reason": "Malformed relative navigation URL; exact reported path only"
+  },
+  {
+    "from": "/courses/c-programming-course-in-jaipur-disha-computer-classes/lessons/function-parameters-and-arguments-in-c-programming",
+    "to": "/c-function-parameters-and-arguments",
+    "reason": "Restore exact C parameter/argument lesson with compiled example"
+  },
+  {
+    "from": "/courses/web-designing-course-in-jaipur/lessons/css-box-model-margin-border-padding",
+    "to": "/css-box-model-margin-border-padding",
+    "reason": "Restore exact CSS box-model lesson with measurable example"
+  },
+  {
+    "from": "/courses/c-programming-course-in-jaipur-disha-computer-classes/lessons/reading-and-writing-files-in-c-programming",
+    "to": "/reading-and-writing-files-in-c",
+    "reason": "Restore exact file-I/O lesson with normal/empty executable examples"
+  },
+  {
+    "from": "/courses/data-analyst-course/lessons/github-for-data-analytics-projects",
+    "to": "/github-for-data-analytics-projects",
+    "reason": "Restore exact analytics GitHub lesson with reproducibility exercise and README template"
+  },
+  {
+    "from": "/courses/data-analyst-course/lessons/data-analyst-portfolio-website",
+    "to": "/data-analyst-portfolio-website",
+    "reason": "Restore exact portfolio lesson with a complete synthetic-data HTML case study"
+  },
+  {
+    "from": "/courses/react-js-course-complete-beginner-to-advanced-guide-2026/lessons/handling-api-data-in-react",
+    "to": "/handling-api-data-in-react",
+    "reason": "Restore exact React API-data lesson with state and cleanup tests"
+  },
+  {
+    "from": "/courses/data-analyst-course/lessons/resume-building-for-data-analyst",
+    "to": "/data-analyst-resume-building-guide",
+    "reason": "Restore exact data-analyst resume lesson intent"
+  },
+  {
+    "from": "/which-cloud-service-is-the-best-aws-or-microsoft-azure/index.html",
+    "to": "/aws-vs-azure-cloud-comparison",
+    "reason": "Restore exact AWS versus Azure comparison intent"
+  },
+  {
+    "from": "/index.html",
+    "to": "/",
+    "reason": "Legacy homepage filename; consolidate to canonical root"
+  },
+  {
+    "from": "/data-analytics-course-in-jaipur",
+    "to": "/data-analytics-course-jaipur",
+    "reason": "Legacy Jaipur data analytics course URL; preserve exact course intent"
+  },
+  {
+    "from": "/python-programming-course-in-jaipur",
+    "to": "/python-programming-course-jaipur",
+    "reason": "Legacy Jaipur Python programming course URL; preserve exact course intent"
+  },
+  {
+    "from": "/data-analytics-course-in-jaipur/index.html",
+    "to": "/data-analytics-course-jaipur"
+  },
+  {
+    "from": "/java-programming-course-in-jaipur",
+    "to": "/java-programming-course-jaipur"
+  }
+]

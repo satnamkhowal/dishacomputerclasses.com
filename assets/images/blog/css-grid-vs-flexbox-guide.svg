@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">CSS Grid and Flexbox layout comparison</title>
+<desc id="desc">A two-column technical diagram. Grid shows cards aligned in rows and columns; Flexbox shows items arranged along a primary row axis with wrapping. A bottom decision bar says use Grid for two-dimensional placement and Flexbox for one-dimensional flow.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101d36"/><stop offset="1" stop-color="#182b49"/></linearGradient>
+  <linearGradient id="grid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#54d6c8"/><stop offset="1" stop-color="#40a7e8"/></linearGradient>
+  <linearGradient id="flex" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffbd63"/><stop offset="1" stop-color="#ff7f73"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#07101e" flood-opacity=".28"/></filter>
+  <style>
+    .font{font-family:Inter,Arial,sans-serif}
+    .muted{fill:#a9bbd2}
+    .white{fill:#f5f8ff}
+    .label{font-size:15px;font-weight:700;letter-spacing:2px}
+    .body{font-size:17px}
+  </style>
+</defs>
+<rect width="1200" height="630" rx="0" fill="url(#bg)"/>
+<circle cx="1080" cy="82" r="145" fill="#2f587a" opacity=".12"/>
+<circle cx="90" cy="590" r="170" fill="#29b8ad" opacity=".08"/>
+<text class="font label" x="68" y="62" fill="#79ddd2">FRONTEND LAYOUT GUIDE</text>
+<text class="font white" x="68" y="116" font-size="38" font-weight="750">CSS Grid vs Flexbox</text>
+<text class="font muted" x="68" y="148" font-size="19">Choose the layout model by the relationships you need to control.</text>
+
+<g filter="url(#shadow)">
+  <rect x="64" y="184" width="520" height="330" rx="20" fill="#1d3150" stroke="#31516f"/>
+  <rect x="616" y="184" width="520" height="330" rx="20" fill="#1d3150" stroke="#31516f"/>
+</g>
+<rect x="90" y="207" width="112" height="28" rx="14" fill="#28566a"/>
+<text class="font label" x="146" y="226" text-anchor="middle" fill="#7ee5d9">GRID · 2D</text>
+<text class="font white" x="90" y="267" font-size="23" font-weight="700">Rows + columns together</text>
+<text class="font muted body" x="90" y="294">Place related regions on both axes.</text>
+<g transform="translate(100 318)">
+  <rect x="0" y="0" width="208" height="68" rx="10" fill="url(#grid)"/>
+  <rect x="222" y="0" width="208" height="68" rx="10" fill="#2c6580"/>
+  <rect x="0" y="82" width="208" height="68" rx="10" fill="#2c6580"/>
+  <rect x="222" y="82" width="208" height="68" rx="10" fill="url(#grid)"/>
+  <text class="font" x="104" y="40" text-anchor="middle" fill="#082438" font-size="17" font-weight="700">Header</text>
+  <text class="font" x="326" y="40" text-anchor="middle" fill="#e9f6ff" font-size="17" font-weight="700">Sidebar</text>
+  <text class="font" x="104" y="122" text-anchor="middle" fill="#e9f6ff" font-size="17" font-weight="700">Content</text>
+  <text class="font" x="326" y="122" text-anchor="middle" fill="#082438" font-size="17" font-weight="700">Cards</text>
+</g>
+
+<rect x="642" y="207" width="132" height="28" rx="14" fill="#69413e"/>
+<text class="font label" x="708" y="226" text-anchor="middle" fill="#ffd191">FLEX · 1D</text>
+<text class="font white" x="642" y="267" font-size="23" font-weight="700">One axis at a time</text>
+<text class="font muted body" x="642" y="294">Arrange items in a row or a column.</text>
+<g transform="translate(650 331)">
+  <path d="M0 38 H420" stroke="#ffab68" stroke-width="3" stroke-dasharray="8 8" opacity=".7"/>
+  <rect x="0" y="0" width="126" height="76" rx="12" fill="url(#flex)"/>
+  <rect x="144" y="0" width="126" height="76" rx="12" fill="#8a5349"/>
+  <rect x="288" y="0" width="126" height="76" rx="12" fill="url(#flex)"/>
+  <text class="font" x="63" y="44" text-anchor="middle" fill="#35201c" font-size="16" font-weight="700">Item A</text>
+  <text class="font" x="207" y="44" text-anchor="middle" fill="#fff1e8" font-size="16" font-weight="700">Item B</text>
+  <text class="font" x="351" y="44" text-anchor="middle" fill="#35201c" font-size="16" font-weight="700">Item C</text>
+  <text class="font" x="207" y="112" text-anchor="middle" fill="#ffca90" font-size="14" font-weight="700">MAIN AXIS →</text>
+</g>
+<text class="font muted" x="650" y="478" font-size="15">Items may wrap onto additional lines when space runs out.</text>
+
+<rect x="64" y="540" width="1072" height="58" rx="16" fill="#eef5fb"/>
+<circle cx="96" cy="569" r="8" fill="#32baa8"/>
+<text class="font" x="118" y="575" fill="#152b46" font-size="18" font-weight="700">Use Grid for a two-dimensional page or card layout.</text>
+<circle cx="650" cy="569" r="8" fill="#f39468"/>
+<text class="font" x="672" y="575" fill="#152b46" font-size="18" font-weight="700">Use Flexbox for a one-dimensional component.</text>
+</svg>

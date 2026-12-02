@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+<title id="title">CSS cascade conflict resolution order</title>
+<desc id="desc">A ranked flow shows CSS declarations filtered for relevance, then compared by origin and importance, cascade layer, specificity, scope proximity, and source order.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#315b86"/></marker></defs>
+<rect width="1200" height="660" rx="26" fill="#f3f7fb"/>
+<text x="600" y="55" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#142d4e">Debug CSS conflicts in cascade order</text>
+<g font-family="Arial,sans-serif">
+<rect x="150" y="100" width="900" height="70" rx="15" fill="#e6f1fb" stroke="#abc5df" stroke-width="2"/>
+<text x="600" y="130" text-anchor="middle" font-size="20" font-weight="700" fill="#214d77">1 · Relevance</text><text x="600" y="153" text-anchor="middle" font-size="15" fill="#41566d">Does the selector match? Are media/support conditions active?</text>
+<path d="M600 171 L600 194" stroke="#315b86" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="150" y="202" width="900" height="70" rx="15" fill="#e8f5ec" stroke="#acd5b8" stroke-width="2"/>
+<text x="600" y="232" text-anchor="middle" font-size="20" font-weight="700" fill="#236640">2 · Origin and importance</text><text x="600" y="255" text-anchor="middle" font-size="15" fill="#41566d">Browser · user · author · animation · !important · transition</text>
+<path d="M600 273 L600 296" stroke="#315b86" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="150" y="304" width="900" height="70" rx="15" fill="#fff0e7" stroke="#e6c4b1" stroke-width="2"/>
+<text x="600" y="334" text-anchor="middle" font-size="20" font-weight="700" fill="#8f4a2b">3 · Cascade layer</text><text x="600" y="357" text-anchor="middle" font-size="15" fill="#41566d">Normal layer order; important declarations reverse layer order</text>
+<path d="M600 375 L600 398" stroke="#315b86" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="150" y="406" width="900" height="70" rx="15" fill="#eee9fa" stroke="#c9b9e8" stroke-width="2"/>
+<text x="600" y="436" text-anchor="middle" font-size="20" font-weight="700" fill="#563c91">4 · Specificity</text><text x="600" y="459" text-anchor="middle" font-size="15" fill="#41566d">Compare selector weights only after the earlier cascade stages</text>
+<path d="M600 477 L600 500" stroke="#315b86" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="150" y="508" width="900" height="70" rx="15" fill="#fff" stroke="#c7d4e2" stroke-width="2"/>
+<text x="600" y="538" text-anchor="middle" font-size="20" font-weight="700" fill="#214d77">5 · Scope proximity, then source order</text><text x="600" y="561" text-anchor="middle" font-size="15" fill="#41566d">Ties are resolved by closer scope, then later declaration</text>
+<text x="600" y="625" text-anchor="middle" font-size="15" fill="#64758a">Inspect the winning property in devtools before increasing selector weight.</text>
+</g></svg>

@@ -1,0 +1,37 @@
+name: Java interview Spoken English QA
+
+on:
+  pull_request:
+    paths:
+      - "java-interview-preparation-jaipur.php"
+      - "course-page-quick.php"
+      - "course-page-extra-template.php"
+      - "head.php"
+      - "header.php"
+      - "sitemap.xml"
+      - "tests/java-interview-spoken-english-contract.php"
+      - ".github/workflows/java-interview-spoken-english-qa.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact pull-request head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up PHP 8.0
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.0"
+          coverage: none
+      - name: Lint course page and contract
+        run: |
+          php -l java-interview-preparation-jaipur.php
+          php -l tests/java-interview-spoken-english-contract.php
+      - name: Render and validate Java interview communication contract
+        run: php tests/java-interview-spoken-english-contract.php

@@ -1,0 +1,8 @@
+Options -Indexes
+DirectoryIndex index.html
+
+# Keep the imported archive isolated from the live Disha Computer Classes route map.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]

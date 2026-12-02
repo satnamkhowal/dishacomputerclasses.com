@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+<title id="title">Git reset and revert history comparison</title>
+<desc id="desc">Two commit-history lanes show reset moving a private branch pointer backward while revert adds a new inverse commit after shared history, preserving existing commits.</desc>
+<rect width="1200" height="660" rx="26" fill="#f3f7fb"/>
+<text x="600" y="55" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#142d4e">Two ways to undo a commit</text>
+<rect x="55" y="100" width="1090" height="220" rx="22" fill="#fff" stroke="#bfd1e4" stroke-width="2"/>
+<text x="95" y="145" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#8f4a2b">RESET · move this branch pointer</text>
+<line x1="180" y1="240" x2="960" y2="240" stroke="#9aafc3" stroke-width="4"/>
+<g fill="#4d82b5"><circle cx="250" cy="240" r="22"/><circle cx="470" cy="240" r="22"/><circle cx="690" cy="240" r="22"/><circle cx="910" cy="240" r="22"/></g>
+<g font-family="Arial,sans-serif" font-size="16" text-anchor="middle" fill="#41566d"><text x="250" y="285">A</text><text x="470" y="285">B</text><text x="690" y="285">C</text><text x="910" y="285">D</text></g>
+<path d="M910 185 L700 185" stroke="#8f4a2b" stroke-width="3" marker-end="url(#arr1)"/>
+<defs><marker id="arr1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#8f4a2b"/></marker><marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#236640"/></marker></defs>
+<text x="800" y="175" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#8f4a2b">tip moves back; may rewrite shared history</text>
+<rect x="55" y="350" width="1090" height="220" rx="22" fill="#fff" stroke="#bfd1e4" stroke-width="2"/>
+<text x="95" y="395" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#236640">REVERT · add a new inverse commit</text>
+<line x1="180" y1="490" x2="1035" y2="490" stroke="#9aafc3" stroke-width="4"/>
+<g fill="#4d82b5"><circle cx="250" cy="490" r="22"/><circle cx="470" cy="490" r="22"/><circle cx="690" cy="490" r="22"/><circle cx="910" cy="490" r="22"/></g>
+<circle cx="1035" cy="490" r="22" fill="#56a57d"/>
+<g font-family="Arial,sans-serif" font-size="16" text-anchor="middle" fill="#41566d"><text x="250" y="535">A</text><text x="470" y="535">B</text><text x="690" y="535">C</text><text x="910" y="535">D</text><text x="1035" y="535">R</text></g>
+<path d="M1035 435 C1035 410 910 410 910 435" fill="none" stroke="#236640" stroke-width="3" marker-end="url(#arr2)"/>
+<text x="980" y="425" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#236640">inverse patch</text>
+<text x="600" y="620" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64758a">Reset is for a branch-pointer move you control; revert records an undo in shared history.</text>
+</svg>

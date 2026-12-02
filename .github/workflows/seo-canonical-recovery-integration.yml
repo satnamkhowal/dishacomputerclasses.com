@@ -1,0 +1,162 @@
+name: Canonical and recovery merge integration
+
+on:
+  pull_request:
+    paths:
+      - '.htaccess'
+      - 'tests/seo-canonical-local.sh'
+      - '.github/workflows/seo-canonical-recovery-integration.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  merged-apache-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MAIN_SHA: ${{ github.event.pull_request.base.sha }}
+      CANONICAL_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check out pinned main with complete history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: combined
+
+      - name: Build reviewed full-tree merge result
+        working-directory: combined
+        run: |
+          set -euo pipefail
+          git cat-file -e "${MAIN_SHA}^{commit}"
+          git cat-file -e "${CANONICAL_SHA}^{commit}"
+          test "$(git rev-parse HEAD)" = "$MAIN_SHA"
+
+          git config user.name "Disha Computer Classes CI"
+          git config user.email "ci@invalid.example"
+          git switch -c routing-integration
+
+          # Current base main already contains the reviewed GSC recovery rules.
+          # Merge only this PR head so the integration test follows the live base SHA.
+          git merge --no-ff --no-edit "$CANONICAL_SHA"
+
+          test -z "$(git diff --name-only --diff-filter=U)"
+          grep -c '^# Canonical hostname:' .htaccess | grep -qx '1'
+          grep -c '^# GSC recovery:' .htaccess | grep -qx '1'
+          git diff --check "$MAIN_SHA"..HEAD
+          git log -3 --oneline
+
+      - name: Start isolated Apache and PHP
+        working-directory: combined
+        run: |
+          docker run -d --name je-routing-integration -p 127.0.0.1:8080:80 -v "$PWD:/var/www/html:ro" php:8.3-apache
+          docker exec je-routing-integration a2enmod rewrite
+          docker exec je-routing-integration sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
+          docker exec je-routing-integration apache2ctl -t
+          docker exec je-routing-integration apache2ctl graceful
+          for attempt in $(seq 1 20); do
+            if curl --silent --fail --header 'Host: dishacomputerclasses.com' http://127.0.0.1:8080/ >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+
+      - name: Validate canonical and recovery contracts together
+        working-directory: combined
+        run: |
+          bash tests/seo-canonical-local.sh http://127.0.0.1:8080
+          python3 tests/gsc-recovery-http.py http://127.0.0.1:8080
+
+      - name: Verify representative cross-branch routes
+        working-directory: combined
+        run: |
+          python3 - <<'PY'
+          import urllib.error
+          import urllib.request
+          from urllib.parse import urlsplit
+
+          base = "http://127.0.0.1:8080"
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect)
+
+          def request(path, host, method="GET"):
+              req = urllib.request.Request(base + path, method=method, headers={"Host": host})
+              try:
+                  response = opener.open(req, timeout=20)
+              except urllib.error.HTTPError as error:
+                  response = error
+              return response.status, response.headers.get("Location")
+
+          legacy = "/which-cloud-service-is-the-best-aws-or-microsoft-azure/index.html?src=integration"
+          status, first = request(legacy, "www.dishacomputerclasses.com")
+          assert status == 301, (status, first)
+          parsed = urlsplit(first)
+
+          if parsed.path == "/aws-vs-azure-cloud-comparison":
+              # Recovery alias ran first; hostname consolidation must run second.
+              assert parsed.netloc in ("", "www.dishacomputerclasses.com"), first
+              assert parsed.query == "src=integration", first
+              status, second = request(parsed.path + "?" + parsed.query, "www.dishacomputerclasses.com")
+          else:
+              # Hostname consolidation ran first; recovery alias must run second.
+              assert parsed.netloc == "dishacomputerclasses.com", first
+              assert parsed.path == "/which-cloud-service-is-the-best-aws-or-microsoft-azure/index.html", first
+              assert parsed.query == "src=integration", first
+              status, second = request(parsed.path + "?" + parsed.query, "dishacomputerclasses.com")
+
+          assert status == 301, (status, second)
+          parsed = urlsplit(second)
+          assert parsed.path == "/aws-vs-azure-cloud-comparison", second
+          assert parsed.query == "src=integration", second
+          assert not parsed.netloc or parsed.netloc == "dishacomputerclasses.com", second
+          assert request(parsed.path + "?" + parsed.query, "dishacomputerclasses.com") == (200, None)
+
+          # New exact homepage legacy alias must retain its query and stop at root.
+          status, location = request("/index.html?src=integration", "dishacomputerclasses.com")
+          assert status == 301, (status, location)
+          parsed = urlsplit(location)
+          assert parsed.path == "/" and parsed.query == "src=integration", location
+          assert request("/?src=integration", "dishacomputerclasses.com") == (200, None)
+
+          # Exact legacy Jaipur analytics alias must preserve intent and query.
+          status, location = request("/data-analytics-course-in-jaipur/?src=integration", "dishacomputerclasses.com")
+          assert status == 301, (status, location)
+          parsed = urlsplit(location)
+          assert parsed.path == "/data-analytics-course-jaipur", location
+          assert parsed.query == "src=integration", location
+          assert request(parsed.path + "?" + parsed.query, "dishacomputerclasses.com") == (200, None)
+
+          # Exact legacy Jaipur analytics index alias must preserve intent and query.
+          status, location = request("/data-analytics-course-in-jaipur/index.html?src=integration", "dishacomputerclasses.com")
+          assert status == 301, (status, location)
+          parsed = urlsplit(location)
+          assert parsed.path == "/data-analytics-course-jaipur", location
+          assert parsed.query == "src=integration", location
+          assert request(parsed.path + "?" + parsed.query, "dishacomputerclasses.com") == (200, None)
+
+          # Exact legacy Jaipur Python alias must preserve intent and query.
+          status, location = request("/python-programming-course-in-jaipur/?src=integration", "dishacomputerclasses.com")
+          assert status == 301, (status, location)
+          parsed = urlsplit(location)
+          assert parsed.path == "/python-programming-course-jaipur", location
+          assert parsed.query == "src=integration", location
+          assert request(parsed.path + "?" + parsed.query, "dishacomputerclasses.com") == (200, None)
+
+          assert request("/courses", "dishacomputerclasses.com") == (200, None)
+          post_status, post_location = request("/courses", "www.dishacomputerclasses.com", "POST")
+          assert post_status == 200 and post_location is None, (post_status, post_location)
+          print("PASS: merged-tree hostname, AWS/Azure, homepage, analytics, analytics-index and Python aliases, /courses and POST contracts")
+          PY
+
+      - name: Server logs on failure
+        if: failure()
+        run: docker logs je-routing-integration
+
+      - name: Remove isolated container
+        if: always()
+        run: docker rm -f je-routing-integration

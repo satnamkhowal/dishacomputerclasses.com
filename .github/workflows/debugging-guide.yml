@@ -1,0 +1,40 @@
+name: Debugging guide recovery QA
+
+on:
+  pull_request:
+    paths:
+      - 'debugging-techniques-fixing-code-errors.php'
+      - 'includes/recovered-learning-template.php'
+      - 'includes/recovered-learning-pages.json'
+      - 'docs/gsc-recovery-20261017/examples/debugging-boundary.mjs'
+      - 'docs/gsc-recovery-20261017/examples/debugging-boundary.test.mjs'
+      - 'tests/debugging-guide-contract.py'
+      - '.github/workflows/debugging-guide.yml'
+      - 'head.php'
+      - 'header.php'
+      - 'footer.php'
+      - 'batch-calendar/embed.php'
+      - 'includes/business.php'
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact pull request head
+        uses: actions/checkout@v4
+      - name: Lint rendered PHP dependencies
+        run: |
+          php --version
+          node --version
+          php -l debugging-techniques-fixing-code-errors.php
+          php -l includes/recovered-learning-template.php
+          php -l head.php
+          php -l header.php
+          php -l footer.php
+          php -l batch-calendar/embed.php
+      - name: Run rendered and executable contract
+        run: python3 tests/debugging-guide-contract.py

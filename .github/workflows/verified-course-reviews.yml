@@ -1,0 +1,34 @@
+name: Verified course reviews contract
+
+on:
+  pull_request:
+    paths:
+      - 'data/verified-course-reviews.json'
+      - 'includes/verified-course-reviews.php'
+      - 'course-page-template.php'
+      - 'tests/verified-course-reviews-contract.php'
+      - '.github/workflows/verified-course-reviews.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Show PHP version
+        run: php --version
+      - name: Lint review helper
+        run: php -l includes/verified-course-reviews.php
+      - name: Lint course template
+        run: php -l course-page-template.php
+      - name: Lint review contract
+        run: php -l tests/verified-course-reviews-contract.php
+      - name: Validate review registry JSON
+        run: php -r 'json_decode(file_get_contents("data/verified-course-reviews.json"), true, 512, JSON_THROW_ON_ERROR);'
+      - name: Run verified review guardrail contract
+        run: php tests/verified-course-reviews-contract.php

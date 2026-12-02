@@ -1,0 +1,5 @@
+/* Compatibility rules: the homepage theme owns all colours. */
+.je-java-card-desc { color: #505050; font-size: 14px; line-height: 1.8; margin: 10px 0 14px; }
+.je-java-card-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.je-java-card-tags span { background: #f9f7f8; border: 1px solid #e5e5e5; padding: 5px 9px; font-size: 12px; }
+.je-java-card-cta { color: #ff5421; font-size: 14px; font-weight: 500; }

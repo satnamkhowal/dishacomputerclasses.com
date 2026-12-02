@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+<title id="title">CORS browser preflight and response flow</title>
+<desc id="desc">Browser page asks an API with an OPTIONS preflight; the API returns allowed origin, methods, and headers, then the browser sends the actual request and checks its CORS response headers.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#315b86"/></marker></defs>
+<rect width="1200" height="650" rx="28" fill="#f3f7fb"/>
+<text x="600" y="56" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#142d4e">CORS: preflight permission, then actual response check</text>
+<rect x="65" y="180" width="270" height="150" rx="20" fill="#e6f1fb" stroke="#abc5df" stroke-width="2"/>
+<text x="200" y="230" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#214d77">Browser page</text>
+<text x="200" y="266" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#41566d">origin: https://app.example</text>
+<text x="200" y="295" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#41566d">script requests another origin</text>
+<rect x="865" y="180" width="270" height="150" rx="20" fill="#e8f5ec" stroke="#acd5b8" stroke-width="2"/>
+<text x="1000" y="230" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#236640">API server</text>
+<text x="1000" y="266" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#41566d">checks the CORS policy</text>
+<text x="1000" y="295" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#41566d">and user authorization</text>
+<path d="M340 205 L850 205" stroke="#315b86" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="595" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#41566d">OPTIONS preflight (when required)</text>
+<path d="M850 245 L340 245" stroke="#59816b" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="595" y="273" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#41566d">Allow-Origin / Methods / Headers</text>
+<path d="M340 305 L850 305" stroke="#315b86" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="595" y="330" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#41566d">Actual request</text>
+<rect x="355" y="405" width="490" height="125" rx="18" fill="#fff" stroke="#c7d4e2" stroke-width="2"/>
+<text x="600" y="449" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#503795">Browser checks the actual response too</text>
+<text x="600" y="484" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#41566d">Origin must match; credentials cannot use wildcard *</text>
+<text x="600" y="510" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64758a">CORS controls browser response access, not identity or authorization.</text>
+<path d="M985 340 C985 435 875 468 855 468" fill="none" stroke="#315b86" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="600" y="600" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64758a">Use an explicit allowlist for private browser apps; allow * only when public uncredentialed access is intended.</text>
+</svg>

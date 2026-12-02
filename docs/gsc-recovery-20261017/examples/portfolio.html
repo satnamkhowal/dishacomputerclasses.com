@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Analyst Portfolio: Synthetic Orders Study</title>
+<style>
+body { font: 1rem/1.6 system-ui, sans-serif; margin: 0; padding: 1rem; color: #183047; }
+main { max-width: 52rem; margin: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .4rem; border: 1px solid #adc0cf; }
+a { color: #124e94; }
+</style>
+</head>
+<body>
+<main>
+<h1>My Data Analysis Practice</h1>
+<p>Classroom portfolio example using synthetic records. No real client outcome is claimed.</p>
+<nav aria-label="Project navigation"><a href="#orders-study">Orders case study</a></nav>
+<article id="orders-study">
+<h2>Which product generated more revenue?</h2>
+<p>Question: compare revenue for two products in a three-order synthetic sample.</p>
+<table>
+<caption>Complete synthetic input. Prices are arbitrary INR values.</caption>
+<thead><tr><th scope="col">Order</th><th scope="col">Product</th><th scope="col">Quantity</th><th scope="col">Unit price</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Notebook</td><td>2</td><td>50</td></tr>
+<tr><td>2</td><td>Pen</td><td>5</td><td>10</td></tr>
+<tr><td>3</td><td>Notebook</td><td>1</td><td>50</td></tr>
+</tbody>
+</table>
+<h3>Method</h3>
+<p>Check distinct order IDs and positive quantities. Calculate quantity times unit price for each order, then sum by product. Row values are 100, 50 and 50 INR.</p>
+<table>
+<caption>Revenue by product in this sample only</caption>
+<thead><tr><th scope="col">Product</th><th scope="col">Revenue (INR)</th></tr></thead>
+<tbody><tr><th scope="row">Notebook</th><td>150</td></tr><tr><th scope="row">Pen</th><td>50</td></tr></tbody>
+</table>
+<p>Total sample revenue: <strong id="sample-revenue">200 INR</strong>.</p>
+<h3>Interpretation and limitations</h3>
+<p>Notebooks contribute more revenue in this sample. Three invented records cannot establish real customer demand, profit or a market trend. Tax, returns and costs are not modelled.</p>
+<h3>Next check</h3>
+<p>Insert a duplicate order ID and decide how the analysis should report it before recalculating totals.</p>
+</article>
+</main>
+</body>
+</html>

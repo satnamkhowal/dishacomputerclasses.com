@@ -1,0 +1,1 @@
+<?php $page=['slug'=>'gallery.php','title'=>'Disha Computer Classes Gallery','kicker'=>'Campus and Learning Moments','lead'=>'Explore learning, project, workshop and student activity highlights from Disha Computer Classes in Jaipur.','items'=>['Classroom Learning','Workshops','Projects','Student Activities']]; include __DIR__.'/general-page-quick.php'; ?>

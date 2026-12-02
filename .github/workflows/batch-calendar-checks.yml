@@ -1,0 +1,28 @@
+name: Batch calendar checks
+on:
+  pull_request:
+    paths:
+      - 'batch-calendar/**'
+      - 'footer.php'
+      - 'includes/footer.php'
+      - '.github/workflows/batch-calendar-checks.yml'
+  push:
+    branches: ['feature/daily-batches-six-months-20261019']
+    paths: ['batch-calendar/**', '.github/workflows/batch-calendar-checks.yml']
+jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JavaScript and calendar boundaries
+        run: |
+          node --check batch-calendar/calendar.js
+          node --test batch-calendar/tests/schedule.test.cjs
+      - name: Validate PHP and live catalogue adapters
+        run: |
+          find batch-calendar -name '*.php' -print0 | xargs -0 -n1 php -l
+          php batch-calendar/tests/runtime.php home
+          php batch-calendar/tests/runtime.php course
+          php batch-calendar/tests/runtime.php standalone
