@@ -1,8 +1,8 @@
 <?php
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 
-$_SERVER['HTTP_HOST'] = 'jaipurengineers.com';
-$_SERVER['SERVER_NAME'] = 'jaipurengineers.com';
+$_SERVER['HTTP_HOST'] = 'dishacomputerclasses.com';
+$_SERVER['SERVER_NAME'] = 'dishacomputerclasses.com';
 $_SERVER['HTTPS'] = 'on';
 $_SERVER['SERVER_PORT'] = '443';
 $_SERVER['REQUEST_URI'] = '/java-interview-preparation-jaipur';
@@ -23,13 +23,13 @@ je_spoken_check($h1 === 'Java Interview Preparation in Jaipur', 'Existing H1/URL
 
 preg_match('~<title>(.*?)</title>~is', $html, $titleMatch);
 $title = isset($titleMatch[1]) ? trim(html_entity_decode(strip_tags($titleMatch[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8')) : '';
-je_spoken_check($title === 'Java Interview Preparation & Spoken English | Jaipur Engineers', 'Spoken English SEO title missing or changed');
+je_spoken_check($title === 'Java Interview Preparation & Spoken English | Disha Computer Classes', 'Spoken English SEO title missing or changed');
 
 preg_match('~<meta\s+name=["\']description["\']\s+content=["\']([^"\']+)["\']~i', $html, $descriptionMatch);
 $description = isset($descriptionMatch[1]) ? html_entity_decode($descriptionMatch[1], ENT_QUOTES | ENT_HTML5, 'UTF-8') : '';
 je_spoken_check(stripos($description, 'Spoken English') !== false, 'Meta description must describe the Spoken English practice');
 
-$canonical = 'https://jaipurengineers.com/java-interview-preparation-jaipur';
+$canonical = 'https://dishacomputerclasses.com/java-interview-preparation-jaipur';
 je_spoken_check(
     preg_match('~<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']+)["\']~i', $html, $canonicalMatch) === 1
     && $canonicalMatch[1] === $canonical,
@@ -49,7 +49,7 @@ foreach (['core-java-course-jaipur', 'spring-boot-course-jaipur', 'java-rest-api
     je_spoken_check(strpos($html, 'href="' . $path . '"') !== false, 'Missing related course link: ' . $path);
 }
 je_spoken_check(strpos($html, 'href="java-interview-preparation-jaipur"') !== false, 'Existing Java Interview navigation link missing');
-je_spoken_check(strpos($html, 'action="lead-submit"') !== false, 'Existing enquiry form action missing');
+je_spoken_check(strpos($html, 'action="/lead-submit"') !== false, 'Existing enquiry form action missing');
 je_spoken_check(strpos($html, 'Request Course Details') !== false, 'Existing enquiry CTA missing');
 
 preg_match_all('~<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>~is', $html, $schemaMatches);
@@ -69,12 +69,12 @@ foreach ($schemaMatches[1] as $raw) {
         je_spoken_check(($schema['url'] ?? null) === $canonical, 'Course schema URL must match canonical');
     }
     if (in_array('EducationalOrganization', $types, true)) {
-        $organizationFound = ($schema['name'] ?? null) === 'Jaipur Engineers'
-            && rtrim((string)($schema['url'] ?? ''), '/') === 'https://jaipurengineers.com';
+        $organizationFound = ($schema['name'] ?? null) === 'Disha Computer Classes'
+            && rtrim((string)($schema['url'] ?? ''), '/') === 'https://dishacomputerclasses.com';
     }
     if (in_array('WebSite', $types, true)) {
-        $websiteFound = ($schema['name'] ?? null) === 'Jaipur Engineers'
-            && rtrim((string)($schema['url'] ?? ''), '/') === 'https://jaipurengineers.com';
+        $websiteFound = ($schema['name'] ?? null) === 'Disha Computer Classes'
+            && rtrim((string)($schema['url'] ?? ''), '/') === 'https://dishacomputerclasses.com';
     }
     if (in_array('BreadcrumbList', $types, true)) {
         $items = $schema['itemListElement'] ?? [];
@@ -83,8 +83,8 @@ foreach ($schemaMatches[1] as $raw) {
     }
 }
 je_spoken_check($courseSchemaCount === 1, 'Expected exactly one Course JSON-LD block');
-je_spoken_check($organizationFound, 'Organization schema must identify Jaipur Engineers and its canonical domain');
-je_spoken_check($websiteFound, 'WebSite schema must identify Jaipur Engineers and its canonical domain');
+je_spoken_check($organizationFound, 'Organization schema must identify Disha Computer Classes and its canonical domain');
+je_spoken_check($websiteFound, 'WebSite schema must identify Disha Computer Classes and its canonical domain');
 
 $sitemap = file_get_contents(dirname(__DIR__) . '/sitemap.xml');
 je_spoken_check(is_string($sitemap), 'Could not read sitemap.xml');
@@ -94,4 +94,4 @@ je_spoken_check(count($entries[1]) === 1, 'Canonical sitemap URL must occur exac
 je_spoken_check(strpos($entries[1][0], '<lastmod>2026-11-26</lastmod>') !== false, 'Sitemap lastmod must match the content update date');
 je_spoken_check(strpos($sitemap, 'java-interview-preparation-jaipur.php') === false, 'Legacy PHP alias must not appear in sitemap');
 
-echo "PASS Jaipur Engineers Java interview Spoken English contract: content, metadata, indexability, navigation, enquiry, JSON-LD and sitemap" . PHP_EOL;
+echo "PASS Disha Computer Classes Java interview Spoken English contract: content, metadata, indexability, navigation, enquiry, JSON-LD and sitemap" . PHP_EOL;
