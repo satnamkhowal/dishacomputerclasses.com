@@ -127,7 +127,7 @@ if (isset($course) && is_array($course) && !empty($course['h1']) && !empty($cano
         <![endif]-->
 
 <!-- Shared page components inherit the homepage theme in one ordered stack. -->
-<link rel="stylesheet" href="assets/css/jaipur-engineers-course-landing.css">
+<link rel="stylesheet" href="assets/css/disha-computer-classes-course-landing.css">
 <link rel="stylesheet" href="assets/css/je-growth-system.css">
 <link rel="stylesheet" href="assets/css/site-footer.css">
 <link rel="stylesheet" href="assets/css/java-full-stack-course-card.css">
