@@ -116,14 +116,7 @@ if (!$course || empty($course['slug']) || empty($course['name'])) {
 <div class="col-lg-4">
 <?php je_render_design_card(); ?><div class="je-sidebar"><div class="je-sidebar-card" id="enquiry">
 <h3>Get Course Details</h3>
-<form action="lead-submit" method="post">
-<input type="hidden" name="source" value="<?php echo htmlspecialchars($course['name']); ?>">
-<input aria-label="Your name" class="je-form-control" type="text" name="name" placeholder="Your Name" autocomplete="name" required>
-<input aria-label="Mobile number" class="je-form-control" type="tel" name="phone" placeholder="Mobile Number" autocomplete="tel" required>
-<input aria-label="Email address (optional)" class="je-form-control" type="email" name="email" placeholder="Email Address" autocomplete="email">
-<input aria-label="Course" class="je-form-control" type="text" name="course" value="<?php echo htmlspecialchars($course['name']); ?>" readonly>
-<button class="je-submit-btn" type="submit">Request Callback</button>
-</form></div></div></div>
+<?php $dishaEnquiryContext = $course['name']; $dishaEnquiryCourse = $course['name']; require __DIR__ . '/includes/student-enquiry.php'; ?></div></div></div>
 </div></div></section>
 
 <section class="je-section je-section-soft" id="curriculum"><div class="container">
