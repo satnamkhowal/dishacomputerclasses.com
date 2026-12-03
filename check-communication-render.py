@@ -86,12 +86,14 @@ def check(html):
     assert 'Review the focused syllabus and practical learning path.' not in visible
     ids = [a['id'] for _, a in p.tags if 'id' in a]
     assert ids.count('enquiry') == ids.count('curriculum') == 1
-    assert any(a.get('action') == 'lead-submit' and a.get('method', '').lower() == 'post' for a in tags('form'))
+    assert any(a.get('action') == '/lead-submit' and a.get('method', '').lower() == 'post' for a in tags('form'))
     inputs = {a.get('name'): a for a in tags('input')}
     assert 'required' in inputs['name'] and 'required' in inputs['phone']
     assert inputs['course']['value'] == course['name']
     assert inputs['source']['value'] == course['name']
-    assert 'readonly' in inputs['course']
+    assert inputs['course']['type'] == 'hidden'
+    assert inputs['email']['type'] == 'email'
+    assert sum(a.get('name') == 'message' for a in tags('textarea')) == 1
 
 
 if __name__ == '__main__':
