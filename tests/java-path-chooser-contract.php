@@ -36,7 +36,7 @@ foreach ($routes as $route) {
     requireContract(substr_count($chooser, "'href' => '{$route}'") === 1, "{$route} appears exactly once");
     requireContract(is_file($root . '/' . $route . '.php'), "{$route}.php exists");
 
-    $cleanLocation = '<loc>https://jaipurengineers.com/' . $route . '</loc>';
+    $cleanLocation = '<loc>https://dishacomputerclasses.com/' . $route . '</loc>';
     requireContract(substr_count($sitemap, $cleanLocation) === 1, "{$route} has one clean sitemap location");
     requireContract(!str_contains($sitemap, $route . '.php</loc>'), "{$route} has no .php sitemap location");
 }
@@ -44,7 +44,7 @@ foreach ($routes as $route) {
 requireContract(substr_count($chooser, "'href' =>") === count($routes), 'chooser exposes only the four reviewed destinations');
 
 $npeSlug = 'java-nullpointerexception-debugging-guide';
-$npeCanonical = 'https://jaipurengineers.com/blogs/post?slug=' . $npeSlug;
+$npeCanonical = 'https://dishacomputerclasses.com/blogs/post?slug=' . $npeSlug;
 requireContract(
     substr_count($sitemap, '<loc>' . $npeCanonical . '</loc>') === 1,
     'merged Java NPE guide has one canonical sitemap location'
@@ -54,7 +54,7 @@ requireContract(
     'NPE sitemap entry belongs to the registered custom post'
 );
 requireContract(
-    str_contains($blogTemplate, "\$canonical = 'https://jaipurengineers.com/blogs/post?slug=' . rawurlencode(\$post['slug']);"),
+    str_contains($blogTemplate, "\$canonical = 'https://dishacomputerclasses.com/blogs/post?slug=' . rawurlencode(\$post['slug']);"),
     'blog template emits the same canonical URL pattern'
 );
 

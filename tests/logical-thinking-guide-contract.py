@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "how-students-build-logical-thinking-for-coding.php"
 REGISTRY = ROOT / "includes/recovered-learning-pages.json"
 NODE_TEST = ROOT / "docs/gsc-recovery-20261017/examples/logical-thinking-rules.test.mjs"
-CANONICAL = "https://jaipurengineers.com/how-students-build-logical-thinking-for-coding"
+CANONICAL = "https://dishacomputerclasses.com/how-students-build-logical-thinking-for-coding"
 SLUG = "how-students-build-logical-thinking-for-coding"
 
 
@@ -91,7 +91,7 @@ decoded = [json.loads(item) for item in parsed.schemas]
 learning = [item for item in decoded if item.get("@type") == "LearningResource"]
 assert len(learning) == 1
 assert learning[0]["url"] == CANONICAL
-assert learning[0]["provider"]["name"] == "Jaipur Engineers"
+assert learning[0]["provider"]["name"] == "Disha Computer Classes"
 
 visible = " ".join(parsed.text)
 for phrase in (

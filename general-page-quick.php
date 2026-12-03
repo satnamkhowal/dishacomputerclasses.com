@@ -109,14 +109,7 @@ $esc = static fn($text) => htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8');
             <?php je_render_design_card(); ?>
             <div class="je-sidebar-card" id="enquiry">
                 <h2 class="h3">Request Details</h2>
-                <form action="lead-submit" method="post">
-                    <input type="hidden" name="source" value="<?= $esc($title) ?>">
-                    <label for="enquiry-name">Your name</label><input id="enquiry-name" class="je-form-control" name="name" type="text" autocomplete="name" required>
-                    <label for="enquiry-phone">Mobile number</label><input id="enquiry-phone" class="je-form-control" name="phone" type="tel" autocomplete="tel" required>
-                    <label for="enquiry-email">Email address (optional)</label><input id="enquiry-email" class="je-form-control" name="email" type="email" autocomplete="email">
-                    <label for="enquiry-course">Enquiry about</label><input id="enquiry-course" class="je-form-control" name="course" type="text" value="<?= $isEnquiry ? '' : $esc($title) ?>"<?= $isEnquiry ? ' placeholder="e.g. Core Java or Spring Boot" maxlength="180" required' : ' readonly' ?>>
-                    <button class="je-submit-btn" type="submit">Request Callback</button>
-                </form>
+                <?php $dishaEnquiryContext = $title; $dishaEnquiryCourse = ''; require __DIR__ . '/includes/student-enquiry.php'; ?>
             </div>
         </div>
     </div></div></section>

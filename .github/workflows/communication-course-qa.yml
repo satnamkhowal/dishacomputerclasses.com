@@ -7,6 +7,7 @@ on:
       - 'course-page-quick.php'
       - 'course-page-extra-template.php'
       - 'includes/course-brochures.php'
+      - 'includes/student-enquiry.php'
       - '.github/workflows/communication-course-qa.yml'
       - 'course-card-data.php'
       - 'course-page-data.php'
@@ -40,6 +41,7 @@ jobs:
             /course-page-quick.php
             /course-page-extra-template.php
             /includes/course-brochures.php
+            /includes/student-enquiry.php
             /course-card-data.php
             /course-page-data.php
             /batch-calendar/embed.php
@@ -170,11 +172,13 @@ jobs:
 
               const form = page.locator('#enquiry form');
               assert.equal(await form.count(), 1);
-              assert.equal(await form.getAttribute('action'), 'lead-submit');
+              assert.equal(await form.getAttribute('action'), '/lead-submit');
               assert.equal((await form.getAttribute('method')).toLowerCase(), 'post');
               assert.equal(await form.locator('input[name="name"][required]').count(), 1);
               assert.equal(await form.locator('input[name="phone"][required]').count(), 1);
-              assert.equal(await form.locator('input[name="course"][readonly]').count(), 1);
+              assert.equal(await form.locator('input[name="course"][type="hidden"]').inputValue(), 'Java Interview Preparation in Jaipur');
+              assert.equal(await form.locator('input[name="email"][type="email"]').count(), 1);
+              assert.equal(await form.locator('textarea[name="message"]').count(), 1);
               assert.equal(await form.locator('button[type="submit"]').count(), 1);
               assert.equal(postRequests, 0);
 

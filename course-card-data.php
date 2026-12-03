@@ -242,7 +242,7 @@ function je_course_cards(): array
             'h1' => 'Java Interview Preparation in Jaipur',
             'category' => 'Career Preparation',
             'lead' => 'Learn Java Interview Preparation through practical, trainer-guided learning, assignments and project-oriented training at Disha Computer Classes.',
-            'image' => 'assets/images/java-interview-preparation-jaipur-disha-computer-classes.webp',
+            'image' => 'assets/images/courses/home14/2.jpg',
             'icon' => 'fa-briefcase',
             'chips' => ['Core Java','OOP','Collections','Spring Boot','Interview Practice'],
         ],

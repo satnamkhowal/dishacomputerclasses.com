@@ -40,6 +40,17 @@ function je_form_student_confirmation(array $lead)
 }
 
 $isPost = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
+function disha_enquiry_source_url(): string {
+    foreach ([$_SERVER['HTTP_REFERER'] ?? '', $_POST['page_url'] ?? ''] as $raw) {
+        if (!is_string($raw) || $raw === '') continue;
+        $parts = parse_url($raw);
+        if ($parts === false || (isset($parts['host']) && !in_array(strtolower($parts['host']), ['dishacomputerclasses.com','www.dishacomputerclasses.com'], true))) continue;
+        $path = '/' . ltrim((string)($parts['path'] ?? '/'), '/');
+        if (preg_match('/[\x00-\x20\x7f]/', $path)) continue;
+        return 'https://dishacomputerclasses.com' . $path;
+    }
+    return 'https://dishacomputerclasses.com/enquiry';
+}
 $lead = [
     'name' => $isPost ? je_ai_clean($_POST['name'] ?? '', 150) : '',
     'phone' => $isPost ? je_ai_clean($_POST['phone'] ?? '', 40) : '',
@@ -47,7 +58,7 @@ $lead = [
     'course' => $isPost ? je_ai_clean($_POST['course'] ?? '', 180) : '',
     'source' => $isPost ? (je_ai_clean($_POST['source'] ?? '', 180) ?: 'WEBSITE_FORM') : 'WEBSITE_FORM',
     'message' => $isPost ? je_ai_clean($_POST['message'] ?? '', 1000) : '',
-    'page_url' => je_ai_clean($_SERVER['HTTP_REFERER'] ?? '', 500),
+    'page_url' => je_ai_clean(disha_enquiry_source_url(), 500),
     'user_agent' => je_ai_clean($_SERVER['HTTP_USER_AGENT'] ?? '', 500),
 ];
 
@@ -63,6 +74,7 @@ if (!$isPost) {
     $notice = 'Please submit an enquiry from a Disha Computer Classes course page.';
 } else {
     try {
+        if (!empty($_POST['website'])) throw new InvalidArgumentException('Please submit the enquiry again.');
         $result = je_ai_store_lead($lead);
         $saved = !empty($result['database_saved']);
         $queued = !$saved && !empty($result['fallback_saved']);
