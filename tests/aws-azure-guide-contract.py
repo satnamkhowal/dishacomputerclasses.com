@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "aws-vs-azure-cloud-comparison.php"
 REGISTRY = ROOT / "includes/recovered-learning-pages.json"
 NODE_TEST = ROOT / "docs/gsc-recovery-20261017/examples/cloud-decision-matrix.test.mjs"
-CANONICAL = "https://jaipurengineers.com/aws-vs-azure-cloud-comparison"
+CANONICAL = "https://dishacomputerclasses.com/aws-vs-azure-cloud-comparison"
 SLUG = "aws-vs-azure-cloud-comparison"
 
 
@@ -94,7 +94,7 @@ decoded = [json.loads(item) for item in parsed.schemas]
 learning = [item for item in decoded if item.get("@type") == "LearningResource"]
 assert len(learning) == 1
 assert learning[0]["url"] == CANONICAL
-assert learning[0]["provider"]["name"] == "Jaipur Engineers"
+assert learning[0]["provider"]["name"] == "Disha Computer Classes"
 
 visible = " ".join(parsed.text)
 for phrase in (

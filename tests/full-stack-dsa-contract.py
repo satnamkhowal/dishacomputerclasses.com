@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "dsa-for-full-stack-developers-is-it-necessary.php"
 JAVA = ROOT / "resources/java/FullStackDsaLookupLab.java"
-CANONICAL = "https://jaipurengineers.com/dsa-for-full-stack-developers-is-it-necessary"
+CANONICAL = "https://dishacomputerclasses.com/dsa-for-full-stack-developers-is-it-necessary"
 EXPECTED = [
     "LINEAR: order=102 status=PAID",
     "INDEXED: order=102 status=PAID",
@@ -82,7 +82,7 @@ decoded = [json.loads(item) for item in parsed.schemas]
 learning = [item for item in decoded if item.get("@type") == "LearningResource"]
 assert len(learning) == 1
 assert learning[0]["url"] == CANONICAL
-assert learning[0]["provider"]["name"] == "Jaipur Engineers"
+assert learning[0]["provider"]["name"] == "Disha Computer Classes"
 
 run = subprocess.run(
     ["java", str(JAVA)],

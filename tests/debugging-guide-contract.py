@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "debugging-techniques-fixing-code-errors.php"
 REGISTRY = ROOT / "includes/recovered-learning-pages.json"
 NODE_TEST = ROOT / "docs/gsc-recovery-20261017/examples/debugging-boundary.test.mjs"
-CANONICAL = "https://jaipurengineers.com/debugging-techniques-fixing-code-errors"
+CANONICAL = "https://dishacomputerclasses.com/debugging-techniques-fixing-code-errors"
 SLUG = "debugging-techniques-fixing-code-errors"
 
 
@@ -91,7 +91,7 @@ decoded = [json.loads(item) for item in parsed.schemas]
 learning = [item for item in decoded if item.get("@type") == "LearningResource"]
 assert len(learning) == 1
 assert learning[0]["url"] == CANONICAL
-assert learning[0]["provider"]["name"] == "Jaipur Engineers"
+assert learning[0]["provider"]["name"] == "Disha Computer Classes"
 
 visible = " ".join(parsed.text)
 for phrase in (
