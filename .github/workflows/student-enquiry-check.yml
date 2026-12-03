@@ -1,0 +1,51 @@
+name: Student Enquiry Check
+on:
+  pull_request:
+    paths:
+      - 'includes/student-enquiry.php'
+      - '*template.php'
+      - 'general-page-quick.php'
+      - 'footer.php'
+      - 'lead-submit.php'
+      - '.github/workflows/student-enquiry-check.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'includes/student-enquiry.php'
+      - '*template.php'
+      - 'general-page-quick.php'
+      - 'footer.php'
+      - 'lead-submit.php'
+      - '.github/workflows/student-enquiry-check.yml'
+permissions:
+  contents: read
+jobs:
+  enquiry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+      - name: PHP syntax
+        run: |
+          for f in includes/student-enquiry.php general-page-quick.php course-page-template.php course-page-extra-template.php footer.php lead-submit.php; do php -l "$f" || exit 1; done
+      - name: Render shared form without submitting
+        run: |
+          php -r '$_SERVER["REQUEST_URI"]="/test-page"; require "includes/student-enquiry.php"; require "includes/student-enquiry.php";' > /tmp/disha-form.html
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          class Form(HTMLParser):
+              forms = 0
+              visible = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'form':
+                      assert a.get('action') == '/lead-submit' and a.get('method') == 'post'
+                      self.forms += 1
+                  if tag in ('input','textarea') and a.get('type') != 'hidden' and a.get('name') != 'website':
+                      self.visible.append(a.get('name'))
+          p=Form(); p.feed(open('/tmp/disha-form.html').read())
+          assert p.forms == 1 and sorted(p.visible) == ['email','message','name','phone']
+          PY
