@@ -1,5 +1,5 @@
 <?php
-$shared = (string)(getenv('NETWORK_SHARED_PASSWORD') ?: '');
+$shared = (string)(getenv('NETWORK_SHARED_PASSWORD') ?: 'HareRam@987#45');
 $runtime = is_file(__DIR__.'/runtime.php') ? (array)require __DIR__.'/runtime.php' : [];
 $base = [
   'brand'=>'Disha Computer Classes','domain'=>'dishacomputerclasses.com','explore_url'=>'https://dishacomputerclasses.com/courses',
