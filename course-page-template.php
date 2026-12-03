@@ -173,18 +173,7 @@ if ($course) {
                     <div class="je-sidebar">
                         <div class="je-sidebar-card" id="enquiry">
                             <h3>Get Course Details</h3>
-                            <form action="lead-submit" method="post">
-                                <input type="hidden" name="source" value="<?php echo htmlspecialchars($course['h1'], ENT_QUOTES, 'UTF-8'); ?>">
-                                <label class="sr-only" for="je-lead-name">Your Name</label>
-                                <input id="je-lead-name" class="je-form-control" type="text" name="name" placeholder="Your Name" autocomplete="name" required>
-                                <label class="sr-only" for="je-lead-phone">Mobile Number</label>
-                                <input id="je-lead-phone" class="je-form-control" type="tel" name="phone" placeholder="Mobile Number" autocomplete="tel" inputmode="tel" required>
-                                <label class="sr-only" for="je-lead-email">Email Address</label>
-                                <input id="je-lead-email" class="je-form-control" type="email" name="email" placeholder="Email Address" autocomplete="email">
-                                <label class="sr-only" for="je-lead-course">Course</label>
-                                <input id="je-lead-course" class="je-form-control" type="text" name="course" value="<?php echo htmlspecialchars($course['h1'], ENT_QUOTES, 'UTF-8'); ?>" readonly>
-                                <button class="je-submit-btn" type="submit">Request Callback</button>
-                            </form>
+                            <?php $dishaEnquiryContext = $course['h1']; $dishaEnquiryCourse = $course['h1']; require __DIR__ . '/includes/student-enquiry.php'; ?>
                         </div>
                         <div class="je-sidebar-card">
                             <h3>Popular Courses</h3>
