@@ -1,5 +1,12 @@
 <?php require_once __DIR__ . '/batch-calendar/embed.php'; ?>
 <?php require_once __DIR__ . '/includes/business.php'; ?>
+<?php
+$dishaRoute = trim((string)(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/'), '/');
+$dishaRoute = preg_replace('/[.](?:php|html)$/i', '', $dishaRoute);
+if (!defined('DISHA_ENQUIRY_RENDERED') && http_response_code() !== 404 && !preg_match('~^(?:admin|api|install|xpanel|xall)(?:/|$)~i', $dishaRoute) && !in_array($dishaRoute, ['lead-submit','login','register','cart','checkout','privacy-policy','terms','error','install-expert'], true)):
+?>
+<section class="je-section" id="enquiry"><div class="container"><div class="row justify-content-center"><div class="col-lg-7"><div class="je-sidebar-card"><h2>Request Course &amp; Career Guidance</h2><p>Tell us your learning goals and our team will respond.</p><?php $dishaEnquiryContext = 'Website enquiry'; $dishaEnquiryCourse = ''; require __DIR__ . '/includes/student-enquiry.php'; ?></div></div></div></div></section>
+<?php endif; ?>
 <?php $rm27Path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/'; ?>
 <?php if (preg_match('~(?:course|/courses/)~i', $rm27Path)): ?>
 <section aria-label="2027 course roadmap" style="background:#fff8f3;padding:26px 14px;border-block:1px solid #f3e4d7"><div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
