@@ -9,13 +9,13 @@ function je_business_schema(): array
 {
     global $jeBusiness;
     $area = [['@type' => 'City', 'name' => 'Jaipur'], ['@type' => 'State', 'name' => 'Rajasthan']];
-    return [
+    $schema = [
         '@context' => 'https://schema.org',
         '@type' => ['EducationalOrganization', 'LocalBusiness'],
         '@id' => $jeBusiness['website'] . '#organization',
-        'name' => $jeBusiness['name'], 'url' => $jeBusiness['website'],
-        'telephone' => $jeBusiness['phone'], 'email' => $jeBusiness['email'],
-        'description' => $jeBusiness['description'], 'hasMap' => $jeBusiness['maps'],
+        'name' => $jeBusiness['name'],
+        'url' => $jeBusiness['website'],
+        'description' => $jeBusiness['description'],
         'address' => ['@type' => 'PostalAddress', 'streetAddress' => $jeBusiness['street'],
             'addressLocality' => 'Jaipur', 'addressRegion' => 'Rajasthan',
             'postalCode' => '302020', 'addressCountry' => 'IN'],
@@ -27,4 +27,15 @@ function je_business_schema(): array
                     'provider' => ['@id' => $jeBusiness['website'] . '#organization']]];
             }, $jeBusiness['services'])],
     ];
+
+    // Optional Schema.org properties must be omitted when the business record
+    // has no verified value; do not emit empty telephone/email/map fields.
+    foreach (['phone' => 'telephone', 'email' => 'email', 'maps' => 'hasMap'] as $source => $property) {
+        $value = trim((string)($jeBusiness[$source] ?? ''));
+        if ($value !== '') {
+            $schema[$property] = $value;
+        }
+    }
+
+    return $schema;
 }
