@@ -61,7 +61,7 @@ for path, canonical, status, noindex in cases:
     page.feed(body)
     assert page.h1 == 1, (path, page.h1)
     if canonical:
-        expected = "https://jaipurengineers.com" + canonical
+        expected = "https://dishacomputerclasses.com" + canonical
         assert page.canonicals == [expected], (path, page.canonicals)
         assert page.og == [expected], (path, page.og)
         for schema in page.schemas:
