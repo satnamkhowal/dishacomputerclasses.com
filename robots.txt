@@ -9,3 +9,4 @@ Disallow: /admin/
 # blocked URL-only entries in the index.
 
 Sitemap: https://dishacomputerclasses.com/sitemap.xml
+Sitemap: https://dishacomputerclasses.com/student-profiles/sitemap.xml

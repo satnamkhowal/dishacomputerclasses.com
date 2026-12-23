@@ -6,6 +6,9 @@ DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteRule ^student-profiles/(?:[a-z0-9-]+/?)?$ student-profiles/index.php [END]
+RewriteRule ^student-profiles/sitemap\.xml$ student-profiles/index.php [END]
+RewriteRule ^student-profiles/(?:profile\.css|form\.js)$ - [END]
 
 # Retire the old singular blog directory before Apache adds a trailing slash.
 # Keep POST requests untouched; the canonical editorial hub is /blogs/.
