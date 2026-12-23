@@ -191,7 +191,7 @@ if (!defined('DISHA_ENQUIRY_RENDERED') && http_response_code() !== 404 && !preg_
             </div>
         </div>
     </div>
-</footer>
+<nav aria-label="Student portal" style="padding:18px;text-align:center;background:#101831"><a style="color:white" href="/student-profiles/">Student profiles</a> &nbsp; <a style="color:white" href="/student-profiles/login/">Student login ↗</a></nav></footer>
 
 <!-- Floating contact shortcuts -->
 <style>
