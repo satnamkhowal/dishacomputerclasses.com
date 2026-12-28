@@ -61,6 +61,11 @@ function je_blog_posts(): array
             ];
         }
     }
+    foreach ($posts as $slug => &$post) {
+        $post['image'] = 'assets/blog-covers/'.$slug.'.jpg';
+        $post['image_alt'] = $post['title'];
+    }
+    unset($post);
     return $posts;
 }
 
