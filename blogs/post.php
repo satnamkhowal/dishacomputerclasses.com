@@ -131,9 +131,9 @@ if (!empty($articleContent['faq']) && is_array($articleContent['faq'])) {
                         <?php endif; ?>
 
                         <div class="je-blog-cta">
-                            <h2>Want a structured Java learning path?</h2>
-                            <p>Explore Disha Computer Classes course options to connect Java fundamentals, debugging, backend development and project practice in a guided learning plan.</p>
-                            <p><a class="je-card-link" href="<?php echo htmlspecialchars($post['course_link'], ENT_QUOTES, 'UTF-8'); ?>">Explore the Java program <i class="fa fa-angle-right"></i></a> &nbsp; <a class="je-card-link" href="enquiry.php">Ask for course guidance <i class="fa fa-angle-right"></i></a></p>
+                            <h2>Explore <?php echo htmlspecialchars($post['course'], ENT_QUOTES, 'UTF-8'); ?> learning options</h2>
+                            <p>Explore Disha Computer Classes course options for <?php echo htmlspecialchars($post['course'], ENT_QUOTES, 'UTF-8'); ?> and connect the topic in this guide with structured learning and project practice.</p>
+                            <p><a class="je-card-link" href="<?php echo htmlspecialchars($post['course_link'], ENT_QUOTES, 'UTF-8'); ?>">Explore <?php echo htmlspecialchars($post['course'], ENT_QUOTES, 'UTF-8'); ?> course details <i class="fa fa-angle-right"></i></a> &nbsp; <a class="je-card-link" href="enquiry.php">Ask for course guidance <i class="fa fa-angle-right"></i></a></p>
                         </div>
                     <?php else: ?>
                         <h2>Why this topic matters</h2>
