@@ -1,17 +1,29 @@
-<!-- Google tag: Disha Computer Classes GA4 web stream (property 514983206). -->
+<!-- Google Analytics: Disha Computer Classes -->
 <script>
-(function () {
-    if (!/^(www\.)?dishacomputerclasses\.com$/i.test(window.location.hostname) || window.__jeGa4Loaded) return;
-    window.__jeGa4Loaded = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', 'G-DDWZS5C2SM');
-    var tag = document.createElement('script');
+(function (w, d) {
+  'use strict';
+  if (!/^(www\.)?dishacomputerclasses\.com$/.test(w.location.hostname) || w.grootAnalyticsLoaded) return;
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  w.grootAnalyticsLoaded = true;
+  var id = 'G-LNN0D16MMW';
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = w.gtag || function () { w.dataLayer.push(arguments); };
+  if (!d.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+    var tag = d.createElement('script');
     tag.async = true;
-    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-DDWZS5C2SM';
-    document.head.appendChild(tag);
-}());
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    d.head.appendChild(tag);
+    w.gtag('js', new Date());
+  }
+  w.gtag('config', id);
+  d.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    var method = /^tel:/i.test(href) ? 'Phone' : /^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href) ? 'WhatsApp' : '';
+    if (method) w.gtag('event', 'contact_click', {send_to: id, contact_method: method});
+  });
+})(window, document);
 </script>
 <?php
 require_once __DIR__ . '/includes/design-card.php';
